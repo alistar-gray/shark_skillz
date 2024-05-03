@@ -1,0 +1,483 @@
+
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:country_flags/country_flags.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:sharkSkills/Components/Buttons.dart';
+import 'package:sharkSkills/Components/Color.dart';
+import 'package:sharkSkills/Components/Network/API.dart';
+import 'package:sharkSkills/Components/TextStyle.dart';
+import 'package:sharkSkills/Components/customPaint.dart';
+import 'package:sharkSkills/Components/utils.dart';
+import 'package:sharkSkills/Routes/app_pages.dart';
+import 'package:sharkSkills/dashboard/view/switchOceanBottom.dart';
+
+class Leaderboard extends StatelessWidget {
+  Leaderboard({super.key});
+
+  List<UserList> usersList = [
+    UserList(
+      image: profileOne,
+      name: "",
+      experience: "",
+      flag: "",
+    ),
+    UserList(
+      image: profileTwo,
+      name: "",
+      experience: "",
+      flag: "",
+    ),
+    UserList(
+      image: profileThree,
+      name: "",
+      experience: "",
+      flag: "",
+    ),
+
+    UserList(
+      image: profileThree,
+      name: "Chris Wayne",
+      experience: "910",
+      flag: "DE",
+    ),
+    UserList(
+      image: profileThree,
+      name: "Mark",
+      experience: "890",
+      flag: "GR",
+    ),
+    UserList(
+      image: profileThree,
+      name: "Yulia Clark",
+      experience: "850",
+      flag: "DE",
+    ),
+    UserList(
+      image: profileThree,
+      name: "Jacob",
+      experience: "800",
+      flag: "ES",
+    ),
+    UserList(
+      image: profileThree,
+      name: "John",
+      experience: "780",
+      flag: "FR",
+    ),
+    UserList(
+      image: profileThree,
+      name: "Steven",
+      experience: "730",
+      flag: "ES",
+    ),
+    UserList(
+      image: profileThree,
+      name: "David",
+      experience: "700",
+      flag: "FR",
+    ),
+    UserList(
+      image: profileThree,
+      name: "Amelia",
+      experience: "680",
+      flag: "RO",
+    ),
+    UserList(
+      image: profileThree,
+      name: "Santos",
+      experience: "640",
+      flag: "ES",
+    ),
+    UserList(
+      image: profileThree,
+      name: "Martin",
+      experience: "500",
+      flag: "GR",
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: DynamicColors.secondaryColor.withOpacity(0.8),
+      appBar: AppBar(
+        elevation: 5,
+        backgroundColor: DynamicColors.secondaryColor,
+        automaticallyImplyLeading: false,
+        title: Text(
+          "Challenge",
+          style: skranjiRegular(color: DynamicColors.whiteColor),
+        ),
+        actions: [
+          CustomContainer(
+            onTap: (){
+              Get.bottomSheet(
+                  SizedBox(
+                      height: Utils.height(context)/1.2,
+                      child: SingleChildScrollView(child: SwitchOcean())),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.only(
+                      topRight: Radius.circular(30), topLeft: Radius.circular(30)),
+                ),
+                enableDrag: true,
+                isScrollControlled: true
+              );
+            },
+            borderRadius: BorderRadius.circular(3),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    "Switch Ocean",
+                    style: skranjiRegular(
+                        color: DynamicColors.buttonSecondaryColor,
+                        fontSize: 14),
+                  ),
+                  SizedBox(
+                    width: 3,
+                  ),
+                  SvgPicture.asset("assets/refresh.svg")
+                ],
+              ),
+            ),
+          ),
+          SizedBox(
+            width: 5,
+          )
+        ],
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: Column(
+            children: [
+              SizedBox(
+                height: 20,
+              ),
+              CustomContainer(
+                buttonPrimaryColor: DynamicColors.buttonLightSecondaryColor,
+                buttonSecondaryColor: DynamicColors.buttonLightSecondaryColor,
+                color: DynamicColors.buttonLightColor,
+                borderRadius: BorderRadius.circular(3),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: 15,
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            flex: 9,
+                            child: CustomPaint(
+                              // size: Size(Utils.width(context)/1.5, (Utils.width(context)/1.5*0.168141592920354).toDouble()), //You can Replace [WIDTH] with your desired width for Custom Paint and height will be calculated automatically
+                              painter: TagCustomPainter(),
+                              child: Padding(
+                                padding: const EdgeInsets.only(
+                                    left: 10, top: 10, bottom: 10),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    SvgPicture.asset("assets/bottom/quest.svg",height: 20,),
+                                    SizedBox(
+                                      width: 5,
+                                    ),
+                                    Text(
+                                      "Business & money skillz",
+                                      style: skranjiRegular(
+                                          color: DynamicColors.whiteColor,
+                                          fontSize: 13),
+                                    ),
+                                    SizedBox(
+                                      width: 40,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            width: 5,
+                          ),
+                          Flexible(
+                            flex: 3,
+                            child: Text(
+                              "Challenge",
+
+                              style: skranjiRegular(
+                                  color: DynamicColors.primaryColor,
+                                  fontSize: 15),
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                              flex: 6,
+                              child: CustomContainer(
+                                height: 100,
+                                contentPadding: EdgeInsets.all(2),
+                                color: DynamicColors.primaryColor,
+                                borderRadius: BorderRadius.circular(3),
+                                child: Padding(
+                                    padding: const EdgeInsets.all(8),
+                                    child: Text(
+                                      "Answer the question from the whole pool of questions.",
+                                      style: skranjiRegular(fontSize: 14),
+                                    )),
+                              )),
+                          SizedBox(
+                            width: 10,
+                          ),
+                          Expanded(
+                              flex: 4,
+                              child: CustomContainer(
+                                height: 100,
+                                contentPadding: EdgeInsets.all(2),
+                                color: DynamicColors.primaryColor,
+                                borderRadius: BorderRadius.circular(3),
+                                child: Padding(
+                                    padding: const EdgeInsets.all(8),
+                                    child: Column(
+                                      children: [
+                                        Text(
+                                          "Reward",
+                                          style: skranjiRegular(
+                                              color: DynamicColors
+                                                  .buttonSecondaryColor),
+                                        ),
+                                        SizedBox(
+                                          height: 20,
+                                        ),
+                                        Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            SvgPicture.asset("assets/badge.svg"),
+                                            SizedBox(
+                                              width: 2,
+                                            ),
+                                            Text(
+                                              "120",
+                                              style: skranjiRegular(
+                                                  color: DynamicColors
+                                                      .buttonSecondaryColor),
+                                            ),
+                                          ],
+                                        )
+                                      ],
+                                    )),
+                              )),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                      Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(5),
+                          color: DynamicColors.primaryColor,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Center(
+                            child: Text(
+                              "0/8",
+                              style: skranjiRegular(
+                                  color: DynamicColors.buttonSecondaryColor),
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                      CustomButton(
+                        text: "Start",
+                        isLong: true,
+                        onTap: () {
+                          Get.toNamed(Routes.questQA);
+                        },
+                        padding:
+                            EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+                        borderColor: Colors.transparent,
+                        borderRadius: BorderRadius.circular(10),
+                        style: skranjiBold(
+                            color: DynamicColors.buttonSecondaryColor,
+                            fontSize: 15),
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 40),
+                    child: Stack(
+                      alignment: Alignment(0, 1.7),
+                      children: [
+                        CustomContainer(
+                          borderRadius: BorderRadius.circular(100),
+                          contentPadding: EdgeInsets.all(3),
+                          child: Container(
+                            width: 90,
+                            height: 90,
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                image: DecorationImage(
+                                    fit: BoxFit.cover,
+                                    alignment: Alignment.topCenter,
+                                    image:
+                                        CachedNetworkImageProvider(usersList[1].image))),
+                          ),
+                        ),
+                        Align(
+                            alignment: Alignment(0, 1.7),
+                            child: SvgPicture.asset(
+                              "assets/2nd.svg",
+                              height: 40,
+                            )),
+                      ],
+                    ),
+                  ),
+                  Stack(
+                    alignment: Alignment(0, 2),
+                    children: [
+                      CustomContainer(
+                        borderRadius: BorderRadius.circular(100),
+                        contentPadding: EdgeInsets.all(3),
+                        buttonPrimaryColor: DynamicColors.buttonRedPrimary,
+                        buttonSecondaryColor: DynamicColors.buttonRedSecondary,
+                        child: Container(
+                          width: 100,
+                          height: 100,
+                          decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              // border: Border.all(color: DynamicColors.buttonSecondaryColor,width: 2),
+                              image: DecorationImage(
+                                  fit: BoxFit.cover,
+                                  alignment: Alignment.topCenter,
+                                  image:
+                                      CachedNetworkImageProvider(usersList[0].image))),
+                        ),
+                      ),
+                      Align(
+                          alignment: Alignment(0, 2),
+                          child: SvgPicture.asset(
+                            "assets/1st.svg",
+                            height: 50,
+                          )),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 40),
+                    child: Stack(
+                      alignment: Alignment(0, 1.7),
+                      children: [
+                        CustomContainer(
+                          borderRadius: BorderRadius.circular(100),
+                          contentPadding: EdgeInsets.all(3),
+                          buttonSecondaryColor: DynamicColors.buttonLightColor,
+                          buttonPrimaryColor: DynamicColors.buttonLightColor,
+                          child: Container(
+                            width: 90,
+                            height: 90,
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                image: DecorationImage(
+                                  fit: BoxFit.cover,
+                                    alignment: Alignment.topCenter,
+                                    image: CachedNetworkImageProvider(
+                                        usersList[2].image))),
+                          ),
+                        ),
+                        Align(
+                            alignment: Alignment(0, 1.7),
+                            child: SvgPicture.asset(
+                              "assets/3rd.svg",
+                              height: 40,
+                            )),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 20,),
+
+              ListView.builder(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: usersList.length - 3,
+                  itemBuilder: (context,i){
+                    int index = 3 + i;
+                return Column(
+                  children: [
+                    Container(
+                      color: DynamicColors.buttonLightColor,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 15),
+                        child: Row(
+                          children: [
+                            Text("${index + 1}",style: skranjiRegular(fontSize: 14,color: DynamicColors.primaryColor),),
+                            SizedBox(width: 15,),
+                            CountryFlag.fromCountryCode(
+                              usersList[index].flag,
+                              height: 30,
+                              width: 30,
+                              borderRadius: 3,
+                            ),
+                            SizedBox(width: 15,),
+                            Text(usersList[index].name,style: skranjiRegular(fontSize: 16,color: DynamicColors.black.withOpacity(0.8)),),
+                            Spacer(),
+                            Text("${usersList[index].experience} XP",style: skranjiRegular(fontSize: 16,color: DynamicColors.black.withOpacity(0.8),)),
+
+
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              })
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+class UserList {
+  String image;
+  String name;
+  String flag;
+  String experience;
+
+  UserList({
+    required this.image,
+    required this.name,
+    required this.flag,
+    required this.experience,
+});
+
+}

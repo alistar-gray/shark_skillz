@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyAW2RMAZ4vMMl47Fyyk8-KgiXxxbsp8UfE</string>
+	<key>GCM_SENDER_ID</key>
+	<string>31805142180</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.gologonow.sharkSkills</string>
+	<key>PROJECT_ID</key>
+	<string>sharkskills-d4736</string>
+	<key>STORAGE_BUCKET</key>
+	<string>sharkskills-d4736.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:31805142180:ios:43f2d166d38bd4277d2231</string>
+</dict>
+</plist>

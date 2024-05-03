@@ -1,0 +1,62 @@
+part of 'app_pages.dart';
+
+abstract class Routes {
+  Routes._();
+
+  static const splashScreen = _Paths.splashScreen;
+  static const introScreen = _Paths.introScreen;
+  static const welcome = _Paths.welcome;
+  static const experience = _Paths.experience;
+  static const heardAbout = _Paths.heardAbout;
+  static const topicLearning = _Paths.topicLearning;
+
+
+  ///Credentials
+  static const signUpScreen = _Paths.signUpScreen;
+  static const selectionScreen = _Paths.selectionScreen;
+  static const loginScreen = _Paths.loginScreen;
+  static const forgotPassword = _Paths.forgotPassword;
+  static const resetPassword = _Paths.resetPassword;
+  static const otpScreen = _Paths.otpScreen;
+  static const editProfile = _Paths.editProfile;
+
+  ///Dashboard
+  static const dashboard = _Paths.dashboard;
+  static const courses = _Paths.courses;
+  static const shop = _Paths.shop;
+
+  ///Quest
+  static const questQA = _Paths.questQA;
+  static const completeQuest = _Paths.completeQuest;
+  static const quizStart = _Paths.quizStart;
+
+}
+
+abstract class _Paths {
+  static const splashScreen = '/splashScreen';
+  static const introScreen = '/introScreen';
+  static const welcome = '/welcome';
+  static const experience = '/experience';
+  static const heardAbout = '/heardAbout';
+  static const topicLearning = '/topicLearning';
+
+  ///Credentials
+  static const selectionScreen = '/selectionScreen';
+  static const signUpScreen = '/signUpScreen';
+  static const loginScreen = '/loginScreen';
+  static const forgotPassword = '/forgotPassword';
+  static const resetPassword = '/resetPassword';
+  static const otpScreen = '/otpScreen';
+  static const editProfile = '/editProfile';
+
+  ///Dashboard
+  static const dashboard = '/dashboard';
+  static const courses = '/courses';
+  static const shop = '/shop';
+
+  ///Quest
+  static const questQA = '/questQA';
+  static const completeQuest = '/completeQuest';
+  static const quizStart = '/quizStart';
+
+}

@@ -1,0 +1,119 @@
+import 'package:bottom_bar_matu/bottom_bar_matu.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:sharkSkills/Components/Color.dart';
+import 'package:sharkSkills/Components/CustomAlert.dart';
+import 'package:sharkSkills/Components/Network/API.dart';
+import 'package:sharkSkills/Components/TextStyle.dart';
+import 'package:sharkSkills/dashboard/view/leaderboard.dart';
+import 'package:sharkSkills/dashboard/view/ocean.dart';
+import 'package:sharkSkills/dashboard/view/profile.dart';
+import 'package:sharkSkills/dashboard/view/quest.dart';
+import 'package:sharkSkills/dashboard/view/wallet.dart';
+
+class Dashboard extends StatelessWidget {
+  Dashboard({super.key});
+
+  RxInt index = 0.obs;
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      return Container(
+        decoration: BoxDecoration(
+            image:
+           index.value != 0?
+           null:DecorationImage(image: AssetImage("assets/gifs/background.gif"))),
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          bottomNavigationBar: Obx(() {
+            return BottomBarBubble(
+
+              selectedIndex: index.value,
+
+              backgroundColor: DynamicColors.buttonColor,
+              items: [
+                BottomBarItem(
+                    svgIcon: SvgPicture.asset(index.value == 0
+                        ? "assets/bottom/oceanGold.svg"
+                        : "assets/bottom/ocean.svg"),
+                    label: 'Ocean', labelTextStyle: skranjiRegular(
+                    fontSize: 12,
+                    color: index.value == 0
+                        ? DynamicColors.buttonSecondaryColor
+                        : DynamicColors.whiteColor)
+                ),
+                BottomBarItem(
+                    svgIcon: SvgPicture.asset(index.value == 1
+                        ? "assets/bottom/challengeGold.svg"
+                        : "assets/bottom/challenge.svg"),
+                    label: 'Challenge', labelTextStyle: skranjiRegular(
+                    fontSize: 12,
+                    color: index.value == 1
+                        ? DynamicColors.buttonSecondaryColor
+                        : DynamicColors.whiteColor)
+                ),
+                BottomBarItem(
+                    svgIcon: SvgPicture.asset(index.value == 2
+                        ? "assets/bottom/questGold.svg"
+                        : "assets/bottom/quest.svg"),
+                    label: 'Quest', labelTextStyle: skranjiRegular(
+                    fontSize: 12,
+                    color: index.value == 2
+                        ? DynamicColors.buttonSecondaryColor
+                        : DynamicColors.whiteColor)
+                ),
+                BottomBarItem(
+                    svgIcon: SvgPicture.asset(index.value == 3
+                        ? "assets/bottom/walletGold.svg"
+                        : "assets/bottom/wallet.svg"),
+                    label: 'Wallet', labelTextStyle: skranjiRegular(
+                    fontSize: 12,
+                    color: index.value == 3
+                        ? DynamicColors.buttonSecondaryColor
+                        : DynamicColors.whiteColor)
+                ),
+                BottomBarItem(
+                    svgIcon: SvgPicture.asset(index.value == 4
+                        ? "assets/bottom/profileGold.svg"
+                        : "assets/bottom/profile.svg"),
+                    label: 'Profile',
+                    labelTextStyle: skranjiRegular(
+                        fontSize: 12,
+                        color: index.value == 4
+                            ? DynamicColors.buttonSecondaryColor
+                            : DynamicColors.whiteColor)),
+              ],
+              onSelect: (i) {
+                if(i != 0){
+                  if(Api.singleton.sp.read("guest") == true){
+                    notAvailableFeature(context, onTap: () {
+                      index.value = 0;
+                      Get.back();
+                    });
+                  }
+                }
+                index.value = i;
+                print("index is $i");
+                print("index is value ${index.value}");
+              },
+            );
+          }),
+          body: Obx(() {
+            return IndexedStack(
+              index: index.value,
+              children: [
+                OceanScreen(),
+                Leaderboard(),
+                Quest(),
+                Wallet(),
+                Profile(),
+              ],
+            );
+          }),
+        ),
+      );
+    });
+  }
+}

@@ -1,0 +1,426 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart' as svg;
+import 'package:get/get.dart';
+import 'package:sharkSkills/Components/Buttons.dart';
+import 'package:sharkSkills/Components/Color.dart';
+import 'package:sharkSkills/Components/CustomAlert.dart';
+import 'package:sharkSkills/Components/Network/API.dart';
+import 'package:sharkSkills/Components/TextStyle.dart';
+import 'package:sharkSkills/Components/utils.dart';
+import 'package:sharkSkills/Routes/app_pages.dart';
+import 'package:sharkSkills/intro/iconsModel.dart';
+
+class Profile extends StatelessWidget {
+  Profile({super.key});
+
+  List<AchievementModel> achievementList = [
+    AchievementModel(
+        image: "assets/achievement/ach1.svg", coins: "5k", price: "Points"),
+    AchievementModel(
+        image: "assets/achievement/ach2.svg", coins: "5k", price: "Coins"),
+    AchievementModel(
+        image: "assets/achievement/fireAch.svg",
+        coins: "50",
+        price: "Day Streak"),
+  ];
+
+
+  List<AchievementCryptoModel> achievementCryptoList = [
+    AchievementCryptoModel(
+        image: "assets/badges/bitcoinMaster.svg",isActive:true,
+        title: "Bitcoin Master"),
+    AchievementCryptoModel(
+        image: "assets/badges/businessMaster.svg",
+        title: "Business Master"),
+    AchievementCryptoModel(
+        image: "assets/badges/businessMoney.svg",
+        title: "Money Master"),
+    AchievementCryptoModel(
+        image: "assets/badges/cryptoMaster.svg",
+        title: "Crypto Master"),
+    AchievementCryptoModel(
+        image: "assets/badges/aiMaster.svg",
+        title: "A.I Master"),
+  ];
+
+  List<IconsModel> list = [
+    IconsModel(image: "assets/smallIcons/business.svg",
+        title: "Business & Money Skillz",
+        progress:100,
+        percent:"100%",
+        time:"4 Hours",
+        isSelected: false.obs),
+    IconsModel(image: "assets/smallIcons/ai.svg",
+        title: "A.I Skillz",
+        progress:30,
+        percent:"30%",
+        time:"4 Hours",
+        isSelected: false.obs),
+    IconsModel(image: "assets/smallIcons/money.svg",
+        title: "Money & Finance Skillz",
+        progress:20,
+        percent:"20%",
+        time:"4 Hours",
+        isSelected: false.obs),
+
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: DynamicColors.secondaryColor.withOpacity(0.8),
+      appBar: AppBar(
+        elevation: 5,
+        backgroundColor: DynamicColors.secondaryColor,
+        automaticallyImplyLeading: false,
+        title: Text(
+          "Profile",
+          style: skranjiRegular(color: DynamicColors.whiteColor),
+        ),
+        centerTitle: true,
+        actions: [
+          GestureDetector(
+              onTap: (){
+                Get.toNamed(Routes.editProfile);
+              },
+              child: svg.SvgPicture.asset("assets/profileEdit.svg")),
+          SizedBox(
+            width: 10,
+          ),
+          GestureDetector(
+              onTap: (){
+                alertButtonMethod(context,
+                  titleText: "Do you really want to Logout",
+                  theme: Colors.black,
+                  childrenData: [
+                    SizedBox(height: 20,),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Row(
+                        children: [
+                          CustomContainer(
+                            color: DynamicColors.accentColor,
+                            buttonSecondaryColor: DynamicColors.accentColor,
+                            buttonPrimaryColor: DynamicColors.accentColor,
+                            onTap: () {
+
+                            },
+                            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 30),
+                            borderColor: Colors.transparent,
+                            borderRadius: BorderRadius.circular(10),
+                            child: Text("Back",style: skranjiBold(
+                                color: DynamicColors.black,
+                                fontSize: 15),),
+
+
+                          ),
+                          Spacer(),
+                          CustomButton(
+                            text: "Logout",
+                            isLong: true,
+                            onTap: () {
+
+                            },
+                            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+                            borderColor: Colors.transparent,
+                            borderRadius: BorderRadius.circular(10),
+                            style: skranjiBold(
+                                color: DynamicColors.buttonSecondaryColor, fontSize: 15),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ]
+
+
+                );
+              },
+              child: svg.SvgPicture.asset("assets/logout.svg")),
+          SizedBox(
+            width: 10,
+          ),
+        ],
+        bottom: PreferredSize(
+          preferredSize: Size.fromHeight(Utils.height(context) / 4),
+          child: Column(
+            children: [
+              SizedBox(
+                height: 30,
+              ),
+              Stack(
+                alignment: Alignment(1,1),
+                children: [
+                  Center(
+                    child: Container(
+                      decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: DynamicColors.buttonColor, width: 2)),
+                      child: Padding(
+                        padding: const EdgeInsets.all(3),
+                        child: Container(
+                          width: 80,
+                          height: 80,
+                          decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              image: DecorationImage(
+                                  fit: BoxFit.cover,
+                                  image: CachedNetworkImageProvider(profileTwo))),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Align(
+                      alignment: Alignment(0.18,1),
+                      child: svg.SvgPicture.asset("assets/editIcon.svg"))
+                ],
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              Text(
+                "Christy Angel",
+                style: skranjiRegular(),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Text(
+                "christyangle123@gmail.com",
+                style: skranjiRegular(fontSize: 16),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+            ],
+          ),
+        ),
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            children: [
+              SizedBox(
+                height: 20,
+              ),
+              Row(
+                children: [
+                  Text(
+                    "Achievement",
+                    style: skranjiRegular(fontSize: 16),
+                  ),
+                  Spacer(),
+                  Text(
+                    "View all",
+                    style: skranjiRegular(fontSize: 14),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              SizedBox(
+                width: Utils.width(context),
+                height: Utils.height(context)/4.5,
+                child: ListView.builder(
+                    shrinkWrap: true,
+                    padding: EdgeInsets.zero,
+                    scrollDirection: Axis.horizontal,
+                    itemCount: achievementList.length,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 10),
+                        child: CustomContainer(
+                          width: Utils.width(context)/3.1,
+                          color: Colors.white,
+                          buttonSecondaryColor: DynamicColors.buttonColor,
+                          buttonPrimaryColor: DynamicColors.buttonColor,
+                          child: Column(
+                            children: [
+                              SizedBox(height: 20,),
+                              svg.SvgPicture.asset(achievementList[index].image,height: 50,),
+                              SizedBox(height: 10,),
+                              Text(
+                                achievementList[index].coins,
+                                style: skranjiRegular(fontSize: 16,color: Colors.black),
+                              ),
+                              SizedBox(height: 10,),
+                              Text(
+                                achievementList[index].price,
+                                style: skranjiRegular(fontSize: 16,color: Colors.black),
+                              ),
+                              SizedBox(height: 10,),
+                            ],
+                          ),
+                        ),
+                      );
+                    }),
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              SizedBox(
+                width: Utils.width(context),
+                height: Utils.height(context)/5.5,
+                child: ListView.builder(
+                    shrinkWrap: true,
+                    padding: EdgeInsets.zero,
+                    scrollDirection: Axis.horizontal,
+                    itemCount: achievementCryptoList.length,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 10),
+                        child: CustomContainer(
+                          width: Utils.width(context)/2.5,
+                          color: Colors.white,
+                          buttonSecondaryColor: DynamicColors.buttonColor,
+                          buttonPrimaryColor: DynamicColors.buttonColor,
+                          child: Column(
+                            children: [
+                              SizedBox(height: 20,),
+                              svg.SvgPicture.asset(achievementCryptoList[index].image,height: 50,),
+                              SizedBox(height: 10,),
+
+                              Text(
+                                achievementCryptoList[index].title,
+                                style: skranjiRegular(fontSize: 16,color: Colors.black),
+                              ),
+                              SizedBox(height: 10,),
+                            ],
+                          ),
+                        ),
+                      );
+                    }),
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              Row(
+                children: [
+                  Text(
+                    "Progress",
+                    style: skranjiRegular(fontSize: 16),
+                  ),
+                  Spacer(),
+                  Text(
+                    "View all",
+                    style: skranjiRegular(fontSize: 14),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              ListView.builder (
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: list.length,
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: CustomContainer(
+                        color: DynamicColors.whiteColor,
+                        buttonPrimaryColor: DynamicColors.buttonColor,
+                        buttonSecondaryColor: DynamicColors.buttonColor,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 10),
+                          child: Row(
+                            children: [
+                              svg.SvgPicture.asset(
+                                list[index].image, height: 50,),
+                              SizedBox(width: 10,),
+                              SizedBox(
+                                width: Utils.width(context)/1.55,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(list[index].title,
+                                      style: skranjiRegular(
+                                          color: DynamicColors.black,
+                                          fontSize: 14),),
+                                    Row(
+                                      children: [
+                                        Flexible(
+                                          flex: 3,
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(30),
+                                            child: LinearProgressIndicator(
+                                              color: DynamicColors.buttonColor,
+                                              backgroundColor: Colors.grey,
+                                              minHeight: 8,
+
+
+                                              value: (list[index].progress/100),
+                                            ),
+                                          ),
+                                        ),
+                                        SizedBox(width: 5,),
+                                        Flexible(
+                                          flex: 3,
+                                          child:   Text("${list[index].percent} complete",
+                                            style: skranjiRegular(
+                                                color: DynamicColors.black,
+                                                fontSize: 9),),
+                                        ),
+                                        SizedBox(width: 5,),
+                                        Flexible(
+                                          flex: 2,
+                                          child: Row(
+                                            children: [
+                                              Icon(Icons.watch_later_outlined,color: DynamicColors.buttonColor,size: 15,),
+                                              Text(list[index].time,
+                                                  style: skranjiRegular(
+                                                      color: DynamicColors.black,
+                                                      fontSize: 9)),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+
+
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class AchievementModel {
+  String image;
+  String price;
+  String coins;
+
+  AchievementModel({
+    required this.image,
+    required this.price,
+    required this.coins,
+  });
+}
+
+
+class AchievementCryptoModel {
+  String image;
+  String title;
+  bool isActive;
+
+  AchievementCryptoModel({
+    required this.image,
+    required this.title,
+    this.isActive = false,
+  });
+}

@@ -1,0 +1,18 @@
+<svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_i_2520_686)">
+<path d="M11.6561 27.9945C9.34286 27.9945 7.02961 28.0087 4.71636 27.9912C2.22709 27.9726 0.42 26.4781 0.0767286 24.0301C-0.0653901 23.0166 0.016599 21.9583 0.10843 20.9306C0.250548 19.3496 0.61131 17.8124 1.39187 16.402C2.36484 14.6428 3.81226 13.6118 5.8544 13.5681C6.26107 13.5594 6.70274 13.7234 7.07771 13.9092C7.90418 14.3192 8.66726 14.8692 9.51341 15.2267C11.3948 16.0237 13.2129 15.6957 14.9478 14.7172C15.2484 14.5477 15.5524 14.3728 15.8169 14.1541C16.7188 13.4074 17.7104 13.4457 18.7555 13.7463C20.1876 14.1596 21.212 15.0703 21.8952 16.3594C23.1994 18.8215 23.5274 21.4871 23.2333 24.2029C22.9939 26.4201 21.0228 27.9508 18.6516 27.9956C18.6156 27.9956 18.5784 27.9967 18.5423 27.9967C16.2476 27.9967 13.9519 27.9967 11.6572 27.9967L11.6561 27.9945Z" fill="#FAF4F4"/>
+<path d="M4.74977 6.74909C4.74321 3.01102 7.73097 0.005474 11.461 7.38636e-06C15.2086 -0.00545923 18.2445 3.02414 18.2335 6.75893C18.2215 10.4817 15.2152 13.4676 11.4774 13.4676C7.72223 13.4676 4.75742 10.5068 4.75086 6.74909H4.74977Z" fill="#FAF4F4"/>
+</g>
+<defs>
+<filter id="filter0_i_2520_686" x="0" y="0" width="23.3333" height="32" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_2520_686"/>
+</filter>
+</defs>
+</svg>
