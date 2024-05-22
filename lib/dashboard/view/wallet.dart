@@ -111,7 +111,7 @@ class Wallet extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Total coins spent",
+                        "Total coins purchased",
                         style: skranjiRegular(fontSize: 13),
                       ),
                       SizedBox(
@@ -139,37 +139,37 @@ class Wallet extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(
-              height: 20,
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Total coins purchased",
-                  style: skranjiRegular(fontSize: 13),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                CustomContainer(
-                  buttonPrimaryColor: DynamicColors.buttonColor,
-                  buttonSecondaryColor: DynamicColors.buttonColor,
-                  color: DynamicColors.whiteColor,
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                        top: 15,bottom: 15, left: 10,right: 80),
-                    child: Text(
-                      "6k coins",
-                      style: skranjiRegular(
-                          color: DynamicColors.buttonColor,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w100),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+            // SizedBox(
+            //   height: 20,
+            // ),
+            // Column(
+            //   crossAxisAlignment: CrossAxisAlignment.start,
+            //   children: [
+            //     Text(
+            //       "Total coins purchased",
+            //       style: skranjiRegular(fontSize: 13),
+            //     ),
+            //     SizedBox(
+            //       height: 10,
+            //     ),
+            //     CustomContainer(
+            //       buttonPrimaryColor: DynamicColors.buttonColor,
+            //       buttonSecondaryColor: DynamicColors.buttonColor,
+            //       color: DynamicColors.whiteColor,
+            //       child: Padding(
+            //         padding: const EdgeInsets.only(
+            //             top: 15,bottom: 15, left: 10,right: 80),
+            //         child: Text(
+            //           "6k coins",
+            //           style: skranjiRegular(
+            //               color: DynamicColors.buttonColor,
+            //               fontSize: 16,
+            //               fontWeight: FontWeight.w100),
+            //         ),
+            //       ),
+            //     ),
+            //   ],
+            // ),
             SizedBox(
               height: 20,
             ),

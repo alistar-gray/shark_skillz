@@ -189,7 +189,8 @@ class _QuestQAState extends State<QuestQA> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Container(height: Utils.height(context),
+        width: Utils.width(context),
         decoration: BoxDecoration(
             gradient: LinearGradient(
           colors: [
@@ -397,6 +398,7 @@ class _QuestQAState extends State<QuestQA> {
                                   questModelList[index].isQuestionTrue.value,
                                   index);
                             }),
+                            SizedBox(height: 20,),
                           ],
                         ),
                       );

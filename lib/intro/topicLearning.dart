@@ -6,6 +6,7 @@ import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/appBarWidget.dart';
+import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/intro/iconsModel.dart';
 
@@ -41,17 +42,18 @@ class TopicLearning extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Container(height: Utils.height(context),
+      width: Utils.width(context),
       decoration: BoxDecoration(
-          image: DecorationImage(
+          image: DecorationImage(fit: BoxFit.cover,
               image: Svg("assets/background2.svg")
           )
       ),
       child: Scaffold(
         bottomNavigationBar: SizedBox(
-          height: kTextTabBarHeight + 20,
+          height: kTextTabBarHeight + 30,
           child: Padding(
-            padding: EdgeInsets.only(bottom: 10),
+            padding: EdgeInsets.only(bottom: 20),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: CustomButton(

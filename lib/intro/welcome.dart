@@ -11,10 +11,11 @@ class Welcome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Container(height: Utils.height(context),
+      width: Utils.width(context),
       decoration: BoxDecoration(
           image:
-          DecorationImage(image: AssetImage("assets/gifs/background.gif"))),
+          DecorationImage(fit: BoxFit.cover,image: AssetImage("assets/gifs/background.gif"))),
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: Column(
@@ -82,6 +83,7 @@ class Welcome extends StatelessWidget {
                     color: DynamicColors.buttonSecondaryColor, fontSize: 15),
               ),
             ),
+            SizedBox(height: 20,)
           ],
         ),
       ),

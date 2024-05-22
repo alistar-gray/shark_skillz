@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
@@ -140,6 +141,7 @@ void alertButtonMethod(context,
 
  notAvailableFeature(context,{VoidCallback? onTap}){
   Alert(
+    onWillPopActive: true,
     context: context,
     title: "This feature is not available for guest users",
     closeIcon: SizedBox.shrink(),
@@ -148,7 +150,7 @@ void alertButtonMethod(context,
       children: [
         SizedBox(height: 20,),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Row(
             children: [
               CustomContainer(
@@ -165,7 +167,7 @@ void alertButtonMethod(context,
 
 
               ),
-              Spacer(),
+              SizedBox(width: 10,),
               CustomButton(
                 text: "Sign Up",
                 isLong: true,
@@ -188,10 +190,12 @@ void alertButtonMethod(context,
     style: AlertStyle(
         titleStyle: josefRegular( color: Colors.black, fontWeight: FontWeight.w200),
         backgroundColor: DynamicColors.whiteColor,
+
         animationDuration: Duration(milliseconds: 400),
         animationType: AnimationType.fromTop,
         alertAlignment: Alignment.center,
         isButtonVisible: false,
+
       isOverlayTapDismiss: false
     ),
 

@@ -5,6 +5,7 @@ import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/appBarWidget.dart';
+import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/view/ocean.dart';
 
@@ -13,7 +14,8 @@ class QuizStart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Container(height: Utils.height(context),
+      width: Utils.width(context),
       decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [

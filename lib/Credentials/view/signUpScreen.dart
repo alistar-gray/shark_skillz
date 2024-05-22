@@ -1,10 +1,14 @@
 import 'package:country_picker/country_picker.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
 import 'package:flutter_svg_provider/flutter_svg_provider.dart';
 import 'package:fluttericon/font_awesome5_icons.dart';
 import 'package:fluttericon/modern_pictograms_icons.dart';
 import 'package:get/get.dart';
+import 'package:getwidget/components/checkbox_list_tile/gf_checkbox_list_tile.dart';
+import 'package:getwidget/getwidget.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
@@ -19,12 +23,14 @@ class SignUpScreen extends StatelessWidget {
   final CredentialController controller = Get.find();
   RxBool isPassword = true.obs;
   RxBool isConfirmPassword = true.obs;
+  RxBool checkBox = false.obs;
 
   @override
   Widget build(BuildContext context) {
     return Container(
         decoration: BoxDecoration(
-            image: DecorationImage(image: Svg("assets/background.svg"))),
+            image: DecorationImage(
+                fit: BoxFit.cover, image: Svg("assets/background.svg"))),
         child: Scaffold(
           backgroundColor: Colors.transparent,
 
@@ -42,7 +48,7 @@ class SignUpScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 20,),
                   Text(
@@ -106,7 +112,6 @@ class SignUpScreen extends StatelessWidget {
                     textCapitalization: TextCapitalization.none,
                     isUnderLineBorder: false,
                     onTap: () {
-
                       showCountryPicker(
                         context: context,
                         //Optional.  Can be used to exclude(remove) one ore more country from the countries list (optional).
@@ -125,7 +130,8 @@ class SignUpScreen extends StatelessWidget {
                               SizedBox(height: 10,),
                               AppBarLeading(),
                               SizedBox(height: 20,),
-                              Text("Choose Location",style: josefRegular(color: Colors.black,fontSize: 22),),
+                              Text("Choose Location", style: josefRegular(
+                                  color: Colors.black, fontSize: 22),),
                               SizedBox(height: 10,),
                             ],
                           ),
@@ -231,30 +237,95 @@ class SignUpScreen extends StatelessWidget {
                   }),
 
                   SizedBox(height: 20,),
-                  RichText(
-                    text: TextSpan(children: [
-                      TextSpan(
-                          text: "By signing up in to",
-                          style: skranjiRegular(
-                              fontSize: 12, color: DynamicColors.whiteColor)),
-                      TextSpan(
-                          text: " SharkSkillz ",
-                          style: skranjiRegular(
-                              fontWeight: FontWeight.bold,
-                              color: DynamicColors.buttonPrimaryColor,
-                              fontSize: 12)),
-                      TextSpan(
-                          text: "you agree to our\n",
-                          style: skranjiRegular(
-                              fontSize: 12, color: DynamicColors.whiteColor)),
+                  // Obx(() {
+                  //   return GFCheckboxListTile(
+                  //     padding: EdgeInsets.zero,
+                  //     margin: EdgeInsets.zero,
+                  //     size: 25,
+                  //
+                  //     position: GFPosition.start,
+                  //     value: checkBox.value,
+                  //     onChanged: (value) {
+                  //       checkBox.value = value;
+                  //     },
+                  //     title: RichText(
+                  //       text: TextSpan(children: [
+                  //         TextSpan(
+                  //             text: "By signing up in to",
+                  //             style: skranjiRegular(
+                  //                 fontSize: 12,
+                  //                 color: DynamicColors.whiteColor)),
+                  //         TextSpan(
+                  //             text: " SharkSkillz ",
+                  //             style: skranjiRegular(
+                  //                 fontWeight: FontWeight.bold,
+                  //                 color: DynamicColors.buttonPrimaryColor,
+                  //                 fontSize: 12)),
+                  //         TextSpan(
+                  //             text: "you agree to our\n",
+                  //             style: skranjiRegular(
+                  //                 fontSize: 12,
+                  //                 color: DynamicColors.whiteColor)),
+                  //
+                  //         TextSpan(
+                  //             text: "Terms and Conditions",
+                  //             recognizer: TapGestureRecognizer()
+                  //               ..onTap = () => print('Tap Here onTap'),
+                  //             style: skranjiRegular(
+                  //                 fontWeight: FontWeight.bold,
+                  //                 color: DynamicColors.buttonSecondaryColor,
+                  //                 fontSize: 12)),
+                  //       ]),
+                  //     ),
+                  //   );
+                  // }),
 
-                      TextSpan(
-                          text: "Terms and Conditions",
-                          style: skranjiRegular(
-                              fontWeight: FontWeight.bold,
-                              color: DynamicColors.buttonSecondaryColor,
-                              fontSize: 12)),
-                    ]),
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Obx(() {
+                          return Checkbox(value: checkBox.value,
+                              activeColor: Colors.white,
+                              checkColor: Colors.black,
+                              // fillColor: Colors.white,
+                              onChanged: (value) {
+                                checkBox.value = value!;
+                              });
+                        }),
+                      ),
+                      Expanded(
+                        flex: 9,
+                        child: RichText(
+                          text: TextSpan(children: [
+                            TextSpan(
+                                text: "By signing up in to",
+                                style: skranjiRegular(
+                                    fontSize: 12,
+                                    color: DynamicColors.whiteColor)),
+                            TextSpan(
+                                text: " SharkSkillz ",
+                                style: skranjiRegular(
+                                    fontWeight: FontWeight.bold,
+                                    color: DynamicColors.buttonPrimaryColor,
+                                    fontSize: 12)),
+                            TextSpan(
+                                text: "you agree to our\n",
+                                style: skranjiRegular(
+                                    fontSize: 12,
+                                    color: DynamicColors.whiteColor)),
+
+                            TextSpan(
+                                text: "Terms and Conditions",
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () => print('Tap Here onTap'),
+                                style: skranjiRegular(
+                                    fontWeight: FontWeight.bold,
+                                    color: DynamicColors.buttonSecondaryColor,
+                                    fontSize: 12)),
+                          ]),
+                        ),
+                      ),
+                    ],
                   ),
 
                   SizedBox(height: 20,),
@@ -293,7 +364,8 @@ class SignUpScreen extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        svg.SvgPicture.asset("assets/socialIcons/google.svg", height: 30,),
+                        svg.SvgPicture.asset(
+                          "assets/socialIcons/google.svg", height: 30,),
                         SizedBox(width: 20,),
                         Text(
                             "Continue with Google",
@@ -312,7 +384,8 @@ class SignUpScreen extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        svg.SvgPicture.asset("assets/socialIcons/fb.svg", height: 30,),
+                        svg.SvgPicture.asset(
+                          "assets/socialIcons/fb.svg", height: 30,),
                         SizedBox(width: 20,),
                         Text(
                             "Continue with Facebook",

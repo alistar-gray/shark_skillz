@@ -8,8 +8,10 @@ import 'package:sharkSkills/Credentials/view/resetPassword.dart';
 import 'package:sharkSkills/Credentials/view/selectionScreen.dart';
 import 'package:sharkSkills/Credentials/view/signUpScreen.dart';
 import 'package:sharkSkills/dashboard/data/dashboardBinding.dart';
+import 'package:sharkSkills/dashboard/view/achievementProgress.dart';
 import 'package:sharkSkills/dashboard/view/courses.dart';
 import 'package:sharkSkills/dashboard/view/dashboard.dart';
+import 'package:sharkSkills/dashboard/view/quest/view/beforeQuizStart.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/completeQuest.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/quizStart.dart';
@@ -59,7 +61,7 @@ class AppPages {
     GetPage(name: _Paths.otpScreen,
         page: () => OTPScreen()),
     GetPage(name: _Paths.editProfile,
-        page: () => EditProfile()),
+        page: () => EditProfile(),binding: DashboardBinding()),
 
     ///Dashboard
     GetPage(name: _Paths.dashboard,
@@ -70,6 +72,8 @@ class AppPages {
         page: () => Courses()),
     GetPage(name: _Paths.shop,
         page: () => Shop()),
+    GetPage(name: _Paths.achievementProgress,
+        page: () => AchievementProgress()),
 
 
     ///Quest
@@ -79,6 +83,8 @@ class AppPages {
         page: () => CompleteQuest()),
     GetPage(name: _Paths.quizStart,
         page: () => QuizStart()),
+    GetPage(name: _Paths.beforeQuizStart,
+        page: () => BeforeQuizStart()),
 
   ];
 }

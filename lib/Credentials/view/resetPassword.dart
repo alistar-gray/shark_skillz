@@ -22,7 +22,7 @@ class ResetPassword extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
         decoration: BoxDecoration(
-            image: DecorationImage(image: Svg("assets/background.svg"))),
+            image: DecorationImage(fit: BoxFit.cover,image: Svg("assets/background.svg"))),
         child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: AppBar(

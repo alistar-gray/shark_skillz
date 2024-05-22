@@ -49,7 +49,8 @@ class Courses extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-      return Container(
+      return Container(height: Utils.height(context),
+        width: Utils.width(context),
         decoration: BoxDecoration(
             gradient: LinearGradient(
           colors: [

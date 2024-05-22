@@ -18,6 +18,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'Shark Skills',
+
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -47,7 +48,8 @@ class MyApp extends StatelessWidget {
         return child;
       },
       // initialRoute: AppPages.initial,
-      initialRoute: Routes.splashScreen,
+       initialRoute: Routes.splashScreen,
+      // initialRoute: Routes.dashboard,
       getPages: AppPages.routes,
     );
   }

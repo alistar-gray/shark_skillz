@@ -96,8 +96,11 @@ class CustomContainer extends StatelessWidget {
     this.borderColor,
     this.buttonPrimaryColor,
     this.buttonSecondaryColor,
+    this.buttonGradientColor1,
+    this.buttonGradientColor2,
     this.child,
     this.height,
+    this.isGradient = false,
     this.width,
     this.contentPadding,
     this.padding = EdgeInsets.zero,
@@ -108,11 +111,14 @@ class CustomContainer extends StatelessWidget {
   final BorderRadius? borderRadius;
   final Border? border;
   final Color? color;
+  final bool? isGradient;
   final double? height;
   final double? width;
   final EdgeInsets? contentPadding;
   final Color? buttonPrimaryColor;
   final Color? buttonSecondaryColor;
+  final Color? buttonGradientColor1;
+  final Color? buttonGradientColor2;
   final Color? borderColor;
   final Widget? child;
   final EdgeInsets? padding;
@@ -146,7 +152,17 @@ class CustomContainer extends StatelessWidget {
                   decoration: decoration ??
                       BoxDecoration(
                           borderRadius: borderRadius ?? BorderRadius.circular(10),
-                          color: color ?? DynamicColors.buttonColor,
+                          color:isGradient == true?null: color ?? DynamicColors.buttonColor,
+                          gradient: isGradient == false?null:
+                          LinearGradient(
+                            colors: [
+                             buttonGradientColor1?? DynamicColors.buttonPrimaryColor,
+                             buttonGradientColor2?? DynamicColors.buttonSecondaryColor,
+                            ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+
+                          ),
                           border: border ??
                               Border.all(
                                   color: borderColor ?? Colors.transparent)),

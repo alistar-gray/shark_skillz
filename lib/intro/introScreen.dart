@@ -21,9 +21,10 @@ class IntroScreen extends StatelessWidget {
   ];
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Container(height: Utils.height(context),
+      width: Utils.width(context),
       decoration: BoxDecoration(
-          image: DecorationImage(
+          image: DecorationImage(fit: BoxFit.cover,
               image: Svg("assets/background.svg")
           )
       ),

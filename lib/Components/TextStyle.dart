@@ -15,7 +15,7 @@ skranjiRegular(
       fontSize: fontSize ?? 18,
       color: color ?? DynamicColors.whiteColor,
       fontWeight: fontWeight ?? FontWeight.w100,
-      fontFamily: 'regular',
+      fontFamily: 'josefRegular',
       letterSpacing: latterSpacing ?? 0,
       overflow: textOverflow);
 }
@@ -32,7 +32,7 @@ skranjiBold(
       fontStyle: fontStyle ?? FontStyle.normal,
       color: color ?? DynamicColors.whiteColor,
       fontWeight: fontWeight ?? FontWeight.w500,
-      fontFamily: 'bold',
+      fontFamily: 'josefBold',
       letterSpacing: latterSpacing ?? 0,
       overflow: textOverflow);
 }

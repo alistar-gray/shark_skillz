@@ -134,8 +134,7 @@ class CoverImage extends StatelessWidget {
             height: customHeight,
             width: customWidth,
             decoration: BoxDecoration(
-              image: DecorationImage(
-                fit: BoxFit.cover,
+              image: DecorationImage(fit: BoxFit.cover,
                 image: CachedNetworkImageProvider(coverDummyImage),
               ),
             ),
@@ -222,8 +221,7 @@ class CoverImage extends StatelessWidget {
                     height: customHeight,
                     width: customWidth,
                     decoration: BoxDecoration(
-                      image: DecorationImage(
-                        fit: BoxFit.cover,
+                      image: DecorationImage(fit: BoxFit.cover,
                         image: CachedNetworkImageProvider(coverDummyImage),
                       ),
                     ),

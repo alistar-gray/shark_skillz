@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
@@ -27,8 +29,13 @@ class EditProfile extends StatelessWidget {
 
       appBar: AppBar(
         elevation: 5,
+        toolbarHeight: Platform.isIOS?kToolbarHeight:kToolbarHeight+10,
         backgroundColor: DynamicColors.secondaryColor,
-        automaticallyImplyLeading: false,
+        leadingWidth:Platform.isIOS?null: 50,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 10, ),
+          child: AppBarLeading(),
+        ),
         title: Text(
           "Edit Profile",
           style: skranjiRegular(color: DynamicColors.whiteColor),
@@ -55,8 +62,7 @@ class EditProfile extends StatelessWidget {
                       height: 80,
                       decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          image: DecorationImage(
-                              fit: BoxFit.cover,
+                          image: DecorationImage(fit: BoxFit.cover,
                               image: CachedNetworkImageProvider(profileTwo))),
                     ),
                   ),

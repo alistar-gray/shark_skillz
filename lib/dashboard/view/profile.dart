@@ -1,15 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
-import 'package:sharkSkills/Components/utils.dart';
+ import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/intro/iconsModel.dart';
 
@@ -17,8 +16,6 @@ class Profile extends StatelessWidget {
   Profile({super.key});
 
   List<AchievementModel> achievementList = [
-    AchievementModel(
-        image: "assets/achievement/ach1.svg", coins: "5k", price: "Points"),
     AchievementModel(
         image: "assets/achievement/ach2.svg", coins: "5k", price: "Coins"),
     AchievementModel(
@@ -30,19 +27,25 @@ class Profile extends StatelessWidget {
 
   List<AchievementCryptoModel> achievementCryptoList = [
     AchievementCryptoModel(
-        image: "assets/badges/bitcoinMaster.svg",isActive:true,
+        image: "assets/badges/btcMaster.svg",
+        image2: "assets/badges/btcMasterGrey.svg",
+        isActive:true,
         title: "Bitcoin Master"),
     AchievementCryptoModel(
         image: "assets/badges/businessMaster.svg",
+        image2: "assets/badges/businessMasterGrey.svg",
         title: "Business Master"),
     AchievementCryptoModel(
-        image: "assets/badges/businessMoney.svg",
+        image: "assets/badges/businessMoneyMaster.svg",
+        image2: "assets/badges/businessMoneyMasterGrey.svg",
         title: "Money Master"),
     AchievementCryptoModel(
         image: "assets/badges/cryptoMaster.svg",
+        image2: "assets/badges/cryptoMasterGrey.svg",
         title: "Crypto Master"),
     AchievementCryptoModel(
         image: "assets/badges/aiMaster.svg",
+        image2: "assets/badges/aiMasterGrey.svg",
         title: "A.I Master"),
   ];
 
@@ -106,7 +109,7 @@ class Profile extends StatelessWidget {
                             buttonSecondaryColor: DynamicColors.accentColor,
                             buttonPrimaryColor: DynamicColors.accentColor,
                             onTap: () {
-
+                              Get.back();
                             },
                             padding: EdgeInsets.symmetric(vertical: 12, horizontal: 30),
                             borderColor: Colors.transparent,
@@ -122,7 +125,7 @@ class Profile extends StatelessWidget {
                             text: "Logout",
                             isLong: true,
                             onTap: () {
-
+                              Get.offAllNamed(Routes.selectionScreen);
                             },
                             padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
                             borderColor: Colors.transparent,
@@ -166,8 +169,7 @@ class Profile extends StatelessWidget {
                           height: 80,
                           decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              image: DecorationImage(
-                                  fit: BoxFit.cover,
+                              image: DecorationImage(fit: BoxFit.cover,
                                   image: CachedNetworkImageProvider(profileTwo))),
                         ),
                       ),
@@ -235,25 +237,26 @@ class Profile extends StatelessWidget {
                       return Padding(
                         padding: const EdgeInsets.only(right: 10),
                         child: CustomContainer(
-                          width: Utils.width(context)/3.1,
+                          width: Utils.width(context)/2.4,
                           color: Colors.white,
                           buttonSecondaryColor: DynamicColors.buttonColor,
                           buttonPrimaryColor: DynamicColors.buttonColor,
                           child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              SizedBox(height: 20,),
+                              SizedBox(height: 10,),
                               svg.SvgPicture.asset(achievementList[index].image,height: 50,),
                               SizedBox(height: 10,),
                               Text(
                                 achievementList[index].coins,
-                                style: skranjiRegular(fontSize: 16,color: Colors.black),
+                                style: josefRegular(fontSize: 16,color: Colors.black),
                               ),
-                              SizedBox(height: 10,),
+                              SizedBox(height: 5,),
                               Text(
                                 achievementList[index].price,
-                                style: skranjiRegular(fontSize: 16,color: Colors.black),
+                                style: josefRegular(fontSize: 16,color: Colors.black),
                               ),
-                              SizedBox(height: 10,),
+
                             ],
                           ),
                         ),
@@ -275,14 +278,24 @@ class Profile extends StatelessWidget {
                       return Padding(
                         padding: const EdgeInsets.only(right: 10),
                         child: CustomContainer(
+                          onTap: (){
+                            if(achievementCryptoList[index].isActive == false){
+                              Get.toNamed(Routes.achievementProgress,arguments: {
+                                "image":achievementCryptoList[index].image2,
+                                "name":achievementCryptoList[index].title
+                              });
+                            }
+                          },
                           width: Utils.width(context)/2.5,
-                          color: Colors.white,
+                          color:achievementCryptoList[index].isActive == false?Colors.grey: Colors.white,
                           buttonSecondaryColor: DynamicColors.buttonColor,
                           buttonPrimaryColor: DynamicColors.buttonColor,
                           child: Column(
                             children: [
                               SizedBox(height: 20,),
-                              svg.SvgPicture.asset(achievementCryptoList[index].image,height: 50,),
+                              achievementCryptoList[index].isActive == false?
+                              SvgPicture.asset(achievementCryptoList[index].image2,height: 50,)
+                              :SvgPicture.asset(achievementCryptoList[index].image,height: 50,),
                               SizedBox(height: 10,),
 
                               Text(
@@ -315,6 +328,7 @@ class Profile extends StatelessWidget {
               SizedBox(
                 height: 20,
               ),
+
               ListView.builder (
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
@@ -415,11 +429,13 @@ class AchievementModel {
 
 class AchievementCryptoModel {
   String image;
+  String image2;
   String title;
   bool isActive;
 
   AchievementCryptoModel({
     required this.image,
+    required this.image2,
     required this.title,
     this.isActive = false,
   });

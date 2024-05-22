@@ -23,12 +23,14 @@ abstract class Routes {
   ///Dashboard
   static const dashboard = _Paths.dashboard;
   static const courses = _Paths.courses;
+  static const achievementProgress = _Paths.achievementProgress;
   static const shop = _Paths.shop;
 
   ///Quest
   static const questQA = _Paths.questQA;
   static const completeQuest = _Paths.completeQuest;
   static const quizStart = _Paths.quizStart;
+  static const beforeQuizStart = _Paths.beforeQuizStart;
 
 }
 
@@ -52,11 +54,13 @@ abstract class _Paths {
   ///Dashboard
   static const dashboard = '/dashboard';
   static const courses = '/courses';
+  static const achievementProgress = '/achievementProgress';
   static const shop = '/shop';
 
   ///Quest
   static const questQA = '/questQA';
   static const completeQuest = '/completeQuest';
   static const quizStart = '/quizStart';
+  static const beforeQuizStart = '/beforeQuizStart';
 
 }

@@ -25,8 +25,11 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: Utils.height(context),
+      width: Utils.width(context),
       decoration: BoxDecoration(
-          image: DecorationImage(
+          image: DecorationImage(fit: BoxFit.cover,
+            
               image: Svg("assets/background.svg")
           )
       ),

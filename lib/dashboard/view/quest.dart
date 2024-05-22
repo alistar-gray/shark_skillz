@@ -27,7 +27,7 @@ class Quest extends StatelessWidget {
     ),
     QuestModel(
       question: "Answer the question from the whole pool of questions.",
-      type: "Challenge",
+      type: "Easy",
       reward: "20",
     ),
   ];

@@ -1,6 +1,7 @@
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:country_flags/country_flags.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -330,7 +331,7 @@ class Leaderboard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 40),
+                    padding: const EdgeInsets.only(top: 80),
                     child: Stack(
                       alignment: Alignment(0, 1.7),
                       children: [
@@ -342,8 +343,7 @@ class Leaderboard extends StatelessWidget {
                             height: 90,
                             decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                image: DecorationImage(
-                                    fit: BoxFit.cover,
+                                image: DecorationImage(fit: BoxFit.cover,
                                     alignment: Alignment.topCenter,
                                     image:
                                         CachedNetworkImageProvider(usersList[1].image))),
@@ -358,37 +358,47 @@ class Leaderboard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Stack(
-                    alignment: Alignment(0, 2),
-                    children: [
-                      CustomContainer(
-                        borderRadius: BorderRadius.circular(100),
-                        contentPadding: EdgeInsets.all(3),
-                        buttonPrimaryColor: DynamicColors.buttonRedPrimary,
-                        buttonSecondaryColor: DynamicColors.buttonRedSecondary,
-                        child: Container(
-                          width: 100,
-                          height: 100,
-                          decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              // border: Border.all(color: DynamicColors.buttonSecondaryColor,width: 2),
-                              image: DecorationImage(
-                                  fit: BoxFit.cover,
-                                  alignment: Alignment.topCenter,
-                                  image:
-                                      CachedNetworkImageProvider(usersList[0].image))),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: Column(
+                      children: [
+                        SvgPicture.asset(
+                          "assets/crown.svg",
+                          height: 30,
                         ),
-                      ),
-                      Align(
-                          alignment: Alignment(0, 2),
-                          child: SvgPicture.asset(
-                            "assets/1st.svg",
-                            height: 50,
-                          )),
-                    ],
+                        Stack(  alignment: Alignment(0, 2),
+                          children: [
+                            CustomContainer(
+                              borderRadius: BorderRadius.circular(100),
+                              contentPadding: EdgeInsets.all(3),
+                              buttonPrimaryColor: DynamicColors.buttonRedPrimary,
+                              buttonSecondaryColor: DynamicColors.buttonRedSecondary,
+                              child: Container(
+                                width: 100,
+                                height: 100,
+                                decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    // border: Border.all(color: DynamicColors.buttonSecondaryColor,width: 2),
+                                    image: DecorationImage(fit: BoxFit.cover,
+                                        alignment: Alignment.topCenter,
+                                        image:
+                                            CachedNetworkImageProvider(usersList[0].image))),
+                              ),
+                            ),
+
+                            Align(
+                                alignment: Alignment(0, 2),
+                                child: SvgPicture.asset(
+                                  "assets/1st.svg",
+                                  height: 50,
+                                )),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(top: 40),
+                    padding: const EdgeInsets.only(top: 80),
                     child: Stack(
                       alignment: Alignment(0, 1.7),
                       children: [
@@ -402,8 +412,7 @@ class Leaderboard extends StatelessWidget {
                             height: 90,
                             decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                image: DecorationImage(
-                                  fit: BoxFit.cover,
+                                image: DecorationImage(fit: BoxFit.cover,
                                     alignment: Alignment.topCenter,
                                     image: CachedNetworkImageProvider(
                                         usersList[2].image))),

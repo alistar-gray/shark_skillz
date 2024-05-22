@@ -218,7 +218,7 @@ class BottomBarBubbleIconState extends State<BottomBarBubbleIcon>
         textAlign: TextAlign.center,
         overflow: TextOverflow.ellipsis,
         style: (widget.item.labelTextStyle ?? const TextStyle()).copyWith(
-          color: _isSelect ? widget.color : colorGrey5,
+          color: widget.item.labelTextStyle!.color,
         ),
       );
     } else {

@@ -17,7 +17,7 @@ class SelectionScreen extends StatelessWidget {
       height: Utils.height(context),
         width: Utils.width(context),
         decoration: BoxDecoration(
-            image: DecorationImage(image: AssetImage("assets/gifs/background.gif"))),
+            image: DecorationImage(fit: BoxFit.cover,image: AssetImage("assets/gifs/background.gif"))),
         child: Scaffold(
           backgroundColor: Colors.transparent,
           body: Padding(
