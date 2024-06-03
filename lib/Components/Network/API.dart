@@ -10,6 +10,7 @@ import 'package:bot_toast/bot_toast.dart';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart' as getx;
 import 'package:get_storage/get_storage.dart';
+import 'package:sharkSkills/Routes/app_pages.dart';
 import 'Url.dart';
 
 const String profileOne = "https://firebasestorage.googleapis.com/v0/b/sharkskills-d4736.appspot.com/o/1stProfile.jpeg?alt=media&token=83e88a97-4a4c-4bcc-8ed3-f35a9300fcd3";
@@ -20,7 +21,6 @@ final String baseUrl = Environment().config.baseUrl;
 final String apiUrl = Environment().config.apiUrl;
 final String imageUrl = Environment().config.imageUrl;
 final String socketUrl = Environment().config.socketUrl;
-final String alterEgoSocketUrl = Environment().config.alterEgoSocketUrl;
 
 const String mapKey = "AIzaSyC_-hLFYGAJC_IBMnFBKZLq2IS1qr7tJgQ";
 const String groupPlaceholder =
@@ -417,7 +417,7 @@ class Api {
         case 401:
           if(firstTime == true){
             Api.singleton.sp.erase();
-            // getx.Get.offAllNamed(Routes.login);
+            getx.Get.offAllNamed(Routes.selectionScreen);
             BotToast.showText(text: "Your session has been expired");
           }else{
             BotToast.showText(text: response.data["message"].toString());
@@ -436,6 +436,9 @@ class Api {
           getx.Get.back();
           return response;
         case 404:
+          BotToast.showText(text: response.data["message"].toString());
+          return response;
+        case 422:
           BotToast.showText(text: response.data["message"].toString());
           return response;
         case 403:

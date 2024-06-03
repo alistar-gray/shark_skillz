@@ -4,6 +4,8 @@ import 'package:fluttericon/font_awesome5_icons.dart';
 import 'package:fluttericon/modern_pictograms_icons.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
+import 'package:otp_text_field/otp_field.dart';
+import 'package:otp_text_field/style.dart';
 
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
@@ -18,6 +20,7 @@ class ResetPassword extends StatelessWidget {
   final CredentialController controller = Get.find();
   RxBool isPassword = true.obs;
   RxBool isConfirmPassword = true.obs;
+  String? otp;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -61,6 +64,21 @@ class ResetPassword extends StatelessWidget {
                             fontSize: 12, color: DynamicColors.whiteColor)),
                   ),
                   SizedBox(height: 50,),
+                  OTPTextField(
+                    color: DynamicColors.primaryColor.withOpacity(0.7),
+                    controller: controller.controller,
+                    length: 4,
+                    width: MediaQuery.of(context).size.width,
+                    fieldWidth: 45,
+
+                    style: skranjiRegular(fontSize: 17),
+                    textFieldAlignment: MainAxisAlignment.spaceAround,
+                    fieldStyle: FieldStyle.box,
+                    onCompleted: (pin) {
+                      otp = pin;
+                    },
+                  ),
+                  SizedBox(height: 20,),
                   Obx(() {
                     return CustomTextField(
                       controller: controller.resetPasswordController,
@@ -69,7 +87,7 @@ class ResetPassword extends StatelessWidget {
                       hint: "Password",
                       textCapitalization: TextCapitalization.none,
                       isUnderLineBorder: false,
-                      isEmail: true,
+                      obscureText: isPassword.value,
                       prefixIcon: Icon(
                         ModernPictograms.lock, color: Colors.grey,),
                       suffixIcon: InkWell(
@@ -95,9 +113,10 @@ class ResetPassword extends StatelessWidget {
                       mainPadding: EdgeInsets.zero,
                       padding: EdgeInsets.only(top: 12),
                       hint: "Confirm Password",
+                      obscureText: isConfirmPassword.value,
                       textCapitalization: TextCapitalization.none,
                       isUnderLineBorder: false,
-                      isEmail: true,
+                      isConfirmPasswordReset: true,
                       suffixIcon: InkWell(
                         onTap: () {
                           isConfirmPassword.value = !isConfirmPassword.value;

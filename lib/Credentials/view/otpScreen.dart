@@ -1,28 +1,65 @@
+import 'dart:async';
+
+import 'package:bot_toast/bot_toast.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg_provider/flutter_svg_provider.dart';
-import 'package:fluttericon/modern_pictograms_icons.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
 import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
-
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/appBarWidget.dart';
-import 'package:sharkSkills/Components/textField.dart';
 import 'package:sharkSkills/Credentials/controller/credentialController.dart';
-import 'package:sharkSkills/Routes/app_pages.dart';
 
-class OTPScreen extends StatelessWidget {
+class OTPScreen extends StatefulWidget {
   OTPScreen({super.key});
 
+  @override
+  State<OTPScreen> createState() => _OTPScreenState();
+}
+
+class _OTPScreenState extends State<OTPScreen> {
   final CredentialController controller = Get.find();
+
+  String? email = Get.arguments == null ? null : Get.arguments["String"];
+
+  String? otp;
+  Timer? _timer;
+  final RxInt _start = 60.obs;
+
+  void startTimer() {
+    const oneSec = Duration(seconds: 1);
+    _timer = Timer.periodic(
+      oneSec,
+          (Timer timer) {
+        if (_start.value == 0) {
+          setState(() {
+            timer.cancel();
+          });
+        } else {
+          setState(() {
+            _start.value--;
+          });
+        }
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
         decoration: BoxDecoration(
-            image: DecorationImage(fit: BoxFit.cover,image: Svg("assets/background.svg"))),
+            image: DecorationImage(
+                fit: BoxFit.cover, image: Svg("assets/background.svg"))),
         child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: AppBar(
@@ -73,46 +110,64 @@ class OTPScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 30),
                     child: OTPTextField(
                       color: DynamicColors.primaryColor.withOpacity(0.7),
-
+                      controller: controller.controller,
                       length: 4,
-                      width: MediaQuery.of(context).size.width,
+                      keyboardType: TextInputType.number,
+                      width: MediaQuery
+                          .of(context)
+                          .size
+                          .width,
                       fieldWidth: 45,
 
                       style: skranjiRegular(fontSize: 17),
                       textFieldAlignment: MainAxisAlignment.spaceAround,
                       fieldStyle: FieldStyle.box,
                       onCompleted: (pin) {
-                        print("Completed: $pin");
+                        otp = pin;
                       },
                     ),
                   ),
                   SizedBox(height: 30,),
-              RichText(
-                text: TextSpan(children: [
-                  TextSpan(
-                      text: "Didn’t received OTP? ",
-                      style: skranjiRegular(
-                          fontSize: 14, color: DynamicColors.whiteColor)),
-                  TextSpan(
-                      text: "Send Again!",
-                      style: skranjiRegular(
-                          fontWeight: FontWeight.bold,
-                          color: DynamicColors.buttonSecondaryColor,
-                          fontSize: 14)),
-                ])),
+                  Obx(() {
+                    return RichText(
+                        text: TextSpan(children: [
+                          TextSpan(
+                              text: "Didn’t received OTP? ",
+                              style: skranjiRegular(
+                                  fontSize: 14,
+                                  color: DynamicColors.whiteColor)),
+                          TextSpan(
+                              text:_start.value == 0?"Send Again!": "Send Again in $_start sec",
+                              recognizer: TapGestureRecognizer()..onTap = () {
+                                if(_start.value == 0){
+                                  controller.resendOtp(email == null?"email_otp":"forget_otp",email: email,token:token);
+                                }
+                              },
+
+                              style: skranjiRegular(
+                                  fontWeight: FontWeight.bold,
+                                  color: DynamicColors.buttonSecondaryColor,
+                                  fontSize: 14)),
+                        ]));
+                  }),
                   SizedBox(height: 30,),
 
                   CustomButton(
                     text: "Verify",
                     isLong: true,
                     onTap: () {
-                      Get.toNamed(Routes.resetPassword);
+                      if (otp != null) {
+                        controller.verifyOTP(otp);
+                      } else {
+                        BotToast.showText(text: "OTP is empty");
+                      }
                     },
                     padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
                     borderColor: Colors.transparent,
                     borderRadius: BorderRadius.circular(10),
                     style: skranjiBold(
-                        color: DynamicColors.buttonSecondaryColor, fontSize: 15),
+                        color: DynamicColors.buttonSecondaryColor,
+                        fontSize: 15),
                   ),
 
 

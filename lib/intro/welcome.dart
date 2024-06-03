@@ -5,9 +5,11 @@ import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
+import 'package:sharkSkills/intro/data/introController.dart';
 
 class Welcome extends StatelessWidget {
-  const Welcome({super.key});
+  Welcome({super.key});
+  IntroController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {

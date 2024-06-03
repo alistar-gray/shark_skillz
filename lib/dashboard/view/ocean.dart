@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
 import 'package:flutter_svg_provider/flutter_svg_provider.dart';
 import 'package:get/get.dart';
@@ -9,231 +7,215 @@ import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/customPaint.dart';
+import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
-import 'package:super_tooltip/super_tooltip.dart';
+import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 
 class OceanScreen extends StatelessWidget {
   OceanScreen({super.key});
 
-  final _controller = SuperTooltipController();
-
-  List<OceanStages> oceanStages = [
-    OceanStages(
-        id: 1, isLock: false, activeStars: 0, isOnLastStage: true, stage: "1"),
-    OceanStages(
-        id: 2, isLock: true, activeStars: 0, isOnLastStage: true, stage: "2"),
-    OceanStages(
-        id: 3, isLock: true, activeStars: 0, isOnLastStage: false, stage: "3"),
-    OceanStages(
-        id: 4, isLock: true, activeStars: 0, isOnLastStage: false, stage: "4"),
-    OceanStages(
-        id: 5, isLock: true, activeStars: 0, isOnLastStage: false, stage: "5"),
-    OceanStages(
-        id: 6, isLock: true, activeStars: 0, isOnLastStage: false, stage: "6"),
-    OceanStages(
-        id: 7, isLock: true, activeStars: 0, isOnLastStage: false, stage: "7"),
-    OceanStages(
-        id: 8, isLock: true, activeStars: 0, isOnLastStage: false, stage: "8"),
-    OceanStages(
-        id: 9, isLock: true, activeStars: 0, isOnLastStage: false, stage: "9"),
-    OceanStages(
-        id: 10,
-        isLock: true,
-        activeStars: 0,
-        isOnLastStage: false,
-        stage: "10"),
-    OceanStages(
-        id: 11,
-        isLock: true,
-        activeStars: 0,
-        isOnLastStage: false,
-        stage: "11"),
-    OceanStages(
-        id: 12,
-        isLock: true,
-        activeStars: 0,
-        isOnLastStage: false,
-        stage: "12"),
-  ];
-
+  DashboardController controller = Get.find();
+  
   @override
   Widget build(BuildContext context) {
     print("width is ${Utils.width(context)}");
-    return Container(
-      decoration: BoxDecoration(),
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            Align(
-              alignment: Alignment.topCenter,
-              child: Padding(
-                padding: const EdgeInsets.only(
-                    left: 10, right: 10, top: kToolbarHeight),
-                child: GestureDetector(
-                  onTap: () {
-                    if (Api.singleton.sp.read("guest") == true) {
-                      Future.delayed(Duration(microseconds: 100), () {
-                        notAvailableFeature(context, onTap: () {
-                          Get.back();
-                          Get.back();
+    return GetBuilder<DashboardController>(builder: (controller) {
+
+      if(controller.oceansStagesModel == null){
+        return Center(
+          child: LoaderClass(),
+        );
+      }
+      return Container(
+        decoration: BoxDecoration(),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Align(
+                alignment: Alignment.topCenter,
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      left: 10, right: 10, top: kToolbarHeight),
+                  child: controller.oceansModel == null?SizedBox.shrink(): GestureDetector(
+                    onTap: () {
+                      if (Api.singleton.sp.read("guest") == true) {
+                        Future.delayed(Duration(microseconds: 100), () {
+                          notAvailableFeature(context, onTap: () {
+                            Get.back();
+                            Get.back();
+                          });
                         });
-                      });
-                    }
-                    Get.toNamed(Routes.courses);
-                  },
-                  child: Row(
-                    children: [
-                      Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(3),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                "Business and money skillz",
-                                style: skranjiRegular(
-                                    color: DynamicColors.buttonColor,
-                                    fontSize: 15),
-                              ),
-                              SizedBox(
-                                width: 5,
-                              ),
-                              Icon(
-                                Icons.keyboard_arrow_down_sharp,
-                                color: DynamicColors.buttonColor,
-                              )
-                            ],
+                      }
+                      Get.toNamed(Routes.courses);
+                    },
+                    child: Row(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(3),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  controller.oceansModel!.data!.data!.singleWhere((e)=>e.userSelectedOcean == true).ocean!.name??"",
+                                  style: skranjiRegular(
+                                      color: DynamicColors.buttonColor,
+                                      fontSize: 15),
+                                ),
+                                SizedBox(
+                                  width: 5,
+                                ),
+                                Icon(
+                                  Icons.keyboard_arrow_down_sharp,
+                                  color: DynamicColors.buttonColor,
+                                )
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      Spacer(),
-                      CoinWidget(),
-                    ],
+                        Spacer(),
+                        CoinWidget(),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            SizedBox(
-              height: 50,
-            ),
+              SizedBox(
+                height: 50,
+              ),
 
-            ///Top Lock Circle
-            // Column(
-            //   children: [
-            //     Align(
-            //         alignment: Alignment(0.1, 0),
-            //         child: svg.SvgPicture.asset("assets/stage.svg")),
-            //     SizedBox(
-            //       height: 40,
-            //     ),
-            //     Stack(
-            //       alignment: Alignment(0.3, -1.5),
-            //       children: [
-            //         ///Top Border Curved Line
-            //
-            //         Align(
-            //             alignment: Alignment(-0.5, -0.2),
-            //             child: svg.SvgPicture.asset(
-            //                 "assets/bottom/topDotted.svg")),
-            //
-            //         Align(
-            //           alignment: Alignment(0.3, -0.6),
-            //           child: SizedBox(
-            //             width: 100,
-            //             height: 80,
-            //             child: Stack(
-            //               children: [
-            //                 Container(
-            //                   height: 70,
-            //                   width: 70,
-            //                   decoration: BoxDecoration(
-            //                       shape: BoxShape.circle,
-            //                       color: DynamicColors.buttonSecondaryColor),
-            //                   child: Container(
-            //                     margin: EdgeInsets.only(
-            //                         top: 1, bottom: 2, right: 3),
-            //                     decoration: BoxDecoration(
-            //                         shape: BoxShape.circle,
-            //                         color: DynamicColors.buttonColor,
-            //                         image: DecorationImage(fit: BoxFit.cover,
-            //                             image: Svg("assets/lock.svg"))),
-            //                   ),
-            //                 ),
-            //                 Align(
-            //                     alignment: Alignment(1, -5),
-            //                     child:
-            //                         svg.SvgPicture.asset("assets/topStar.svg")),
-            //               ],
-            //             ),
-            //           ),
-            //         ),
-            //       ],
-            //     ),
-            //   ],
-            // ),
+              ///Top Lock Circle
+              // Column(
+              //   children: [
+              //     Align(
+              //         alignment: Alignment(0.1, 0),
+              //         child: svg.SvgPicture.asset("assets/stage.svg")),
+              //     SizedBox(
+              //       height: 40,
+              //     ),
+              //     Stack(
+              //       alignment: Alignment(0.3, -1.5),
+              //       children: [
+              //         ///Top Border Curved Line
+              //
+              //         Align(
+              //             alignment: Alignment(-0.5, -0.2),
+              //             child: svg.SvgPicture.asset(
+              //                 "assets/bottom/topDotted.svg")),
+              //
+              //         Align(
+              //           alignment: Alignment(0.3, -0.6),
+              //           child: SizedBox(
+              //             width: 100,
+              //             height: 80,
+              //             child: Stack(
+              //               children: [
+              //                 Container(
+              //                   height: 70,
+              //                   width: 70,
+              //                   decoration: BoxDecoration(
+              //                       shape: BoxShape.circle,
+              //                       color: DynamicColors.buttonSecondaryColor),
+              //                   child: Container(
+              //                     margin: EdgeInsets.only(
+              //                         top: 1, bottom: 2, right: 3),
+              //                     decoration: BoxDecoration(
+              //                         shape: BoxShape.circle,
+              //                         color: DynamicColors.buttonColor,
+              //                         image: DecorationImage(fit: BoxFit.cover,
+              //                             image: Svg("assets/lock.svg"))),
+              //                   ),
+              //                 ),
+              //                 Align(
+              //                     alignment: Alignment(1, -5),
+              //                     child:
+              //                         svg.SvgPicture.asset("assets/topStar.svg")),
+              //               ],
+              //             ),
+              //           ),
+              //         ),
+              //       ],
+              //     ),
+              //   ],
+              // ),
 
-            Utils.width(context)> 410?   SizedBox(
-                width: 410,
-                child: Center(child: OceansList(oceanStages: oceanStages))):
-            OceansList(oceanStages: oceanStages),
-          ],
+              SizedBox(
+                  width: Utils.width(context) > 410
+                      ? 410
+                      : Utils.width(context) < 410 && Utils.width(context) > 390
+                      ? 400
+                      : 410,
+                  child: Center(child: OceansList())),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }
 
 class OceansList extends StatelessWidget {
-  const OceansList({
+   OceansList({
     super.key,
-    required this.oceanStages,
   });
 
-  final List<OceanStages> oceanStages;
+  DashboardController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
 
-        ///if length is 11
+      ///if length is 11
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
         padding: EdgeInsets.zero,
-        itemCount: oceanStages.length.isEven
-            ? oceanStages.length ~/ 2
-            : (oceanStages.length / 2).toDouble().ceil(),
+        itemCount: controller.oceansStagesModel!.data!.length.isEven
+            ? controller.oceansStagesModel!.data!.length ~/ 2
+            : (controller.oceansStagesModel!.data!.length / 2).toDouble().ceil(),
         itemBuilder: (context, i) {
           int j = (i - 1) + (i + 1);
           int index = i == 0 ? 0 : j;
           int jIndex = index + 1;
           print("index is $index");
           print("jIndex is $jIndex");
-          // print("ocean is ${(oceanStages.length / 2).toDouble().ceil()}");
+          // print("ocean is ${(controller.oceansStagesModel!.data!.length / 2).toDouble().ceil()}");
           return Column(
             children: [
               Stack(
                 alignment: Alignment(0.3, -1.5),
                 children: [
+
                   ///Top Border Curved Line
                   Align(
                       alignment: Alignment(
                           Utils.width(context) > 360 &&
-                                  Utils.width(context) < 400
+                              Utils.width(context) < 400
                               ? -0.4
                               : Utils.width(context) > 400
-                                  ? -0.1
-                                  : -0.5,
+                              ? -0.1
+                              : -0.5,
                           -0.3),
-                      child: svg.SvgPicture.asset(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: svg.SvgPicture.asset(
                           "assets/bottom/topDotted.svg",
-                          color: index >= oceanStages.length - 1
-                              ? Colors.transparent
-                              : Colors.white)),
+                          colorFilter: ColorFilter.mode(
+                              index >= controller.oceansStagesModel!.data!.length - 1
+                                  ? Colors.transparent
+                                  : controller.oceansStagesModel!.data![index].isActive == true
+                                  ? DynamicColors.buttonSecondaryColor
+                                  : Colors.white,
+                              BlendMode.srcIn),
+                          // color: index >= controller.oceansStagesModel!.data!.length - 1
+                          //     ? Colors.transparent
+                          //     : Colors.white
+                        ),
+                      )),
 
                   Align(
                     alignment: Alignment(0.3, -0.6),
@@ -251,15 +233,13 @@ class OceansList extends StatelessWidget {
                             width: 90,
                             child: Stack(
                               children: [
-                                svg.SvgPicture.asset(
-                                    "assets/stage.svg"),
+                                svg.SvgPicture.asset("assets/stage.svg"),
                                 Align(
                                   alignment: Alignment.center,
                                   child: Padding(
-                                    padding:
-                                        const EdgeInsets.only(top: 7),
+                                    padding: const EdgeInsets.only(top: 7),
                                     child: Text(
-                                      "Stage ${oceanStages[index].stage}",
+                                      "Stage ${controller.oceansStagesModel!.data![index].name}",
                                       style: skranjiRegular(),
                                     ),
                                   ),
@@ -270,11 +250,9 @@ class OceansList extends StatelessWidget {
                       triggerMode: TooltipTriggerMode.longPress,
                       child: GestureDetector(
                         onTap: () {
-                          if (oceanStages[index].isLock == false) {
-                            if (Api.singleton.sp.read("guest") ==
-                                true) {
-                              Future.delayed(
-                                  Duration(microseconds: 100), () {
+                          if (controller.oceansStagesModel!.data![index].isActive == true) {
+                            if (Api.singleton.sp.read("guest") == true) {
+                              Future.delayed(Duration(microseconds: 100), () {
                                 notAvailableFeature(context, onTap: () {
                                   Get.back();
                                   Get.back();
@@ -296,108 +274,98 @@ class OceansList extends StatelessWidget {
                                   width: 70,
                                   decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: oceanStages[index]
-                                                      .isOnLastStage ==
-                                                  true ||
-                                              oceanStages[index]
-                                                      .isLock ==
-                                                  false
-                                          ? DynamicColors
-                                              .buttonSecondaryColor
-                                          : DynamicColors
-                                              .customRedLight),
+                                      color: controller.oceansStagesModel!.data![index].isNextStage ==
+                                          true ||
+                                          controller.oceansStagesModel!.data![index].isActive == true
+                                          ? DynamicColors.buttonSecondaryColor
+                                          : DynamicColors.customRedLight),
                                   child: Container(
                                     margin: EdgeInsets.only(
                                         top: 1, bottom: 2, right: 3),
-                                    decoration: oceanStages[index]
-                                                .isLock ==
-                                            false
+                                    decoration: controller.oceansStagesModel!.data![index].isActive ==
+                                        true
                                         ? BoxDecoration(
-                                            color: DynamicColors
-                                                .buttonColor,
-                                            shape: BoxShape.circle)
+                                        color: DynamicColors.buttonColor,
+                                        shape: BoxShape.circle)
                                         : BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: oceanStages[index]
-                                                        .isOnLastStage ==
-                                                    true
-                                                ? DynamicColors
-                                                    .buttonColor
-                                                : DynamicColors
-                                                    .customRed,
-                                            image: DecorationImage(
-                                                image: Svg(
-                                              oceanStages[index]
-                                                          .isOnLastStage ==
-                                                      true
+                                        shape: BoxShape.circle,
+                                        color: controller.oceansStagesModel!.data![index]
+                                            .isNextStage ==
+                                            true
+                                            ? DynamicColors.buttonColor
+                                            : DynamicColors.customRed,
+                                        image: DecorationImage(
+                                            image: Svg(
+                                              controller.oceansStagesModel!.data![index]
+                                                  .isNextStage ==
+                                                  true
                                                   ? "assets/lock.svg"
                                                   : "assets/lockWhite.svg",
                                             ))),
-                                    child: oceanStages[index].isLock ==
-                                            true
+                                    child: controller.oceansStagesModel!.data![index].isActive == false
                                         ? SizedBox.shrink()
                                         : Center(
-                                            child: Text(
-                                              oceanStages[index].stage,
-                                              style: skranjiRegular(
-                                                  color: DynamicColors
-                                                      .buttonSecondaryColor),
-                                            ),
-                                          ),
+                                      child: Text(
+                                        controller.oceansStagesModel!.data![index].id.toString(),
+                                        style: skranjiRegular(
+                                            color: DynamicColors
+                                                .buttonSecondaryColor),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
                               index == 0
                                   ? Align(
-                                      alignment: Alignment(1, -10),
-                                      child: CustomPaint(
-                                        size: Size(33, 77),
-                                        painter: TopStar(
-                                          firstStar: oceanStages[index]
-                                                      .activeStars >=
-                                                  3
-                                              ? DynamicColors
-                                                  .buttonSecondaryColor
-                                              : null,
-                                          secondStar: oceanStages[index]
-                                                      .activeStars >=
-                                                  2
-                                              ? DynamicColors
-                                                  .buttonSecondaryColor
-                                              : null,
-                                          thirdStar: oceanStages[index]
-                                                      .activeStars >=
-                                                  1
-                                              ? DynamicColors
-                                                  .buttonSecondaryColor
-                                              : null,
-                                        ),
-                                      ))
+                                  alignment: Alignment(1, -10),
+                                  child: CustomPaint(
+                                    size: Size(33, 77),
+                                    painter: TopStar(
+                                      firstStar:
+                                      controller.oceansStagesModel!.data![index].activeStars! >=
+                                          3
+                                          ? DynamicColors
+                                          .buttonSecondaryColor
+                                          : null,
+                                      secondStar:
+                                      controller.oceansStagesModel!.data![index].activeStars! >=
+                                          2
+                                          ? DynamicColors
+                                          .buttonSecondaryColor
+                                          : null,
+                                      thirdStar:
+                                      controller.oceansStagesModel!.data![index].activeStars! >=
+                                          1
+                                          ? DynamicColors
+                                          .buttonSecondaryColor
+                                          : null,
+                                    ),
+                                  ))
                                   : Align(
-                                      alignment: Alignment(-2.2, -10),
-                                      child: CustomPaint(
-                                        size: Size(33, 77),
-                                        painter: ThirdStar(
-                                          firstStar: oceanStages[index]
-                                                      .activeStars >=
-                                                  1
-                                              ? DynamicColors
-                                                  .buttonSecondaryColor
-                                              : null,
-                                          secondStar: oceanStages[index]
-                                                      .activeStars >=
-                                                  2
-                                              ? DynamicColors
-                                                  .buttonSecondaryColor
-                                              : null,
-                                          thirdStar: oceanStages[index]
-                                                      .activeStars >=
-                                                  3
-                                              ? DynamicColors
-                                                  .buttonSecondaryColor
-                                              : null,
-                                        ),
-                                      ))
+                                  alignment: Alignment(-2.2, -10),
+                                  child: CustomPaint(
+                                    size: Size(33, 77),
+                                    painter: ThirdStar(
+                                      firstStar:
+                                      controller.oceansStagesModel!.data![index].activeStars! >=
+                                          1
+                                          ? DynamicColors
+                                          .buttonSecondaryColor
+                                          : null,
+                                      secondStar:
+                                      controller.oceansStagesModel!.data![index].activeStars! >=
+                                          2
+                                          ? DynamicColors
+                                          .buttonSecondaryColor
+                                          : null,
+                                      thirdStar:
+                                      controller.oceansStagesModel!.data![index].activeStars! >=
+                                          3
+                                          ? DynamicColors
+                                          .buttonSecondaryColor
+                                          : null,
+                                    ),
+                                  ))
                             ],
                           ),
                         ),
@@ -406,189 +374,174 @@ class OceansList extends StatelessWidget {
                   ),
                 ],
               ),
-
-
-              jIndex >= oceanStages.length
+              jIndex >= controller.oceansStagesModel!.data!.length
                   ? SizedBox.shrink()
                   : Stack(
-                      children: [
-                        ///Bottom Border Curved Line
-                        Align(
-                            alignment: Alignment(0.9, 0.5),
-                            child: svg.SvgPicture.asset(
-                              "assets/bottom/bottomDottedNew.svg",
-                              color: jIndex >= oceanStages.length - 1
-                                  ? Colors.transparent
-                                  : Colors.white,
-                            )),
+                children: [
 
-                        Align(
-                          alignment: Alignment(1, 0),
-                          child: TooltipVisibility(
-                            visible: true,
-                            child: Tooltip(
-                              preferBelow: false,
-                              verticalOffset: 20,
-                              margin:
-                                  EdgeInsets.only(bottom: 10, right: 0),
-                              decoration: BoxDecoration(
-                                  borderRadius:
-                                      BorderRadius.circular(10),
-                                  color: Colors.transparent),
-                              richMessage: WidgetSpan(
-                                  alignment:
-                                      PlaceholderAlignment.baseline,
-                                  baseline: TextBaseline.alphabetic,
-                                  child: SizedBox(
-                                    width: 90,
-                                    child: Stack(
-                                      children: [
-                                        svg.SvgPicture.asset(
-                                            "assets/stage.svg"),
-                                        Align(
-                                          alignment: Alignment.center,
-                                          child: Padding(
-                                            padding:
-                                                const EdgeInsets.only(
-                                                    top: 7),
-                                            child: Text(
-                                              "Stage ${oceanStages[jIndex].stage}",
-                                              style: skranjiRegular(),
-                                            ),
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                  )),
-                              triggerMode: TooltipTriggerMode.longPress,
-                              child: GestureDetector(
-                                onTap: () {
-                                  if (oceanStages[jIndex].isLock ==
-                                      false) {
-                                    if (Api.singleton.sp
-                                            .read("guest") ==
-                                        true) {
-                                      Future.delayed(
-                                          Duration(microseconds: 100),
-                                          () {
-                                        notAvailableFeature(context,
-                                            onTap: () {
-                                          Get.back();
-                                          Get.back();
-                                        });
-                                      });
-                                    }
-                                    Get.toNamed(Routes.beforeQuizStart);
-                                  }
-                                },
-                                child: SizedBox(
-                                  width: 100,
-                                  height: 80,
-                                  child: Stack(
-                                    children: [
-                                      Container(
-                                        height: 70,
-                                        width: 70,
-                                        decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: oceanStages[jIndex]
-                                                            .isOnLastStage ==
-                                                        true ||
-                                                    oceanStages[jIndex]
-                                                            .isLock ==
-                                                        false
-                                                ? DynamicColors
-                                                    .buttonSecondaryColor
-                                                : DynamicColors
-                                                    .customRedLight),
-                                        child: Container(
-                                          margin: EdgeInsets.only(
-                                              top: 1,
-                                              bottom: 2,
-                                              right: 3),
-                                          decoration: oceanStages[
-                                                          jIndex]
-                                                      .isLock ==
-                                                  false
-                                              ? BoxDecoration(
-                                                  color: DynamicColors
-                                                      .buttonColor,
-                                                  shape:
-                                                      BoxShape.circle)
-                                              : BoxDecoration(
-                                                  shape:
-                                                      BoxShape.circle,
-                                                  color: oceanStages[
-                                                                  jIndex]
-                                                              .isOnLastStage ==
-                                                          true
-                                                      ? DynamicColors
-                                                          .buttonColor
-                                                      : DynamicColors
-                                                          .customRed,
-                                                  image:
-                                                      DecorationImage(
-                                                          image: Svg(
-                                                    oceanStages[jIndex]
-                                                                .isOnLastStage ==
-                                                            true
-                                                        ? "assets/lock.svg"
-                                                        : "assets/lockWhite.svg",
-                                                  ))),
-                                          child: oceanStages[jIndex]
-                                                      .isLock ==
-                                                  true
-                                              ? SizedBox.shrink()
-                                              : Center(
-                                                  child: Text(
-                                                    oceanStages[jIndex]
-                                                        .stage,
-                                                    style: skranjiRegular(
-                                                        color: DynamicColors
-                                                            .buttonSecondaryColor),
-                                                  ),
-                                                ),
-                                        ),
+                  ///Bottom Border Curved Line
+                  Align(
+                      alignment: Alignment(0.9, 0.5),
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: svg.SvgPicture.asset(
+                          "assets/bottom/bottomDottedNew.svg",
+                          colorFilter: ColorFilter.mode(
+                              jIndex >= controller.oceansStagesModel!.data!.length - 1
+                                  ? Colors.transparent
+                                  : controller.oceansStagesModel!.data![jIndex].isCompleted ==
+                                  true
+                                  ? DynamicColors.buttonSecondaryColor
+                                  : Colors.white,
+                              BlendMode.srcIn),
+                        ),
+                      )),
+
+                  Align(
+                    alignment: Alignment(0.9, -0.2),
+                    child: TooltipVisibility(
+                      visible: true,
+                      child: Tooltip(
+                        preferBelow: false,
+                        verticalOffset: 20,
+                        margin: EdgeInsets.only(bottom: 10, right: 0),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.transparent),
+                        richMessage: WidgetSpan(
+                            alignment: PlaceholderAlignment.baseline,
+                            baseline: TextBaseline.alphabetic,
+                            child: SizedBox(
+                              width: 90,
+                              child: Stack(
+                                children: [
+                                  svg.SvgPicture.asset(
+                                      "assets/stage.svg"),
+                                  Align(
+                                    alignment: Alignment.center,
+                                    child: Padding(
+                                      padding:
+                                      const EdgeInsets.only(top: 7),
+                                      child: Text(
+                                        "Stage ${controller.oceansStagesModel!.data![jIndex].id}",
+                                        style: skranjiRegular(),
                                       ),
-                                      Align(
-                                          alignment: Alignment(1, -8),
-                                          child: CustomPaint(
-                                            size: Size(45, 74),
-                                            painter: SecondStar(
-                                              firstStar: oceanStages[
-                                                              jIndex]
-                                                          .activeStars >=
-                                                      3
-                                                  ? DynamicColors
-                                                      .buttonSecondaryColor
-                                                  : null,
-                                              secondStar: oceanStages[
-                                                              jIndex]
-                                                          .activeStars >=
-                                                      2
-                                                  ? DynamicColors
-                                                      .buttonSecondaryColor
-                                                  : null,
-                                              thirdStar: oceanStages[
-                                                              jIndex]
-                                                          .activeStars >=
-                                                      1
-                                                  ? DynamicColors
-                                                      .buttonSecondaryColor
-                                                  : null,
-                                            ),
-                                          ))
-                                    ],
+                                    ),
+                                  )
+                                ],
+                              ),
+                            )),
+                        triggerMode: TooltipTriggerMode.longPress,
+                        child: GestureDetector(
+                          onTap: () {
+                            if (controller.oceansStagesModel!.data![jIndex].isActive == true) {
+                              if (Api.singleton.sp.read("guest") ==
+                                  true) {
+                                Future.delayed(
+                                    Duration(microseconds: 100), () {
+                                  notAvailableFeature(context, onTap: () {
+                                    Get.back();
+                                    Get.back();
+                                  });
+                                });
+                              }
+                              Get.toNamed(Routes.beforeQuizStart);
+                            }
+                          },
+                          child: SizedBox(
+                            width: 100,
+                            height: 80,
+                            child: Stack(
+                              children: [
+                                Container(
+                                  height: 70,
+                                  width: 70,
+                                  decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: controller.oceansStagesModel!.data![jIndex]
+                                          .isNextStage ==
+                                          true ||
+                                          controller.oceansStagesModel!.data![jIndex]
+                                              .isActive ==
+                                              true
+                                          ? DynamicColors
+                                          .buttonSecondaryColor
+                                          : DynamicColors.customRedLight),
+                                  child: Container(
+                                    margin: EdgeInsets.only(
+                                        top: 1, bottom: 2, right: 3),
+                                    decoration: controller.oceansStagesModel!.data![jIndex]
+                                        .isActive ==
+                                        true
+                                        ? BoxDecoration(
+                                        color:
+                                        DynamicColors.buttonColor,
+                                        shape: BoxShape.circle)
+                                        : BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: controller.oceansStagesModel!.data![jIndex]
+                                            .isNextStage ==
+                                            true
+                                            ? DynamicColors
+                                            .buttonColor
+                                            : DynamicColors.customRed,
+                                        image: DecorationImage(
+                                            image: Svg(
+                                              controller.oceansStagesModel!.data![jIndex]
+                                                  .isNextStage ==
+                                                  true
+                                                  ? "assets/lock.svg"
+                                                  : "assets/lockWhite.svg",
+                                            ))),
+                                    child: controller.oceansStagesModel!.data![jIndex].isActive ==
+                                        false
+                                        ? SizedBox.shrink()
+                                        : Center(
+                                      child: Text(
+                                        controller.oceansStagesModel!.data![jIndex].id.toString(),
+                                        style: skranjiRegular(
+                                            color: DynamicColors
+                                                .buttonSecondaryColor),
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
+                                Align(
+                                    alignment: Alignment(1, -8),
+                                    child: CustomPaint(
+                                      size: Size(45, 74),
+                                      painter: SecondStar(
+                                        firstStar: controller.oceansStagesModel!.data![jIndex]
+                                            .activeStars! >=
+                                            3
+                                            ? DynamicColors
+                                            .buttonSecondaryColor
+                                            : null,
+                                        secondStar: controller.oceansStagesModel!.data![jIndex]
+                                            .activeStars! >=
+                                            2
+                                            ? DynamicColors
+                                            .buttonSecondaryColor
+                                            : null,
+                                        thirdStar: controller.oceansStagesModel!.data![jIndex]
+                                            .activeStars! >=
+                                            1
+                                            ? DynamicColors
+                                            .buttonSecondaryColor
+                                            : null,
+                                      ),
+                                    ))
+                              ],
                             ),
                           ),
                         ),
-
-                        ///Bottom Lock Circle
-                      ],
+                      ),
                     ),
+                  ),
+
+                  ///Bottom Lock Circle
+                ],
+              ),
             ],
           );
         });
@@ -597,6 +550,7 @@ class OceansList extends StatelessWidget {
 
 class CoinWidget extends StatelessWidget {
   const CoinWidget({super.key, this.color});
+
   final Color? color;
 
   @override
@@ -655,18 +609,4 @@ class CoinWidget extends StatelessWidget {
   }
 }
 
-class OceanStages {
-  int id;
-  int activeStars;
-  bool isLock;
-  String stage;
-  bool isOnLastStage;
 
-  OceanStages({
-    required this.id,
-    required this.activeStars,
-    required this.isLock,
-    required this.stage,
-    required this.isOnLastStage,
-  });
-}

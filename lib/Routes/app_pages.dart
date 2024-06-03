@@ -16,6 +16,7 @@ import 'package:sharkSkills/dashboard/view/quest/view/completeQuest.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/quizStart.dart';
 import 'package:sharkSkills/dashboard/view/shop.dart';
+import 'package:sharkSkills/intro/data/introBinding.dart';
 import 'package:sharkSkills/intro/experience.dart';
 import 'package:sharkSkills/intro/hearedAbout.dart';
 import 'package:sharkSkills/intro/introScreen.dart';
@@ -28,63 +29,49 @@ class AppPages {
   AppPages._();
   static const initial = Routes.splashScreen;
   static final routes = [
-    GetPage(name: _Paths.splashScreen,
-        page: () => SplashScreen()),
-    GetPage(name: _Paths.introScreen,
-        page: () => IntroScreen()),
-    GetPage(name: _Paths.welcome,
-        page: () => Welcome()),
-    GetPage(name: _Paths.heardAbout,
-        page: () => HeardAbout()),
-    GetPage(name: _Paths.experience,
-        page: () => Experience()),
-    GetPage(name: _Paths.topicLearning,
-        page: () => TopicLearning()),
-
-
-
-
+    GetPage(name: _Paths.splashScreen, page: () => SplashScreen()),
+    GetPage(name: _Paths.introScreen, page: () => IntroScreen()),
+    GetPage(
+        name: _Paths.welcome, page: () => Welcome(), binding: IntroBinding()),
+    GetPage(name: _Paths.heardAbout, page: () => HeardAbout()),
+    GetPage(name: _Paths.experience, page: () => Experience()),
+    GetPage(name: _Paths.topicLearning, page: () => TopicLearning()),
 
     ///Credentials
-    GetPage(name: _Paths.signUpScreen,
+    GetPage(
+        name: _Paths.signUpScreen,
         page: () => SignUpScreen(),
-         binding: CredentialBinding()
-    ),
-    GetPage(name: _Paths.loginScreen,
-        page: () => LoginScreen()),
-    GetPage(name: _Paths.selectionScreen,
-        page: () => SelectionScreen()),
-    GetPage(name: _Paths.forgotPassword,
-        page: () => ForgotPassword()),
-    GetPage(name: _Paths.resetPassword,
-        page: () => ResetPassword()),
-    GetPage(name: _Paths.otpScreen,
-        page: () => OTPScreen()),
-    GetPage(name: _Paths.editProfile,
-        page: () => EditProfile(),binding: DashboardBinding()),
+        binding: CredentialBinding()),
+    GetPage(name: _Paths.loginScreen, page: () => LoginScreen()),
+    GetPage(
+        name: _Paths.selectionScreen,
+        page: () => SelectionScreen(),
+        binding: CredentialBinding()),
+    GetPage(name: _Paths.forgotPassword, page: () => ForgotPassword()),
+    GetPage(name: _Paths.resetPassword, page: () => ResetPassword()),
+    GetPage(
+        name: _Paths.otpScreen,
+        page: () => OTPScreen(),
+        binding: CredentialBinding()),
+    GetPage(
+        name: _Paths.editProfile,
+        page: () => EditProfile(),
+        binding: DashboardBinding()),
 
     ///Dashboard
-    GetPage(name: _Paths.dashboard,
+    GetPage(
+        name: _Paths.dashboard,
         page: () => Dashboard(),
-        binding: DashboardBinding()
-    ),
-    GetPage(name: _Paths.courses,
-        page: () => Courses()),
-    GetPage(name: _Paths.shop,
-        page: () => Shop()),
-    GetPage(name: _Paths.achievementProgress,
-        page: () => AchievementProgress()),
-
+        binding: DashboardBinding()),
+    GetPage(name: _Paths.courses, page: () => Courses()),
+    GetPage(name: _Paths.shop, page: () => Shop()),
+    GetPage(
+        name: _Paths.achievementProgress, page: () => AchievementProgress()),
 
     ///Quest
-    GetPage(name: _Paths.questQA,
-        page: () => QuestQA()),
-    GetPage(name: _Paths.completeQuest,
-        page: () => CompleteQuest()),
-    GetPage(name: _Paths.quizStart,
-        page: () => QuizStart()),
-    GetPage(name: _Paths.beforeQuizStart,
-        page: () => BeforeQuizStart()),
-
+    GetPage(name: _Paths.questQA, page: () => QuestQA()),
+    GetPage(name: _Paths.completeQuest, page: () => CompleteQuest()),
+    GetPage(name: _Paths.quizStart, page: () => QuizStart()),
+    GetPage(name: _Paths.beforeQuizStart, page: () => BeforeQuizStart()),
   ];
 }

@@ -125,6 +125,7 @@ class Profile extends StatelessWidget {
                             text: "Logout",
                             isLong: true,
                             onTap: () {
+                              Api.singleton.sp.erase();
                               Get.offAllNamed(Routes.selectionScreen);
                             },
                             padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),

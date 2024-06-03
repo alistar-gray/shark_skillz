@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
+import 'package:sharkSkills/Credentials/controller/credentialController.dart';
 
 class CustomTextField extends StatelessWidget {
   TextEditingController? controller = TextEditingController();
@@ -16,6 +17,7 @@ class CustomTextField extends StatelessWidget {
   bool? isBorder = true;
   bool? isUnderLineBorder = true;
   bool? isConfirmPassword = false;
+  bool? isConfirmPasswordReset = false;
   bool? readOnly = false;
   bool? isFromSignup = false;
   bool? isFromSetting = false;
@@ -92,6 +94,7 @@ class CustomTextField extends StatelessWidget {
       this.labelStyle,
       this.maxLines = 1,
       this.isPhone = false,
+      this.isConfirmPasswordReset = false,
       this.isBorder = true,
       this.isConfirmPassword = false});
 
@@ -138,13 +141,23 @@ class CustomTextField extends StatelessWidget {
             } else if (validationError == "Password") {
               return validatePassword(value);
             } else if (validationError == "Confirm Password") {
-              // CredentialController controller = Get.find();
-              // if (controller.signUpPasswordController.text ==
-              //     controller.signUpConfirmPasswordController.text) {
-              //   return validatePassword(value);
-              // } else {
-              //   return "Password doesn't match";
-              // }
+              if(isConfirmPassword == true){
+                CredentialController controller = Get.find();
+                if (controller.signUpPasswordController.text ==
+                    controller.signUpConfirmPasswordController.text) {
+                  return validatePassword(value);
+                } else {
+                  return "Password doesn't match";
+                }
+              }else{
+                CredentialController controller = Get.find();
+                if (controller.resetPasswordController.text ==
+                    controller.resetConfirmPasswordController.text) {
+                  return validatePassword(value);
+                } else {
+                  return "Password doesn't match";
+                }
+              }
             } else if (validationError == "Your Birthday") {
               int thirteenYears = 6570;
               int difference =

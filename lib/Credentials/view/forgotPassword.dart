@@ -15,6 +15,7 @@ class ForgotPassword extends StatelessWidget {
   ForgotPassword({super.key});
 
   final CredentialController controller = Get.find();
+  final formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -35,56 +36,62 @@ class ForgotPassword extends StatelessWidget {
           body: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(height: 20,),
-                  Text(
-                    "Forget Password",
+              child: Form(
+                key: formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(height: 20,),
+                    Text(
+                      "Forget Password",
 
-                    style: skranjiRegular(
-                        color: DynamicColors.whiteColor,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 22),
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(height: 10,),
-                  Text(
-                      "Please enter your email",
                       style: skranjiRegular(
-                          fontSize: 12, color: DynamicColors.whiteColor)),
-                  SizedBox(height: 50,),
+                          color: DynamicColors.whiteColor,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 22),
+                      textAlign: TextAlign.center,
+                    ),
+                    SizedBox(height: 10,),
+                    Text(
+                        "Please enter your email",
+                        style: skranjiRegular(
+                            fontSize: 12, color: DynamicColors.whiteColor)),
+                    SizedBox(height: 50,),
 
-                  CustomTextField(
-                    controller: controller.forgotEmailController,
-                    mainPadding: EdgeInsets.zero,
-                    padding: EdgeInsets.only(top: 12),
-                    hint: "Email",
-                    textCapitalization: TextCapitalization.none,
-                    isUnderLineBorder: false,
-                    isEmail: true,
-                    prefixIcon: Icon(
-                      ModernPictograms.mail, color: Colors.grey,),
-                    validationError: "Email",
-                  ),
+                    CustomTextField(
+                      controller: controller.forgotEmailController,
+                      mainPadding: EdgeInsets.zero,
+                      padding: EdgeInsets.only(top: 12),
+                      hint: "Email",
+                      textCapitalization: TextCapitalization.none,
+                      isUnderLineBorder: false,
+                      isEmail: true,
+                      prefixIcon: Icon(
+                        ModernPictograms.mail, color: Colors.grey,),
+                      validationError: "Email",
+                    ),
 
-                  SizedBox(height: 30,),
+                    SizedBox(height: 30,),
 
-                  CustomButton(
-                    text: "Send",
-                    isLong: true,
-                    onTap: () {
-                      Get.toNamed(Routes.resetPassword);
-                    },
-                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
-                    borderColor: Colors.transparent,
-                    borderRadius: BorderRadius.circular(10),
-                    style: skranjiBold(
-                        color: DynamicColors.buttonSecondaryColor, fontSize: 15),
-                  ),
+                    CustomButton(
+                      text: "Send",
+                      isLong: true,
+                      onTap: () {
+                        if(formKey.currentState!.validate()){
+                          controller.resendOtp("forget_otp",
+                              email: controller.forgotEmailController.text,fromReset: true);
+                        }
+                      },
+                      padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+                      borderColor: Colors.transparent,
+                      borderRadius: BorderRadius.circular(10),
+                      style: skranjiBold(
+                          color: DynamicColors.buttonSecondaryColor, fontSize: 15),
+                    ),
 
 
-                ],
+                  ],
+                ),
               ),
             ),
           ),

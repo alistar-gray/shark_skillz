@@ -3,39 +3,35 @@ abstract class BaseConfig {
   String get imageUrl;
   String get baseUrl;
   String get socketUrl;
-  String get alterEgoSocketUrl;
 }
 
 class DevConfig implements BaseConfig {
   @override
-  String get baseUrl => "http://192.168.5.251/";
+  String get baseUrl => "https://sharkskillz-backend.gologonow.app/api/";
 
   @override
-  String get imageUrl => "http://192.168.5.251/hero-self/public/";
+  String get imageUrl => "https://sharkskillz-backend.gologonow.app/hero-self/public/";
 
   @override
-  String get apiUrl => "http://192.168.5.251/hero-self/api/";
+  String get apiUrl => "https://sharkskillz-backend.gologonow.app/hero-self/api/";
 
   @override
   String get socketUrl => "ws://192.168.5.251:8092/normal";
-  @override
-  String get alterEgoSocketUrl => "ws://192.168.5.251:8092/alter-ego";
 }
 
 class ProductionConfig implements BaseConfig {
   @override
-  String get baseUrl => "https://hero-self.gologonow.tech/api/";
+  String get baseUrl => "https://sharkskillz-backend.gologonow.app/api/";
 
   @override
-  String get imageUrl => "https://hero-self.gologonow.tech/public/";
+  String get imageUrl => "https://sharkskillz-backend.gologonow.app/";
 
   @override
-  String get apiUrl => "https://hero-self.gologonow.tech/api/";
+  String get apiUrl => "https://sharkskillz-backend.gologonow.app/api/";
 
   @override
   String get socketUrl => "ws://hero-self.gologonow.tech:8092/normal";
-  @override
-  String get alterEgoSocketUrl => "ws://hero-self.gologonow.tech:8092/alter-ego";
+
 }
 //flutter run --dart-define=ENVIRONMENT=dev
 

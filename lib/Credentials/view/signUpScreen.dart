@@ -1,5 +1,8 @@
+import 'dart:io';
+
+import 'package:bot_toast/bot_toast.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:country_picker/country_picker.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
@@ -7,8 +10,7 @@ import 'package:flutter_svg_provider/flutter_svg_provider.dart';
 import 'package:fluttericon/font_awesome5_icons.dart';
 import 'package:fluttericon/modern_pictograms_icons.dart';
 import 'package:get/get.dart';
-import 'package:getwidget/components/checkbox_list_tile/gf_checkbox_list_tile.dart';
-import 'package:getwidget/getwidget.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
@@ -23,7 +25,7 @@ class SignUpScreen extends StatelessWidget {
   final CredentialController controller = Get.find();
   RxBool isPassword = true.obs;
   RxBool isConfirmPassword = true.obs;
-  RxBool checkBox = false.obs;
+  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,6 @@ class SignUpScreen extends StatelessWidget {
                 fit: BoxFit.cover, image: Svg("assets/background.svg"))),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-
           appBar: AppBar(
             leadingWidth: 50,
             leading: Padding(
@@ -44,280 +45,475 @@ class SignUpScreen extends StatelessWidget {
             automaticallyImplyLeading: false,
             elevation: 0,
           ),
-          body: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 20,),
-                  Text(
-                    "Register",
-
-                    style: skranjiRegular(
-                        color: DynamicColors.whiteColor,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 22),
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(height: 10,),
-                  RichText(
-                    text: TextSpan(children: [
-                      TextSpan(
-                          text: "Please sign up to connect with ",
-                          style: skranjiRegular(
-                              fontSize: 12, color: DynamicColors.whiteColor)),
-                      TextSpan(
-                          text: "Professionals",
-                          style: skranjiRegular(
-                              fontWeight: FontWeight.bold,
-                              color: DynamicColors.buttonSecondaryColor,
-                              fontSize: 12)),
-                    ]),
-                  ),
-                  SizedBox(height: 20,),
-                  CustomTextField(
-                    controller: controller.signUpNameController,
-                    mainPadding: EdgeInsets.zero,
-                    padding: EdgeInsets.only(top: 12),
-                    hint: "Name",
-                    textCapitalization: TextCapitalization.none,
-                    isUnderLineBorder: false,
-                    isEmail: true,
-                    prefixIcon: Icon(
-                      ModernPictograms.mail, color: Colors.grey,),
-                    validationError: "Name",
-                  ),
-
-                  SizedBox(height: 20,),
-                  CustomTextField(
-                    controller: controller.signUpEmailController,
-                    mainPadding: EdgeInsets.zero,
-                    padding: EdgeInsets.only(top: 12),
-                    hint: "Email",
-                    textCapitalization: TextCapitalization.none,
-                    isUnderLineBorder: false,
-                    isEmail: true,
-                    prefixIcon: Icon(
-                      ModernPictograms.mail, color: Colors.grey,),
-                    validationError: "Email",
-                  ),
-
-                  SizedBox(height: 20,),
-                  CustomTextField(
-                    controller: controller.countryController,
-                    mainPadding: EdgeInsets.zero,
-                    padding: EdgeInsets.only(top: 12),
-                    hint: "Country",
-                    textCapitalization: TextCapitalization.none,
-                    isUnderLineBorder: false,
-                    onTap: () {
-                      showCountryPicker(
-                        context: context,
-                        //Optional.  Can be used to exclude(remove) one ore more country from the countries list (optional).
-                        favorite: <String>['FR'],
-                        //Optional. Shows phone code before the country name.
-                        showPhoneCode: true,
-                        onSelect: (Country country) {
-                          print('Select country: ${country.displayName}');
-                          controller.countryController.text = country.name;
-                        },
-                        upperWidget: Padding(
-                          padding: const EdgeInsets.only(left: 10),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(height: 10,),
-                              AppBarLeading(),
-                              SizedBox(height: 20,),
-                              Text("Choose Location", style: josefRegular(
-                                  color: Colors.black, fontSize: 22),),
-                              SizedBox(height: 10,),
-                            ],
-                          ),
-                        ),
-
-                        // Optional. Sets the theme for the country list picker.
-                        countryListTheme: CountryListThemeData(
-                          // Optional. Sets the border radius for the bottomsheet.
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(40.0),
-                            topRight: Radius.circular(40.0),
-                          ),
-                          // Optional. Styles the search field.
-                          inputDecoration: InputDecoration(
-                            hintText: 'Search Countries',
-                            hintStyle: josefRegular(
-                                color: DynamicColors.textColorGrey
-                            ),
-
-                            prefixIcon: const Icon(Icons.search),
-                            border: OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: const Color(0xFF8C98A8).withOpacity(0.2),
+          body: Form(
+            key: formKey,
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Text(
+                      "Register",
+                      style: skranjiRegular(
+                          color: DynamicColors.whiteColor,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 22),
+                      textAlign: TextAlign.center,
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        bottomSheet(context);
+                      },
+                      child: Stack(
+                        alignment: Alignment(-0.5, 1),
+                        children: [
+                          Align(
+                            alignment: Alignment(-1, 1),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                      color: DynamicColors.buttonColor,
+                                      width: 2)),
+                              child: Padding(
+                                padding: const EdgeInsets.all(3),
+                                child: Obx(() {
+                                  return Container(
+                                    width: 80,
+                                    height: 80,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        image: DecorationImage(
+                                            fit: BoxFit.cover,
+                                            image: controller.file.value!.path
+                                                    .contains("http")
+                                                ? CachedNetworkImageProvider(
+                                                    controller.file.value!.path)
+                                                : FileImage(File(controller
+                                                    .file
+                                                    .value!
+                                                    .path)) as ImageProvider)),
+                                  );
+                                }),
                               ),
                             ),
                           ),
-                          // Optional. Styles the text in the search field
-                          searchTextStyle: TextStyle(
-                            color: Colors.blue,
-                            fontSize: 18,
-                          ),
-                        ),
-                      );
-                    },
-                    isEmail: true,
-                    readOnly: true,
-                    prefixIcon: Icon(
-                      ModernPictograms.location, color: Colors.grey,),
-                    suffixIcon: InkWell(
-
-                      child: Icon(
-                        Icons.my_location,
-                        size: 18,
-                        color: Colors.grey,
+                          Align(
+                              alignment: Alignment(-0.5, 1),
+                              child: Icon(
+                                Icons.camera_alt,
+                                color: DynamicColors.buttonSecondaryColor,
+                              )),
+                        ],
                       ),
                     ),
-                    validationError: "Password",
-                  ),
-                  SizedBox(height: 20,),
-                  Obx(() {
-                    return CustomTextField(
-                      controller: controller.signUpPasswordController,
+                    SizedBox(
+                      height: 10,
+                    ),
+                    RichText(
+                      text: TextSpan(children: [
+                        TextSpan(
+                            text: "Please sign up to connect with ",
+                            style: skranjiRegular(
+                                fontSize: 12, color: DynamicColors.whiteColor)),
+                        TextSpan(
+                            text: "Professionals",
+                            style: skranjiRegular(
+                                fontWeight: FontWeight.bold,
+                                color: DynamicColors.buttonSecondaryColor,
+                                fontSize: 12)),
+                      ]),
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    CustomTextField(
+                      controller: controller.signUpNameController,
                       mainPadding: EdgeInsets.zero,
                       padding: EdgeInsets.only(top: 12),
-                      hint: "Password",
+                      hint: "Name",
+                      textCapitalization: TextCapitalization.none,
+                      isUnderLineBorder: false,
+                      prefixIcon: Icon(
+                        ModernPictograms.mail,
+                        color: Colors.grey,
+                      ),
+                      validationError: "Name",
+                    ),
+
+                    SizedBox(
+                      height: 20,
+                    ),
+                    CustomTextField(
+                      controller: controller.signUpEmailController,
+                      mainPadding: EdgeInsets.zero,
+                      padding: EdgeInsets.only(top: 12),
+                      hint: "Email",
                       textCapitalization: TextCapitalization.none,
                       isUnderLineBorder: false,
                       isEmail: true,
                       prefixIcon: Icon(
-                        ModernPictograms.lock, color: Colors.grey,),
-                      suffixIcon: InkWell(
-                        onTap: () {
-                          isPassword.value = !isPassword.value;
-                        },
-                        child: Icon(
-                          isPassword.value == true
-                              ? FontAwesome5.eye_slash
-                              : FontAwesome5.eye,
-                          size: 18,
-                          color: Colors.grey,
-                        ),
+                        ModernPictograms.mail,
+                        color: Colors.grey,
                       ),
-                      validationError: "Password",
-                    );
-                  }),
+                      validationError: "Email",
+                    ),
 
-                  SizedBox(height: 20,),
-                  Obx(() {
-                    return CustomTextField(
-                      controller: controller.signUpConfirmPasswordController,
+                    SizedBox(
+                      height: 20,
+                    ),
+                    CustomTextField(
+                      controller: controller.countryController,
                       mainPadding: EdgeInsets.zero,
                       padding: EdgeInsets.only(top: 12),
-                      hint: "Confirm Password",
+                      hint: "Country",
                       textCapitalization: TextCapitalization.none,
                       isUnderLineBorder: false,
-                      isEmail: true,
+                      onTap: () {
+                        showCountryPicker(
+                          context: context,
+                          //Optional.  Can be used to exclude(remove) one ore more country from the countries list (optional).
+                          favorite: <String>['FR'],
+                          //Optional. Shows phone code before the country name.
+                          showPhoneCode: true,
+                          onSelect: (Country country) {
+                            print('Select country: ${country.displayName}');
+                            controller.countryController.text = country.name;
+                          },
+                          upperWidget: Padding(
+                            padding: const EdgeInsets.only(left: 10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                AppBarLeading(),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                Text(
+                                  "Choose Location",
+                                  style: josefRegular(
+                                      color: Colors.black, fontSize: 22),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          // Optional. Sets the theme for the country list picker.
+                          countryListTheme: CountryListThemeData(
+                            // Optional. Sets the border radius for the bottomsheet.
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(40.0),
+                              topRight: Radius.circular(40.0),
+                            ),
+                            // Optional. Styles the search field.
+                            inputDecoration: InputDecoration(
+                              hintText: 'Search Countries',
+                              hintStyle: josefRegular(
+                                  color: DynamicColors.textColorGrey),
+                              prefixIcon: const Icon(Icons.search),
+                              border: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: const Color(0xFF8C98A8).withOpacity(0.2),
+                                ),
+                              ),
+                            ),
+                            // Optional. Styles the text in the search field
+                            searchTextStyle: TextStyle(
+                              color: Colors.blue,
+                              fontSize: 18,
+                            ),
+                          ),
+                        );
+                      },
+                      readOnly: true,
+                      prefixIcon: Icon(
+                        ModernPictograms.location,
+                        color: Colors.grey,
+                      ),
                       suffixIcon: InkWell(
-                        onTap: () {
-                          isConfirmPassword.value = !isConfirmPassword.value;
-                        },
                         child: Icon(
-                          isConfirmPassword.value == true
-                              ? FontAwesome5.eye_slash
-                              : FontAwesome5.eye,
+                          Icons.my_location,
                           size: 18,
                           color: Colors.grey,
                         ),
                       ),
-                      prefixIcon: Icon(
-                        ModernPictograms.lock, color: Colors.grey,),
-                      validationError: "Confirm Password",
-                    );
-                  }),
+                      validationError: "country",
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Obx(() {
+                      return CustomTextField(
+                        controller: controller.signUpPasswordController,
+                        mainPadding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(top: 12),
+                        hint: "Password",
+                        textCapitalization: TextCapitalization.none,
+                        isUnderLineBorder: false,
+                        obscureText:isPassword.value,
+                        prefixIcon: Icon(
+                          ModernPictograms.lock,
+                          color: Colors.grey,
+                        ),
+                        suffixIcon: InkWell(
+                          onTap: () {
+                            isPassword.value = !isPassword.value;
+                          },
+                          child: Icon(
+                            isPassword.value == true
+                                ? FontAwesome5.eye_slash
+                                : FontAwesome5.eye,
+                            size: 18,
+                            color: Colors.grey,
+                          ),
+                        ),
+                        validationError: "Password",
+                      );
+                    }),
 
-                  SizedBox(height: 20,),
-                  // Obx(() {
-                  //   return GFCheckboxListTile(
-                  //     padding: EdgeInsets.zero,
-                  //     margin: EdgeInsets.zero,
-                  //     size: 25,
-                  //
-                  //     position: GFPosition.start,
-                  //     value: checkBox.value,
-                  //     onChanged: (value) {
-                  //       checkBox.value = value;
-                  //     },
-                  //     title: RichText(
-                  //       text: TextSpan(children: [
-                  //         TextSpan(
-                  //             text: "By signing up in to",
-                  //             style: skranjiRegular(
-                  //                 fontSize: 12,
-                  //                 color: DynamicColors.whiteColor)),
-                  //         TextSpan(
-                  //             text: " SharkSkillz ",
-                  //             style: skranjiRegular(
-                  //                 fontWeight: FontWeight.bold,
-                  //                 color: DynamicColors.buttonPrimaryColor,
-                  //                 fontSize: 12)),
-                  //         TextSpan(
-                  //             text: "you agree to our\n",
-                  //             style: skranjiRegular(
-                  //                 fontSize: 12,
-                  //                 color: DynamicColors.whiteColor)),
-                  //
-                  //         TextSpan(
-                  //             text: "Terms and Conditions",
-                  //             recognizer: TapGestureRecognizer()
-                  //               ..onTap = () => print('Tap Here onTap'),
-                  //             style: skranjiRegular(
-                  //                 fontWeight: FontWeight.bold,
-                  //                 color: DynamicColors.buttonSecondaryColor,
-                  //                 fontSize: 12)),
-                  //       ]),
-                  //     ),
-                  //   );
-                  // }),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Obx(() {
+                      return CustomTextField(
+                        controller: controller.signUpConfirmPasswordController,
+                        mainPadding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(top: 12),
+                        hint: "Confirm Password",
+                        textCapitalization: TextCapitalization.none,
+                        isUnderLineBorder: false,
+                        isConfirmPassword: true,
+                        obscureText:isConfirmPassword.value,
+                        suffixIcon: InkWell(
+                          onTap: () {
+                            isConfirmPassword.value = !isConfirmPassword.value;
+                          },
+                          child: Icon(
+                            isConfirmPassword.value == true
+                                ? FontAwesome5.eye_slash
+                                : FontAwesome5.eye,
+                            size: 18,
+                            color: Colors.grey,
+                          ),
+                        ),
+                        prefixIcon: Icon(
+                          ModernPictograms.lock,
+                          color: Colors.grey,
+                        ),
+                        validationError: "Confirm Password",
+                      );
+                    }),
 
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Obx(() {
-                          return Checkbox(value: checkBox.value,
-                              activeColor: Colors.white,
-                              checkColor: Colors.black,
-                              // fillColor: Colors.white,
-                              onChanged: (value) {
-                                checkBox.value = value!;
-                              });
-                        }),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    // Obx(() {
+                    //   return GFCheckboxListTile(
+                    //     padding: EdgeInsets.zero,
+                    //     margin: EdgeInsets.zero,
+                    //     size: 25,
+                    //
+                    //     position: GFPosition.start,
+                    //     value: checkBox.value,
+                    //     onChanged: (value) {
+                    //       checkBox.value = value;
+                    //     },
+                    //     title: RichText(
+                    //       text: TextSpan(children: [
+                    //         TextSpan(
+                    //             text: "By signing up in to",
+                    //             style: skranjiRegular(
+                    //                 fontSize: 12,
+                    //                 color: DynamicColors.whiteColor)),
+                    //         TextSpan(
+                    //             text: " SharkSkillz ",
+                    //             style: skranjiRegular(
+                    //                 fontWeight: FontWeight.bold,
+                    //                 color: DynamicColors.buttonPrimaryColor,
+                    //                 fontSize: 12)),
+                    //         TextSpan(
+                    //             text: "you agree to our\n",
+                    //             style: skranjiRegular(
+                    //                 fontSize: 12,
+                    //                 color: DynamicColors.whiteColor)),
+                    //
+                    //         TextSpan(
+                    //             text: "Terms and Conditions",
+                    //             recognizer: TapGestureRecognizer()
+                    //               ..onTap = () => print('Tap Here onTap'),
+                    //             style: skranjiRegular(
+                    //                 fontWeight: FontWeight.bold,
+                    //                 color: DynamicColors.buttonSecondaryColor,
+                    //                 fontSize: 12)),
+                    //       ]),
+                    //     ),
+                    //   );
+                    // }),
+
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Obx(() {
+                            return Checkbox(
+                                value: controller.checkBox.value,
+                                activeColor: Colors.white,
+                                checkColor: Colors.black,
+                                // fillColor: Colors.white,
+                                onChanged: (value) {
+                                  controller.checkBox.value = value!;
+                                });
+                          }),
+                        ),
+                        Expanded(
+                          flex: 9,
+                          child: RichText(
+                            text: TextSpan(children: [
+                              TextSpan(
+                                  text: "By signing up in to",
+                                  style: skranjiRegular(
+                                      fontSize: 12,
+                                      color: DynamicColors.whiteColor)),
+                              TextSpan(
+                                  text: " SharkSkillz ",
+                                  style: skranjiRegular(
+                                      fontWeight: FontWeight.bold,
+                                      color: DynamicColors.buttonPrimaryColor,
+                                      fontSize: 12)),
+                              TextSpan(
+                                  text: "you agree to our\n",
+                                  style: skranjiRegular(
+                                      fontSize: 12,
+                                      color: DynamicColors.whiteColor)),
+                              TextSpan(
+                                  text: "Terms and Conditions",
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap = () => print('Tap Here onTap'),
+                                  style: skranjiRegular(
+                                      fontWeight: FontWeight.bold,
+                                      color: DynamicColors.buttonSecondaryColor,
+                                      fontSize: 12)),
+                            ]),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(
+                      height: 20,
+                    ),
+                    CustomButton(
+                      text: "Create",
+                      isLong: true,
+                      onTap: () {
+                        if (formKey.currentState!.validate()) {
+                          if(controller.checkBox.value == true){
+                            controller.signingUp();
+                          }else{
+                            BotToast.showText(text: "Please agree to our terms and conditions");
+                          }
+                        }
+                      },
+                      padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+                      borderColor: Colors.transparent,
+                      borderRadius: BorderRadius.circular(10),
+                      style: skranjiBold(
+                          color: DynamicColors.buttonSecondaryColor,
+                          fontSize: 15),
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(child: Divider()),
+                        Text(" OR ",
+                            style: skranjiRegular(
+                                fontSize: 12, color: DynamicColors.whiteColor)),
+                        Expanded(child: Divider()),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 10,
                       ),
-                      Expanded(
-                        flex: 9,
+                      decoration: BoxDecoration(
+                          color: DynamicColors.buttonLightColor,
+                          borderRadius: BorderRadius.circular(10)),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          svg.SvgPicture.asset(
+                            "assets/socialIcons/google.svg",
+                            height: 30,
+                          ),
+                          SizedBox(
+                            width: 20,
+                          ),
+                          Text("Continue with Google",
+                              style: skranjiRegular(
+                                  fontSize: 14, color: DynamicColors.black)),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                          color: DynamicColors.buttonLightColor,
+                          borderRadius: BorderRadius.circular(10)),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          svg.SvgPicture.asset(
+                            "assets/socialIcons/fb.svg",
+                            height: 30,
+                          ),
+                          SizedBox(
+                            width: 20,
+                          ),
+                          Text("Continue with Facebook",
+                              style: skranjiRegular(
+                                  fontSize: 14, color: DynamicColors.black)),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Center(
+                      child: GestureDetector(
+                        onTap: () {
+                          Get.toNamed(Routes.loginScreen);
+                        },
                         child: RichText(
                           text: TextSpan(children: [
                             TextSpan(
-                                text: "By signing up in to",
+                                text: "Already have an account? ",
                                 style: skranjiRegular(
                                     fontSize: 12,
                                     color: DynamicColors.whiteColor)),
                             TextSpan(
-                                text: " SharkSkillz ",
-                                style: skranjiRegular(
-                                    fontWeight: FontWeight.bold,
-                                    color: DynamicColors.buttonPrimaryColor,
-                                    fontSize: 12)),
-                            TextSpan(
-                                text: "you agree to our\n",
-                                style: skranjiRegular(
-                                    fontSize: 12,
-                                    color: DynamicColors.whiteColor)),
-
-                            TextSpan(
-                                text: "Terms and Conditions",
-                                recognizer: TapGestureRecognizer()
-                                  ..onTap = () => print('Tap Here onTap'),
+                                text: "Login!",
                                 style: skranjiRegular(
                                     fontWeight: FontWeight.bold,
                                     color: DynamicColors.buttonSecondaryColor,
@@ -325,103 +521,82 @@ class SignUpScreen extends StatelessWidget {
                           ]),
                         ),
                       ),
-                    ],
-                  ),
-
-                  SizedBox(height: 20,),
-                  CustomButton(
-                    text: "Create",
-                    isLong: true,
-                    onTap: () {
-                      Get.toNamed(Routes.welcome);
-                      // Get.toNamed(Routes.otpScreen);
-                    },
-                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
-                    borderColor: Colors.transparent,
-                    borderRadius: BorderRadius.circular(10),
-                    style: skranjiBold(
-                        color: DynamicColors.buttonSecondaryColor,
-                        fontSize: 15),
-                  ),
-                  SizedBox(height: 20,),
-                  Row(
-                    children: [
-                      Expanded(child: Divider()),
-                      Text(
-                          " OR ",
-                          style: skranjiRegular(
-                              fontSize: 12, color: DynamicColors.whiteColor)),
-                      Expanded(child: Divider()),
-                    ],
-                  ),
-                  SizedBox(height: 20,),
-                  Container(
-                    padding: EdgeInsets.symmetric(vertical: 10,),
-                    decoration: BoxDecoration(
-                        color: DynamicColors.buttonLightColor,
-                        borderRadius: BorderRadius.circular(10)
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        svg.SvgPicture.asset(
-                          "assets/socialIcons/google.svg", height: 30,),
-                        SizedBox(width: 20,),
-                        Text(
-                            "Continue with Google",
-                            style: skranjiRegular(
-                                fontSize: 14, color: DynamicColors.black)),
-                      ],
+                    SizedBox(
+                      height: 20,
                     ),
-                  ),
-                  SizedBox(height: 20,),
-                  Container(
-                    padding: EdgeInsets.symmetric(vertical: 10,),
-                    decoration: BoxDecoration(
-                        color: DynamicColors.buttonLightColor,
-                        borderRadius: BorderRadius.circular(10)
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        svg.SvgPicture.asset(
-                          "assets/socialIcons/fb.svg", height: 30,),
-                        SizedBox(width: 20,),
-                        Text(
-                            "Continue with Facebook",
-                            style: skranjiRegular(
-                                fontSize: 14, color: DynamicColors.black)),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: 20,),
-                  Center(
-                    child: GestureDetector(
-                      onTap: () {
-                        Get.toNamed(Routes.loginScreen);
-                      },
-                      child: RichText(
-                        text: TextSpan(children: [
-                          TextSpan(
-                              text: "Already have an account? ",
-                              style: skranjiRegular(
-                                  fontSize: 12,
-                                  color: DynamicColors.whiteColor)),
-                          TextSpan(
-                              text: "Login!",
-                              style: skranjiRegular(
-                                  fontWeight: FontWeight.bold,
-                                  color: DynamicColors.buttonSecondaryColor,
-                                  fontSize: 12)),
-                        ]),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 20,),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
         ));
+  }
+
+  bottomSheet(context) {
+    showModalBottomSheet(
+        backgroundColor: DynamicColors.buttonSecondaryColor,
+        context: context,
+        builder: (BuildContext abc) {
+          return Container(
+            decoration: BoxDecoration(),
+            child: Wrap(
+              children: [
+                ListTile(
+                  onTap: () async {
+                    Navigator.of(context).pop();
+                    controller.imgFromCamera(context, ImageSource.camera);
+                    // await
+                    // Get.back();
+                  },
+                  leading: Icon(
+                    Icons.camera_alt,
+                    color: DynamicColors.primaryColor,
+                  ),
+                  title: Text(
+                    'Camera',
+                    style: skranjiRegular(
+                        fontSize: 16.0, color: DynamicColors.primaryColor),
+                  ),
+                ),
+                ListTile(
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    controller.imgFromCamera(context, ImageSource.gallery);
+                  },
+                  leading: Icon(
+                    Icons.image,
+                    color: DynamicColors.primaryColor,
+                  ),
+                  title: Text(
+                    'Gallery',
+                    style: skranjiRegular(
+                        fontSize: 16.0, color: DynamicColors.primaryColor),
+                  ),
+                ),
+                ListTile(
+                  onTap: () {
+                    Get.back();
+                  },
+                  leading: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(color: DynamicColors.primaryColor),
+                    ),
+                    child: Icon(
+                      Icons.close,
+                      color: DynamicColors.primaryColor,
+                    ),
+                  ),
+                  title: Text(
+                    'Cancel',
+                    style: skranjiRegular(
+                        fontSize: 16.0, color: DynamicColors.primaryColor),
+                  ),
+                ),
+              ],
+            ),
+          );
+        });
   }
 }

@@ -3,14 +3,14 @@ import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Color.dart';
 
 class AppBarLeading extends StatelessWidget {
-  const AppBarLeading({super.key});
-
+  const AppBarLeading({super.key,this.onTap});
+ final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: GestureDetector(
-        onTap: (){
+        onTap:onTap?? (){
           Get.back();
         },
         child: Container(
