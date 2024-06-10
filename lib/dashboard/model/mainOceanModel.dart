@@ -121,13 +121,13 @@ class OceanModelResult {
     this.ocean,
   });
 
-  factory OceanModelResult.fromJson(Map<String, dynamic> json) => OceanModelResult(
+  factory OceanModelResult.fromJson(Map<String, dynamic> json,{isTrue = false}) => OceanModelResult(
     id: json["id"],
     userId: json["user_id"],
-    oceanId: json["ocean_id"],
+    oceanId: json["ocean_id"] ?? json["source_id"],
     createdAt: json["created_at"],
     updatedAt: json["updated_at"],
-    userSelectedOcean: json["user_selected_ocean"] == null? false:true,
+    userSelectedOcean: json["user_selected_ocean"] == null?isTrue :true,
     user: json["user"] == null ? null : UserDetails.fromJson(json["user"]),
     ocean: json["ocean"] == null ? null : OceansData.fromJson(json["ocean"]),
   );

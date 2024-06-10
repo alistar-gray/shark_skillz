@@ -7,6 +7,7 @@ import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:flutter/material.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
+import 'package:sharkSkills/dashboard/data/dashboardData.dart';
 
 void alertMethod({context,contentWidget,double fontSize = 25, childrenData, click, buttonText, titleText, theme}) {
   Alert(
@@ -172,8 +173,7 @@ void alertButtonMethod(context,
                 text: "Sign Up",
                 isLong: true,
                 onTap: () {
-                  Api.singleton.sp.write("guest", false);
-                  Get.offAllNamed(Routes.selectionScreen);
+                  DashboardData().logout();
                 },
                 padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
                 borderColor: Colors.transparent,

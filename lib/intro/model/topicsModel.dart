@@ -88,12 +88,15 @@ class Answer {
   int? id;
   String? answer;
   int? questionId;
-  dynamic stageId;
+  int? stageId;
+  int? lessonId;
+  int? oceanId;
+  RxString? isQuestionTrue;
   int? userId;
   String? image;
   RxBool? isSelected;
-  int? isCorrect;
-  int? isActive;
+  RxInt? isCorrect;
+  RxInt? isActive;
   DateTime? createdAt;
   DateTime? updatedAt;
 
@@ -101,7 +104,10 @@ class Answer {
     this.id,
     this.answer,
     this.questionId,
+    this.lessonId,
+    this.oceanId,
     this.stageId,
+    this.isQuestionTrue,
     this.userId,
     this.image,
     this.isSelected,
@@ -115,12 +121,15 @@ class Answer {
     id: json["id"],
     isSelected:false.obs,
     answer: json["answer"],
+    lessonId: json["lesson_id"],
+    oceanId: json["ocean_id"],
+    isQuestionTrue: "check".obs,
     questionId: json["question_id"],
     stageId: json["stage_id"],
     userId: json["user_id"],
     image:json["image"] == null?null: imageUrl+ json["image"],
-    isCorrect: json["is_correct"],
-    isActive: json["is_active"],
+    isCorrect: int.parse(json["is_correct"].toString()).obs,
+    isActive: int.parse(json["is_active"].toString()).obs,
     createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
     updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
   );

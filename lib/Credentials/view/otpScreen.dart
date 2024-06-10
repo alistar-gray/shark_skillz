@@ -157,7 +157,7 @@ class _OTPScreenState extends State<OTPScreen> {
                     isLong: true,
                     onTap: () {
                       if (otp != null) {
-                        controller.verifyOTP(otp);
+                        controller.verifyOTP(otp,fromVerify:true);
                       } else {
                         BotToast.showText(text: "OTP is empty");
                       }

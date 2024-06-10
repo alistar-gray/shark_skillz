@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/customPaint.dart';
-import 'package:sharkSkills/Routes/app_pages.dart';
 
 class Quest extends StatelessWidget {
    Quest({super.key});
@@ -206,7 +204,7 @@ class Quest extends StatelessWidget {
                       text: "Start",
                       isLong: true,
                       onTap: () {
-                        Get.toNamed(Routes.questQA);
+                        // Get.toNamed(Routes.questQA);
                       },
                       padding:
                       EdgeInsets.symmetric(vertical: 12, horizontal: 40),

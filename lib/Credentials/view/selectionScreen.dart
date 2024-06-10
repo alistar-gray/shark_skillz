@@ -6,10 +6,12 @@ import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/utils.dart';
+import 'package:sharkSkills/Credentials/controller/credentialController.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 
 class SelectionScreen extends StatelessWidget {
-  const SelectionScreen({super.key});
+  SelectionScreen({super.key});
+  final CredentialController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +52,7 @@ class SelectionScreen extends StatelessWidget {
                   isLong: true,
                   onTap: () {
                     Api.singleton.sp.write("guest", true);
-                    Get.toNamed(Routes.welcome);
+                    controller.guestSignUp();
                   },
                   padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
                   borderColor: Colors.transparent,

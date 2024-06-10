@@ -6,14 +6,22 @@ import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/CustomAlert.dart';
+import 'package:sharkSkills/Components/Dummy.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
- import 'package:sharkSkills/Components/utils.dart';
+import 'package:sharkSkills/Components/loader.dart';
+import 'package:sharkSkills/Components/utils.dart';
+import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
+import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/intro/iconsModel.dart';
+import 'package:sharkSkills/singletonUser.dart';
 
 class Profile extends StatelessWidget {
   Profile({super.key});
+
+  DashboardController controller = Get.find();
+
 
   List<AchievementModel> achievementList = [
     AchievementModel(
@@ -29,7 +37,7 @@ class Profile extends StatelessWidget {
     AchievementCryptoModel(
         image: "assets/badges/btcMaster.svg",
         image2: "assets/badges/btcMasterGrey.svg",
-        isActive:true,
+        isActive: true,
         title: "Bitcoin Master"),
     AchievementCryptoModel(
         image: "assets/badges/businessMaster.svg",
@@ -52,21 +60,21 @@ class Profile extends StatelessWidget {
   List<IconsModel> list = [
     IconsModel(image: "assets/smallIcons/business.svg",
         title: "Business & Money Skillz",
-        progress:100,
-        percent:"100%",
-        time:"4 Hours",
+        progress: 100,
+        percent: "100%",
+        time: "4 Hours",
         isSelected: false.obs),
     IconsModel(image: "assets/smallIcons/ai.svg",
         title: "A.I Skillz",
-        progress:30,
-        percent:"30%",
-        time:"4 Hours",
+        progress: 30,
+        percent: "30%",
+        time: "4 Hours",
         isSelected: false.obs),
     IconsModel(image: "assets/smallIcons/money.svg",
         title: "Money & Finance Skillz",
-        progress:20,
-        percent:"20%",
-        time:"4 Hours",
+        progress: 20,
+        percent: "20%",
+        time: "4 Hours",
         isSelected: false.obs),
 
   ];
@@ -86,7 +94,7 @@ class Profile extends StatelessWidget {
         centerTitle: true,
         actions: [
           GestureDetector(
-              onTap: (){
+              onTap: () {
                 Get.toNamed(Routes.editProfile);
               },
               child: svg.SvgPicture.asset("assets/profileEdit.svg")),
@@ -94,50 +102,52 @@ class Profile extends StatelessWidget {
             width: 10,
           ),
           GestureDetector(
-              onTap: (){
+              onTap: () {
                 alertButtonMethod(context,
-                  titleText: "Do you really want to Logout",
-                  theme: Colors.black,
-                  childrenData: [
-                    SizedBox(height: 20,),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Row(
-                        children: [
-                          CustomContainer(
-                            color: DynamicColors.accentColor,
-                            buttonSecondaryColor: DynamicColors.accentColor,
-                            buttonPrimaryColor: DynamicColors.accentColor,
-                            onTap: () {
-                              Get.back();
-                            },
-                            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 30),
-                            borderColor: Colors.transparent,
-                            borderRadius: BorderRadius.circular(10),
-                            child: Text("Back",style: skranjiBold(
-                                color: DynamicColors.black,
-                                fontSize: 15),),
+                    titleText: "Do you really want to Logout",
+                    theme: Colors.black,
+                    childrenData: [
+                      SizedBox(height: 20,),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Row(
+                          children: [
+                            CustomContainer(
+                              color: DynamicColors.accentColor,
+                              buttonSecondaryColor: DynamicColors.accentColor,
+                              buttonPrimaryColor: DynamicColors.accentColor,
+                              onTap: () {
+                                Get.back();
+                              },
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 12, horizontal: 30),
+                              borderColor: Colors.transparent,
+                              borderRadius: BorderRadius.circular(10),
+                              child: Text("Back", style: skranjiBold(
+                                  color: DynamicColors.black,
+                                  fontSize: 15),),
 
 
-                          ),
-                          Spacer(),
-                          CustomButton(
-                            text: "Logout",
-                            isLong: true,
-                            onTap: () {
-                              Api.singleton.sp.erase();
-                              Get.offAllNamed(Routes.selectionScreen);
-                            },
-                            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
-                            borderColor: Colors.transparent,
-                            borderRadius: BorderRadius.circular(10),
-                            style: skranjiBold(
-                                color: DynamicColors.buttonSecondaryColor, fontSize: 15),
-                          ),
-                        ],
+                            ),
+                            Spacer(),
+                            CustomButton(
+                              text: "Logout",
+                              isLong: true,
+                              onTap: () {
+                                controller.logout();
+                              },
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 12, horizontal: 20),
+                              borderColor: Colors.transparent,
+                              borderRadius: BorderRadius.circular(10),
+                              style: skranjiBold(
+                                  color: DynamicColors.buttonSecondaryColor,
+                                  fontSize: 15),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ]
+                    ]
 
 
                 );
@@ -149,57 +159,65 @@ class Profile extends StatelessWidget {
         ],
         bottom: PreferredSize(
           preferredSize: Size.fromHeight(Utils.height(context) / 4),
-          child: Column(
-            children: [
-              SizedBox(
-                height: 30,
-              ),
-              Stack(
-                alignment: Alignment(1,1),
-                children: [
-                  Center(
-                    child: Container(
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                              color: DynamicColors.buttonColor, width: 2)),
-                      child: Padding(
-                        padding: const EdgeInsets.all(3),
-                        child: Container(
-                          width: 80,
-                          height: 80,
-                          decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              image: DecorationImage(fit: BoxFit.cover,
-                                  image: CachedNetworkImageProvider(profileTwo))),
+          child: GetBuilder<DashboardController>(builder: (controller) {
+          if(controller.userDetails == null){
+            return Container();
+          }
+
+            return Column(
+              children: [
+                SizedBox(
+                  height: 30,
+                ),
+                Stack(
+                  alignment: Alignment(1, 1),
+                  children: [
+                    Center(
+                      child: Container(
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                                color: DynamicColors.buttonColor, width: 2)),
+                        child: Padding(
+                          padding: const EdgeInsets.all(3),
+                          child: Container(
+                            width: 80,
+                            height: 80,
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                image: DecorationImage(fit: BoxFit.cover,
+                                    image: CachedNetworkImageProvider(
+                                        controller.userDetails!
+                                            .profilePicture ?? dummyProfile))),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  Align(
-                      alignment: Alignment(0.18,1),
-                      child: svg.SvgPicture.asset("assets/editIcon.svg"))
-                ],
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              Text(
-                "Christy Angel",
-                style: skranjiRegular(),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              Text(
-                "christyangle123@gmail.com",
-                style: skranjiRegular(fontSize: 16),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-            ],
-          ),
+                    // Align(
+                    //     alignment: Alignment(0.18,1),
+                    //     child: svg.SvgPicture.asset("assets/editIcon.svg"))
+                  ],
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Text(
+                  controller.userDetails!.name ?? "",
+                  style: skranjiRegular(),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                Text(
+                  controller.userDetails!.email ?? "",
+                  style: skranjiRegular(fontSize: 16),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+              ],
+            );
+          }),
         ),
       ),
       body: SingleChildScrollView(
@@ -228,7 +246,7 @@ class Profile extends StatelessWidget {
               ),
               SizedBox(
                 width: Utils.width(context),
-                height: Utils.height(context)/4.5,
+                height: Utils.height(context) / 4.5,
                 child: ListView.builder(
                     shrinkWrap: true,
                     padding: EdgeInsets.zero,
@@ -238,7 +256,7 @@ class Profile extends StatelessWidget {
                       return Padding(
                         padding: const EdgeInsets.only(right: 10),
                         child: CustomContainer(
-                          width: Utils.width(context)/2.4,
+                          width: Utils.width(context) / 2.4,
                           color: Colors.white,
                           buttonSecondaryColor: DynamicColors.buttonColor,
                           buttonPrimaryColor: DynamicColors.buttonColor,
@@ -246,16 +264,19 @@ class Profile extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               SizedBox(height: 10,),
-                              svg.SvgPicture.asset(achievementList[index].image,height: 50,),
+                              svg.SvgPicture.asset(
+                                achievementList[index].image, height: 50,),
                               SizedBox(height: 10,),
                               Text(
                                 achievementList[index].coins,
-                                style: josefRegular(fontSize: 16,color: Colors.black),
+                                style: josefRegular(
+                                    fontSize: 16, color: Colors.black),
                               ),
                               SizedBox(height: 5,),
                               Text(
                                 achievementList[index].price,
-                                style: josefRegular(fontSize: 16,color: Colors.black),
+                                style: josefRegular(
+                                    fontSize: 16, color: Colors.black),
                               ),
 
                             ],
@@ -269,7 +290,7 @@ class Profile extends StatelessWidget {
               ),
               SizedBox(
                 width: Utils.width(context),
-                height: Utils.height(context)/5.5,
+                height: Utils.height(context) / 5.5,
                 child: ListView.builder(
                     shrinkWrap: true,
                     padding: EdgeInsets.zero,
@@ -279,29 +300,38 @@ class Profile extends StatelessWidget {
                       return Padding(
                         padding: const EdgeInsets.only(right: 10),
                         child: CustomContainer(
-                          onTap: (){
-                            if(achievementCryptoList[index].isActive == false){
-                              Get.toNamed(Routes.achievementProgress,arguments: {
-                                "image":achievementCryptoList[index].image2,
-                                "name":achievementCryptoList[index].title
+                          onTap: () {
+                            if (achievementCryptoList[index].isActive ==
+                                false) {
+                              Get.toNamed(
+                                  Routes.achievementProgress, arguments: {
+                                "image": achievementCryptoList[index].image2,
+                                "name": achievementCryptoList[index].title
                               });
                             }
                           },
-                          width: Utils.width(context)/2.5,
-                          color:achievementCryptoList[index].isActive == false?Colors.grey: Colors.white,
+                          width: Utils.width(context) / 2.5,
+                          color: achievementCryptoList[index].isActive == false
+                              ? Colors.grey
+                              : Colors.white,
                           buttonSecondaryColor: DynamicColors.buttonColor,
                           buttonPrimaryColor: DynamicColors.buttonColor,
                           child: Column(
                             children: [
                               SizedBox(height: 20,),
-                              achievementCryptoList[index].isActive == false?
-                              SvgPicture.asset(achievementCryptoList[index].image2,height: 50,)
-                              :SvgPicture.asset(achievementCryptoList[index].image,height: 50,),
+                              achievementCryptoList[index].isActive == false ?
+                              SvgPicture.asset(
+                                achievementCryptoList[index].image2,
+                                height: 50,)
+                                  : SvgPicture.asset(
+                                achievementCryptoList[index].image,
+                                height: 50,),
                               SizedBox(height: 10,),
 
                               Text(
                                 achievementCryptoList[index].title,
-                                style: skranjiRegular(fontSize: 16,color: Colors.black),
+                                style: skranjiRegular(
+                                    fontSize: 16, color: Colors.black),
                               ),
                               SizedBox(height: 10,),
                             ],
@@ -330,7 +360,7 @@ class Profile extends StatelessWidget {
                 height: 20,
               ),
 
-              ListView.builder (
+              ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   itemCount: list.length,
@@ -342,14 +372,15 @@ class Profile extends StatelessWidget {
                         buttonPrimaryColor: DynamicColors.buttonColor,
                         buttonSecondaryColor: DynamicColors.buttonColor,
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 10),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 10),
                           child: Row(
                             children: [
                               svg.SvgPicture.asset(
                                 list[index].image, height: 50,),
                               SizedBox(width: 10,),
                               SizedBox(
-                                width: Utils.width(context)/1.55,
+                                width: Utils.width(context) / 1.55,
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -362,21 +393,24 @@ class Profile extends StatelessWidget {
                                         Flexible(
                                           flex: 3,
                                           child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(30),
+                                            borderRadius: BorderRadius.circular(
+                                                30),
                                             child: LinearProgressIndicator(
                                               color: DynamicColors.buttonColor,
                                               backgroundColor: Colors.grey,
                                               minHeight: 8,
 
 
-                                              value: (list[index].progress/100),
+                                              value: (list[index].progress /
+                                                  100),
                                             ),
                                           ),
                                         ),
                                         SizedBox(width: 5,),
                                         Flexible(
                                           flex: 3,
-                                          child:   Text("${list[index].percent} complete",
+                                          child: Text(
+                                            "${list[index].percent} complete",
                                             style: skranjiRegular(
                                                 color: DynamicColors.black,
                                                 fontSize: 9),),
@@ -386,10 +420,13 @@ class Profile extends StatelessWidget {
                                           flex: 2,
                                           child: Row(
                                             children: [
-                                              Icon(Icons.watch_later_outlined,color: DynamicColors.buttonColor,size: 15,),
+                                              Icon(Icons.watch_later_outlined,
+                                                color: DynamicColors
+                                                    .buttonColor, size: 15,),
                                               Text(list[index].time,
                                                   style: skranjiRegular(
-                                                      color: DynamicColors.black,
+                                                      color: DynamicColors
+                                                          .black,
                                                       fontSize: 9)),
                                             ],
                                           ),

@@ -4,6 +4,7 @@
 
 import 'dart:convert';
 
+import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Dummy.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 
@@ -66,6 +67,7 @@ class UserDetails {
   String? country;
   int? isAgreed;
   int? isTopic;
+  RxInt? totalCoins;
   String? signupPlatform;
   String? platformId;
   String? emailVerifiedAt;
@@ -79,6 +81,7 @@ class UserDetails {
     this.email,
     this.country,
     this.isAgreed,
+    this.totalCoins,
     this.signupPlatform,
     this.platformId,
     this.isTopic,
@@ -94,6 +97,7 @@ class UserDetails {
     email: json["email"],
     isTopic: json["is_topic"]??0,
     country: json["country"],
+    totalCoins:json["total_coins"] == null ? 0.obs : int.parse(json["total_coins"].toString()).obs,
     isAgreed: json["is_agreed"],
     signupPlatform: json["signup_platform"],
     platformId: json["platform_id"],

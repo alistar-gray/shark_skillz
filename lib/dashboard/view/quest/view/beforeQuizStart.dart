@@ -5,9 +5,27 @@ import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
+import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 
-class BeforeQuizStart extends StatelessWidget {
-  const BeforeQuizStart({super.key});
+class BeforeQuizStart extends StatefulWidget {
+  BeforeQuizStart({super.key});
+
+  @override
+  State<BeforeQuizStart> createState() => _BeforeQuizStartState();
+}
+
+class _BeforeQuizStartState extends State<BeforeQuizStart> {
+  final int oceanId = Get.arguments["oceanId"];
+  final int id = Get.arguments["oceanId"];
+
+  DashboardController controller = Get.find();
+
+  @override
+  void initState() {
+    super.initState();
+    controller.getAllStages(id,oceanId);
+
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +66,9 @@ class BeforeQuizStart extends StatelessWidget {
                 text: "Continue",
                 isLong: true,
                 onTap: () {
-                  Get.toNamed(Routes.quizStart);
+                  Get.offNamed(Routes.quizStart,arguments: {
+                    "id":id
+                  });
                 },
                 padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
                 borderColor: Colors.transparent,

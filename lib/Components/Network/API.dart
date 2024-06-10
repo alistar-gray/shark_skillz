@@ -154,6 +154,7 @@ class Api {
       nonFormContent = false,
       isProgressShow = false,
       bool video = false,
+      bool firstTime = false,
       int? rand,
       fullUrl}) async {
     if (isProgressShow == false) {
@@ -208,7 +209,7 @@ class Api {
       if (e.type == DioExceptionType.connectionError) {
         BotToast.showText(text: 'No Internet connection');
       }
-      return returnResponse(e.response);
+      return returnResponse(e.response,firstTime:firstTime);
     } on SocketException catch (e) {
       BotToast.closeAllLoading();
       print("error $e");
@@ -415,9 +416,11 @@ class Api {
 
           return response;
         case 401:
-          if(firstTime == true){
+          if(firstTime == false){
             Api.singleton.sp.erase();
-            getx.Get.offAllNamed(Routes.selectionScreen);
+            Api.singleton.sp.write("isIntro", true);
+            Api.singleton.sp.write("guest", false);
+            getx.Get.offAllNamed(Routes.loginScreen);
             BotToast.showText(text: "Your session has been expired");
           }else{
             BotToast.showText(text: response.data["message"].toString());

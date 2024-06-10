@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:sharkSkills/dashboard/model/oceanCompletedModel.dart';
+
 OceanStagesModel oceanStagesModelFromJson(String str) => OceanStagesModel.fromJson(json.decode(str));
 
 String oceanStagesModelToJson(OceanStagesModel data) => json.encode(data.toJson());
@@ -37,6 +39,7 @@ class OceanStagesData {
   int? activeStars;
   String? name;
   int? coinCost;
+  String? stage;
   String? time;
   dynamic userId;
   String? description;
@@ -47,12 +50,13 @@ class OceanStagesData {
   bool? isActive;
   bool? isCompleted;
   bool? isNextStage;
-  dynamic isStageComplete;
+  OceanCompletedData? isStageComplete;
 
   OceanStagesData({
     this.id,
     this.activeStars,
     this.name,
+    this.stage,
     this.coinCost,
     this.time,
     this.userId,
@@ -71,6 +75,7 @@ class OceanStagesData {
     id: json["id"],
     activeStars: 0,
     name: json["name"],
+    stage: json["name"].toString().split(" ").last,
     coinCost: json["coin_cost"],
     time: json["time"],
     isActive: json["is_stage_complete"] == null?false:true,
@@ -82,7 +87,7 @@ class OceanStagesData {
     oceanId: json["ocean_id"],
     createdAt: json["created_at"],
     updatedAt: json["updated_at"],
-    isStageComplete: json["is_stage_complete"],
+    isStageComplete: json["is_stage_complete"] == null ?null:OceanCompletedData.fromJson(json["is_stage_complete"]),
   );
 
   Map<String, dynamic> toJson() => {

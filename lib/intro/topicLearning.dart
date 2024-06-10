@@ -23,23 +23,21 @@ class TopicLearning extends StatelessWidget {
   final RxInt carouselIndex = 0.obs;
   @override
   Widget build(BuildContext context) {
-
-
-    return Container(height: Utils.height(context),
+    return Container(
+      height: Utils.height(context),
       width: Utils.width(context),
       decoration: BoxDecoration(
-          image: DecorationImage(fit: BoxFit.cover,
-              image: Svg("assets/background2.svg")
-          )
-      ),
+          image: DecorationImage(
+              fit: BoxFit.cover, image: Svg("assets/background2.svg"))),
       child: Scaffold(
-        body: GetBuilder<IntroController>(builder: (controller){
-          if(controller.topicsModel == null && controller.oceansModel == null){
+        body: GetBuilder<IntroController>(builder: (controller) {
+          if (controller.topicsModel == null &&
+              controller.oceansModel == null) {
             return Padding(
-              padding:  EdgeInsets.only(top: Utils.height(context)/3),
+              padding: EdgeInsets.only(top: Utils.height(context) / 3),
               child: LoaderClass(),
             );
-          }else{
+          } else {
             return SizedBox(
               width: Utils.width(context),
               height: Utils.height(context),
@@ -53,8 +51,7 @@ class TopicLearning extends StatelessWidget {
                     reverse: false,
                     autoPlay: false,
                     autoPlayInterval: Duration(seconds: 3),
-                    autoPlayAnimationDuration:
-                    Duration(milliseconds: 800),
+                    autoPlayAnimationDuration: Duration(milliseconds: 800),
                     autoPlayCurve: Curves.fastOutSlowIn,
                     enlargeCenterPage: false,
                     aspectRatio: 16 / 9,
@@ -65,37 +62,39 @@ class TopicLearning extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                   ),
                   itemCount: controller.topicsModel!.data!.length,
-                  itemBuilder: (context, index,pageViewIndex) {
-                    if(index == 0){
-                      return OceansTopicsClass(i: index,onTap: (){
-                          carouselController.nextPage();
-
-                      },
-                          carouselController:carouselController
-                      );
+                  itemBuilder: (context, index, pageViewIndex) {
+                    if (index == 0) {
+                      return OceansTopicsClass(
+                          i: index,
+                          onTap: () {
+                            carouselController.nextPage();
+                          },
+                          carouselController: carouselController);
                     }
-                    return TopicsClass(i: index,onTap: (){
-                      if(carouselIndex.value < controller.topicsModel!.data!.length){
-                        carouselController.nextPage();
-                      }
-                    },
-                        carouselController:carouselController
-                    );
+                    return TopicsClass(
+                        i: index,
+                        onTap: () {
+                          if (carouselIndex.value <
+                              controller.topicsModel!.data!.length) {
+                            carouselController.nextPage();
+                          }
+                        },
+                        carouselController: carouselController);
                   }),
             );
           }
         }),
       ),
     );
-
-
-
   }
 }
 
-
 class OceansTopicsClass extends StatelessWidget {
-  OceansTopicsClass({super.key,required this.i,required this.onTap,required this.carouselController});
+  OceansTopicsClass(
+      {super.key,
+      required this.i,
+      required this.onTap,
+      required this.carouselController});
   int i;
   VoidCallback onTap;
   IntroController controller = Get.find();
@@ -103,13 +102,12 @@ class OceansTopicsClass extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(height: Utils.height(context),
+    return Container(
+      height: Utils.height(context),
       width: Utils.width(context),
       decoration: BoxDecoration(
-          image: DecorationImage(fit: BoxFit.cover,
-              image: Svg("assets/background2.svg")
-          )
-      ),
+          image: DecorationImage(
+              fit: BoxFit.cover, image: Svg("assets/background2.svg"))),
       child: Scaffold(
         bottomNavigationBar: SizedBox(
           height: kTextTabBarHeight + 30,
@@ -120,11 +118,12 @@ class OceansTopicsClass extends StatelessWidget {
               child: CustomButton(
                 text: "Continue",
                 isLong: true,
-                onTap: (){
-                  if(controller.oceansModel!.data!.any((e)=>e.isSelected!.value == true)){
+                onTap: () {
+                  if (controller.oceansModel!.data!
+                      .any((e) => e.isSelected!.value == true)) {
                     controller.addOceans();
                     onTap.call();
-                  }else{
+                  } else {
                     BotToast.showText(text: "Please select any topic");
                   }
                 },
@@ -141,13 +140,9 @@ class OceansTopicsClass extends StatelessWidget {
           leadingWidth: 50,
           leading: Padding(
             padding: const EdgeInsets.only(left: 10, bottom: 5, top: 5),
-            child: AppBarLeading(
-                onTap:(){
-                    Get.back();
-
-                }
-            ),
-
+            child: AppBarLeading(onTap: () {
+              Get.back();
+            }),
           ),
           backgroundColor: Colors.transparent,
           automaticallyImplyLeading: false,
@@ -160,22 +155,26 @@ class OceansTopicsClass extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 20,),
-                Text("Which topic do you want to learn more about?",
+                SizedBox(
+                  height: 20,
+                ),
+                Text(
+                  "Which topic do you want to learn more about?",
                   style: skranjiRegular(
-                      color: DynamicColors.whiteColor, fontSize: 18),),
-                SizedBox(height: 20,),
-
+                      color: DynamicColors.whiteColor, fontSize: 18),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
                 GetBuilder<IntroController>(builder: (controller) {
-
-                  if(controller.oceansModel == null){
+                  if (controller.oceansModel == null) {
                     return Padding(
-                      padding:  EdgeInsets.only(top: Utils.height(context)/3),
+                      padding: EdgeInsets.only(top: Utils.height(context) / 3),
                       child: LoaderClass(),
                     );
-                  }else if(controller.oceansModel!.data!.isEmpty){
+                  } else if (controller.oceansModel!.data!.isEmpty) {
                     return Padding(
-                      padding:  EdgeInsets.only(top: Utils.height(context)/3),
+                      padding: EdgeInsets.only(top: Utils.height(context) / 3),
                       child: EmptyData(),
                     );
                   }
@@ -190,8 +189,7 @@ class OceansTopicsClass extends StatelessWidget {
                           padding: const EdgeInsets.only(bottom: 10),
                           child: GestureDetector(
                             onTap: () {
-                              data.isSelected!.value =
-                              !data.isSelected!.value;
+                              data.isSelected!.value = !data.isSelected!.value;
                             },
                             child: Obx(() {
                               return Container(
@@ -213,23 +211,30 @@ class OceansTopicsClass extends StatelessWidget {
                                           : Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                     ),
-                                    child:data.image == null?
-                                    Text(data.name ?? "",
-                                      style: skranjiRegular(
-                                          color: DynamicColors.black,
-                                          fontSize: 14),)
+                                    child: data.image == null
+                                        ? Text(
+                                            data.name ?? "",
+                                            style: skranjiRegular(
+                                                color: DynamicColors.black,
+                                                fontSize: 14),
+                                          )
                                         : Row(
-                                      children: [
-                                        CachedNetworkImage(
-                                          imageUrl: data.image!, height: 30,),
-                                        SizedBox(width: 10,),
-                                        Text(data.name ?? "",
-                                          style: skranjiRegular(
-                                              color: DynamicColors.black,
-                                              fontSize: 14),),
-                                      ],
-                                    ),
-
+                                            children: [
+                                              CachedNetworkImage(
+                                                imageUrl: data.image!,
+                                                height: 30,
+                                              ),
+                                              SizedBox(
+                                                width: 10,
+                                              ),
+                                              Text(
+                                                data.name ?? "",
+                                                style: skranjiRegular(
+                                                    color: DynamicColors.black,
+                                                    fontSize: 14),
+                                              ),
+                                            ],
+                                          ),
                                   ),
                                 ),
                               );
@@ -238,7 +243,6 @@ class OceansTopicsClass extends StatelessWidget {
                         );
                       });
                 }),
-
               ],
             ),
           ),
@@ -247,8 +251,13 @@ class OceansTopicsClass extends StatelessWidget {
     );
   }
 }
+
 class TopicsClass extends StatelessWidget {
-  TopicsClass({super.key,required this.i,required this.onTap,required this.carouselController});
+  TopicsClass(
+      {super.key,
+      required this.i,
+      required this.onTap,
+      required this.carouselController});
   int i;
   VoidCallback onTap;
   IntroController controller = Get.find();
@@ -256,13 +265,12 @@ class TopicsClass extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(height: Utils.height(context),
+    return Container(
+      height: Utils.height(context),
       width: Utils.width(context),
       decoration: BoxDecoration(
-          image: DecorationImage(fit: BoxFit.cover,
-              image: Svg("assets/background2.svg")
-          )
-      ),
+          image: DecorationImage(
+              fit: BoxFit.cover, image: Svg("assets/background2.svg"))),
       child: Scaffold(
         bottomNavigationBar: SizedBox(
           height: kTextTabBarHeight + 30,
@@ -273,8 +281,8 @@ class TopicsClass extends StatelessWidget {
               child: CustomButton(
                 text: "Continue",
                 isLong: true,
-                onTap: (){
-                  if(i == controller.topicsModel!.data!.length - 1){
+                onTap: () {
+                  if (i == controller.topicsModel!.data!.length - 1) {
                     controller.addTopics();
                   }
                   onTap.call();
@@ -292,14 +300,11 @@ class TopicsClass extends StatelessWidget {
           leadingWidth: 50,
           leading: Padding(
             padding: const EdgeInsets.only(left: 10, bottom: 5, top: 5),
-            child: i == 1?SizedBox.shrink(): AppBarLeading(
-                onTap:(){
-
+            child: i == 1
+                ? SizedBox.shrink()
+                : AppBarLeading(onTap: () {
                     carouselController.previousPage();
-
-                }
-            ),
-
+                  }),
           ),
           backgroundColor: Colors.transparent,
           automaticallyImplyLeading: false,
@@ -312,22 +317,26 @@ class TopicsClass extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 20,),
-                Text(controller.topicsModel!.data![i].question!,
+                SizedBox(
+                  height: 20,
+                ),
+                Text(
+                  controller.topicsModel!.data![i].question!,
                   style: skranjiRegular(
-                      color: DynamicColors.whiteColor, fontSize: 18),),
-                SizedBox(height: 20,),
-
+                      color: DynamicColors.whiteColor, fontSize: 18),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
                 GetBuilder<IntroController>(builder: (controller) {
-
-                  if(controller.topicsModel == null){
+                  if (controller.topicsModel == null) {
                     return Padding(
-                      padding:  EdgeInsets.only(top: Utils.height(context)/3),
+                      padding: EdgeInsets.only(top: Utils.height(context) / 3),
                       child: LoaderClass(),
                     );
-                  }else if(controller.topicsModel!.data!.isEmpty){
+                  } else if (controller.topicsModel!.data!.isEmpty) {
                     return Padding(
-                      padding:  EdgeInsets.only(top: Utils.height(context)/3),
+                      padding: EdgeInsets.only(top: Utils.height(context) / 3),
                       child: EmptyData(),
                     );
                   }
@@ -335,15 +344,16 @@ class TopicsClass extends StatelessWidget {
                   return ListView.builder(
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
-                      itemCount: controller.topicsModel!.data![i].answers!.length,
+                      itemCount:
+                          controller.topicsModel!.data![i].answers!.length,
                       itemBuilder: (context, index) {
-                        Answer data = controller.topicsModel!.data![i].answers![index];
+                        Answer data =
+                            controller.topicsModel!.data![i].answers![index];
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: GestureDetector(
                             onTap: () {
-                              data.isSelected!.value =
-                              !data.isSelected!.value;
+                              data.isSelected!.value = !data.isSelected!.value;
                             },
                             child: Obx(() {
                               return Container(
@@ -365,23 +375,30 @@ class TopicsClass extends StatelessWidget {
                                           : Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                     ),
-                                    child:data.image == null?
-                                    Text(data.answer ?? "",
-                                      style: skranjiRegular(
-                                          color: DynamicColors.black,
-                                          fontSize: 14),)
+                                    child: data.image == null
+                                        ? Text(
+                                            data.answer ?? "",
+                                            style: skranjiRegular(
+                                                color: DynamicColors.black,
+                                                fontSize: 14),
+                                          )
                                         : Row(
-                                      children: [
-                                        CachedNetworkImage(
-                                          imageUrl: data.image!, height: 30,),
-                                        SizedBox(width: 10,),
-                                        Text(data.answer ?? "",
-                                          style: skranjiRegular(
-                                              color: DynamicColors.black,
-                                              fontSize: 14),),
-                                      ],
-                                    ),
-
+                                            children: [
+                                              CachedNetworkImage(
+                                                imageUrl: data.image!,
+                                                height: 30,
+                                              ),
+                                              SizedBox(
+                                                width: 10,
+                                              ),
+                                              Text(
+                                                data.answer ?? "",
+                                                style: skranjiRegular(
+                                                    color: DynamicColors.black,
+                                                    fontSize: 14),
+                                              ),
+                                            ],
+                                          ),
                                   ),
                                 ),
                               );
@@ -390,7 +407,6 @@ class TopicsClass extends StatelessWidget {
                         );
                       });
                 }),
-
               ],
             ),
           ),

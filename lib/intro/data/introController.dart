@@ -29,7 +29,6 @@ class IntroController extends GetxController {
 
   getOceans() async {
     oceansModel = await dashboardData.getTopicOceans();
-
     update();
   }
 

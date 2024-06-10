@@ -42,7 +42,7 @@ class AppPages {
         name: _Paths.signUpScreen,
         page: () => SignUpScreen(),
         binding: CredentialBinding()),
-    GetPage(name: _Paths.loginScreen, page: () => LoginScreen()),
+    GetPage(name: _Paths.loginScreen, page: () => LoginScreen(),binding: CredentialBinding()),
     GetPage(
         name: _Paths.selectionScreen,
         page: () => SelectionScreen(),
@@ -69,7 +69,7 @@ class AppPages {
         name: _Paths.achievementProgress, page: () => AchievementProgress()),
 
     ///Quest
-    GetPage(name: _Paths.questQA, page: () => QuestQA()),
+    // GetPage(name: _Paths.questQA, page: () => QuestQA()),
     GetPage(name: _Paths.completeQuest, page: () => CompleteQuest()),
     GetPage(name: _Paths.quizStart, page: () => QuizStart()),
     GetPage(name: _Paths.beforeQuizStart, page: () => BeforeQuizStart()),

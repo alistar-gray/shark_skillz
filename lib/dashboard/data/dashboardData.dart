@@ -1,14 +1,20 @@
+import 'package:get/get.dart' as getx;
 import 'package:dio/dio.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
+import 'package:sharkSkills/Credentials/model/authModel.dart';
+import 'package:sharkSkills/Routes/app_pages.dart';
+import 'package:sharkSkills/dashboard/model/completeQuizModel.dart';
 import 'package:sharkSkills/dashboard/model/mainOceanModel.dart';
+import 'package:sharkSkills/dashboard/model/oceanCompletedModel.dart';
 import 'package:sharkSkills/dashboard/model/oceanStagesModel.dart';
 import 'package:sharkSkills/dashboard/model/oceansModel.dart';
+import 'package:sharkSkills/dashboard/model/stagesData.dart';
 
 class DashboardData{
   Future<OceansModel> getTopicOceans() async {
 
     final response = await Api.singleton.get(
-      'show-user-oceans',
+      'oceans',
     );
     if (response.statusCode == 200) {
       return OceansModel.fromJson(response.data);
@@ -30,13 +36,42 @@ class DashboardData{
     }
   }
 
-  Future<OceanStagesModel> getOceansStages() async {
+  Future<OceanStagesModel> getOceansStages(oceanId) async {
 
     final response = await Api.singleton.get(
-      'stages?ocean_id=${Api.singleton.sp.read("oceanId")}',
+      'stages?ocean_id=${oceanId??Api.singleton.sp.read("oceanId")}',
     );
     if (response.statusCode == 200) {
       return OceanStagesModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+  Future<StagesModel> getAllStages(int stageId,int oceanId) async {
+
+    final response = await Api.singleton.post({
+      "ocean_id":oceanId,
+      "stage_id":stageId,
+    },
+      'lessons',
+    );
+    if (response.statusCode == 200) {
+      return StagesModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+  Future<UserDetails> getUserDetails() async {
+
+    final response = await Api.singleton.get(
+      "other-user-profile/${Api.singleton.sp.read("id")}",
+    );
+    if (response.statusCode == 200) {
+      return UserDetails.fromJson(response.data["data"]);
     } else {
       throw Exception(response.statusMessage);
     }
@@ -48,9 +83,65 @@ class DashboardData{
       "ocean_id":oceanId
     },
       'user-selected-option',
+      // isProgressShow: true
     );
     if (response.statusCode == 200) {
       Api.singleton.sp.write("oceanId", response.data["data"]["id"]);
+      return response;
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+
+  Future<CompleteQuizModel> isCompleteQuiz(int stageId,int oceanId,
+      {int ?time}) async {
+
+    final response = await Api.singleton.post({
+      "ocean_id":oceanId,
+      "stage_id":stageId,
+      if(time != 0)"time":time,
+    },
+      'is-complete-quiz',
+    );
+    if (response.statusCode == 200) {
+      return CompleteQuizModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+  Future<Response> addQuestionAnswer(int oceanId,int answerId,int questionId) async {
+
+    final response = await Api.singleton.post({
+      "ocean_id":oceanId,
+      "answer_id":answerId,
+      "question_id":questionId,
+    },
+      'add-question-answers',
+    );
+    if (response.statusCode == 200) {
+      return response;
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+  Future<Response> logout() async {
+
+    final response = await Api.singleton.post({
+
+    },
+      'logout',
+    );
+    if (response.statusCode == 200) {
+      Api.singleton.sp.erase();
+      Api.singleton.sp.write("isIntro", true);
+      Api.singleton.sp.write("guest", false);
+      getx.Get.offAllNamed(Routes.loginScreen);
       return response;
     } else {
       throw Exception(response.statusMessage);

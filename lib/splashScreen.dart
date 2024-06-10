@@ -7,6 +7,7 @@ import 'package:sharkSkills/Credentials/controller/credentialController.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardData.dart';
+import 'package:sharkSkills/singletonUser.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -32,6 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
         final response = await Api.singleton.interceptorGet("other-user-profile/${Api.singleton.sp.read("id")}");
         if(response.statusCode == 200){
           UserDetails details = UserDetails.fromJson(response.data['data']);
+          SingletonUser.singletonClass.setUser(details);
           if(details.emailVerifiedAt == null){
             CredentialController controller = Get.put(CredentialController());
             controller.resendOtp("email_otp",email: details.email);

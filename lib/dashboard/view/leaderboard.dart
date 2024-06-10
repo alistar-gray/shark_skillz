@@ -309,7 +309,7 @@ class Leaderboard extends StatelessWidget {
                         text: "Start",
                         isLong: true,
                         onTap: () {
-                          Get.toNamed(Routes.questQA);
+                          // Get.toNamed(Routes.questQA);
                         },
                         padding:
                             EdgeInsets.symmetric(vertical: 12, horizontal: 40),

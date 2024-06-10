@@ -76,6 +76,8 @@ class Welcome extends StatelessWidget {
                 text: "Continue",
                 isLong: true,
                 onTap: () {
+                  controller.getOceans();
+                  controller.getAllTopics();
                   Get.toNamed(Routes.topicLearning);
                 },
                 padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
