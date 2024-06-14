@@ -143,11 +143,11 @@ class Courses extends StatelessWidget {
                                                       .buttonSecondaryColor,
                                                   backgroundColor: Colors.white,
                                                   minHeight: 8,
-                                                  value: data.ocean!
-                                                      .percentage == 0
+                                                  value: double.parse(data.ocean!
+                                                      .percentage!) == 0
                                                       ? 0
-                                                      : (data.ocean!
-                                                      .percentage! /
+                                                      : (double.parse(data.ocean!
+                                                      .percentage!) /
                                                       100),
                                                 ),
                                               ),

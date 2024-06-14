@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
@@ -18,7 +19,6 @@ class QuizStart extends StatelessWidget {
   QuizStart({super.key});
 
   DashboardController controller = Get.find();
-  final int id = Get.arguments["id"];
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +61,7 @@ class QuizLesson extends StatelessWidget {
         index: controller.indexed.value,
         children: [
           QuizLessonData(stage: stage,),
-          QuestQA(id: stage.id!, stage: stage, index: index)
+          QuestQA(id: stage.stageId!, stage: stage, index: index)
         ],
       );
     });
@@ -170,9 +170,17 @@ class QuizLessonData extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(height: 20,),
-                        Text(
-                          stage.description!,
-                          style: josefRegular(),),
+                        Html(
+                          data: stage.description,
+
+                          style: {
+                            "p":Style(
+                              // fontWeight: FontWeight.w400,
+                              fontSize:FontSize.medium,
+                              fontFamily: "josefRegular",
+                              color: DynamicColors.whiteColor, ),
+                          },
+                        ),
                         SizedBox(height: 20,),
                         Image.asset("assets/gifs/rotation.gif"),
                         SizedBox(height: 30,),

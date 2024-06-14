@@ -17,8 +17,7 @@ import 'package:sharkSkills/singletonUser.dart';
 import 'package:dio/dio.dart' as form;
 import 'package:http_parser/http_parser.dart';
 
-
-class DashboardController extends GetxController{
+class DashboardController extends GetxController {
   RxInt indexed = 0.obs;
   DashboardData dashboardData = DashboardData();
   PageController pageController = PageController();
@@ -40,7 +39,6 @@ class DashboardController extends GetxController{
   Rx<XFile?> file = XFile(dummyProfile).obs;
   final ImagePicker _picker = ImagePicker();
 
-
   @override
   void onInit() {
     getUserDetails();
@@ -48,24 +46,24 @@ class DashboardController extends GetxController{
     super.onInit();
   }
 
-
-  getAllOceans({bool noUpdate = false})async{
+  getAllOceans({bool noUpdate = false}) async {
     oceansModel = await dashboardData.getOceans();
-    oceansModel!.data!.data!.sort((a,b)=>a.updatedAt!.compareTo(b.updatedAt!));
-    if(noUpdate == false){
+    oceansModel!.data!.data!
+        .sort((a, b) => a.updatedAt!.compareTo(b.updatedAt!));
+    if (noUpdate == false) {
       if (oceansModel!.data!.data!.every((e) => e.userSelectedOcean == false)) {
         selectOceanStage(oceansModel!.data!.data!.first.oceanId!);
-        getAllOceans(noUpdate:true);
+        getAllOceans(noUpdate: true);
       } else {
-        selectOceanStage(oceansModel!.data!.data!.first.oceanId!,noUpdate:true);
+        selectOceanStage(oceansModel!.data!.data!.first.oceanId!,
+            noUpdate: true);
       }
     }
   }
 
-
-  getOceansStages(oceanId)async{
+  getOceansStages(oceanId) async {
     oceansStagesModel = await dashboardData.getOceansStages(oceanId);
-   if(oceansStagesModel!.data!.isNotEmpty) {
+    if (oceansStagesModel!.data!.isNotEmpty) {
       if (oceansStagesModel!.data!.every((e) => e.isStageComplete == null)) {
         oceansStagesModel!.data![0].isActive = true;
         if (oceansStagesModel!.data!.length > 1) {
@@ -94,59 +92,72 @@ class DashboardController extends GetxController{
     update();
   }
 
-  selectOceanStage(int oceanId,{bool noUpdate = false}) async {
+  selectOceanStage(int oceanId, {bool noUpdate = false}) async {
     final response = await dashboardData.selectOceanStage(oceanId);
     if (response.statusCode == 200) {
-      if(noUpdate == false){
-        oceansModel!.data!.data!.removeWhere((e)=>e.oceanId == oceanId);
-        int index = oceansModel!.data!.data!.indexWhere((e)=>e.userSelectedOcean == true);
-        if(index != -1){
+      if (noUpdate == false) {
+        oceansModel!.data!.data!.removeWhere((e) => e.oceanId == oceanId);
+        int index = oceansModel!.data!.data!
+            .indexWhere((e) => e.userSelectedOcean == true);
+        if (index != -1) {
           oceansModel!.data!.data![index].userSelectedOcean = false;
         }
-        oceansModel!.data!.data!.insert(0, OceanModelResult.fromJson(response.data["data"],isTrue: true));
+        oceansModel!.data!.data!.insert(
+            0, OceanModelResult.fromJson(response.data["data"], isTrue: true));
       }
-        getOceansStages(oceanId);
-
+      getOceansStages(oceanId);
     }
   }
 
+  addQuestionAnswer(
+      int oceanId, int answerId, int questionId, int lessonId, int stageId) async {
 
-  addQuestionAnswer(int oceanId,int answerId,int questionId) async {
-    print("answerId is $answerId");
-    print("questionId is $questionId");
-    print("oceanId is $questionId");
-    await dashboardData.selectOceanStage(oceanId);
-
+    await dashboardData.addQuestionAnswer(
+        oceanId, answerId, questionId, lessonId,stageId);
   }
 
-  isCompleteQuiz(int stageId,int oceanId, {int? time}) async {
-
-    oceanCompletedModel = await dashboardData.isCompleteQuiz(stageId,oceanId,
-        time:time );
+  isCompleteQuiz(int stageId, int oceanId, {int? time}) async {
+    oceanCompletedModel =
+        await dashboardData.isCompleteQuiz(stageId, oceanId, time: time);
     update();
+    getUserDetails();
+    selectOceanStage(oceanId);
+  }
 
+  Future<form.Response> completeLesson(
+    int oceanId,
+    int lessonId,
+    int stageId,
+  ) async {
+    return await dashboardData.completeLesson(oceanId, lessonId, stageId);
+  }
+  List<StagesModelData> stageData = [];
+  getAllStages(int stageId, int oceanId) async {
+    stageData.clear();
+     stagesModel = await dashboardData.getAllStages(stageId, oceanId);
+    final d  = await dashboardData.getAllStages(stageId, oceanId);
+    stageData = d.data!;
+    stagesModel!.data!.removeWhere((e)=>e.isLessonComplete != null);
+    update();
   }
 
 
-
-  getAllStages(int stageId,int oceanId) async {
-    stagesModel = await dashboardData.getAllStages(stageId,oceanId);
-     update();
+  coinsDetect(int stageId, int oceanId) async {
+   final response = await dashboardData.coinsDetect(oceanId, stageId);
+    getUserDetails();
   }
-
-
 
   getUserDetails() async {
     final user = await dashboardData.getUserDetails();
     SingletonUser.singletonClass.setUser(user);
     userDetails = user;
-    file.value =  XFile(userDetails!.profilePicture!);
+    file.value = XFile(userDetails!.profilePicture!);
     update();
   }
 
   logout() async {
-     await dashboardData.logout();}
-
+    await dashboardData.logout();
+  }
 
   imgFromCamera(context, ImageSource source) async {
     try {
@@ -186,9 +197,7 @@ class DashboardController extends GetxController{
     }
   }
 
-
   updateProfile() async {
-
     form.MultipartFile? multipartFile;
     if (file.value!.path != dummyProfile) {
       multipartFile = form.MultipartFile.fromFileSync(file.value!.path,
@@ -198,17 +207,16 @@ class DashboardController extends GetxController{
     }
     var formData = form.FormData.fromMap({
       "name": updateNameController.text,
-      "country":updateCountryController.text,
-
-      if(multipartFile != null )"image": multipartFile,
+      "country": updateCountryController.text,
+      if (multipartFile != null) "image": multipartFile,
     });
     String hitUrl = 'update-profile/${Api.singleton.sp.read("id")}';
-    final response = await Api.singleton.post(formData, hitUrl,multiPart: true);
+    final response =
+        await Api.singleton.post(formData, hitUrl, multiPart: true);
     if (response.statusCode == 200) {
       getUserDetails();
       Get.back();
       BotToast.showText(text: "Updated Successfully");
     }
   }
-
 }

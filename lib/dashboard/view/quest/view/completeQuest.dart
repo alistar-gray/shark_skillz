@@ -28,7 +28,7 @@ class _CompleteQuestState extends State<CompleteQuest> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    controller.isCompleteQuiz(controller.stagesModel!.data![0].id!,controller.stagesModel!.data![0].oceanId!,time: timeText );
+    controller.isCompleteQuiz(controller.stagesModel!.data![0].stageId!,controller.stagesModel!.data![0].oceanId!,time: timeText );
   }
 
   @override
@@ -78,6 +78,8 @@ class _CompleteQuestState extends State<CompleteQuest> {
                 return Center(
                   child: LoaderClass(),
                 );
+              }else if(controller.oceanCompletedModel!.data == null){
+                return SizedBox.shrink();
               }
               return SingleChildScrollView(
                 child: Padding(
@@ -128,7 +130,7 @@ class _CompleteQuestState extends State<CompleteQuest> {
                               ),
                               Spacer(),
                               Text(
-                                "${controller.oceanCompletedModel!.data!.accuracy}%",
+                                "${double.parse(controller.oceanCompletedModel!.data!.accuracy!).toStringAsFixed(2)}%",
                                 style: josefRegular(fontSize: 16),
                               ),
                             ],

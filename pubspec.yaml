@@ -80,6 +80,7 @@ dependencies:
   flutter_svg_provider: ^1.0.7
   carousel_slider: ^4.2.1
   video_player: ^2.8.6
+  flutter_html: ^3.0.0-beta.2
   country_picker:
     path: ../shark_skills/plugins/flutter_country_picker
 

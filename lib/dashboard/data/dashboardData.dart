@@ -94,6 +94,44 @@ class DashboardData{
   }
 
 
+  Future<Response> coinsDetect(int oceanId,int stageId) async {
+
+    final response = await Api.singleton.post({
+      "ocean_id":oceanId,
+      "stage_id":stageId,
+    },
+      'start-quiz-deduct-coins',
+      // isProgressShow: true
+    );
+    if (response.statusCode == 200) {
+      return response;
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+  Future<Response> completeLesson(int oceanId,int lessonId,int stageId) async {
+
+    print("ocean_id $oceanId");
+    print("lesson_id $lessonId");
+    print("stage_id $stageId");
+    final response = await Api.singleton.post({
+      "ocean_id":oceanId,
+      "lesson_id":lessonId,
+      "stage_id":stageId,
+    },
+      'is-complete-lesson',
+      // isProgressShow: true
+    );
+    if (response.statusCode == 200) {
+      return response;
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
 
   Future<CompleteQuizModel> isCompleteQuiz(int stageId,int oceanId,
       {int ?time}) async {
@@ -113,12 +151,14 @@ class DashboardData{
   }
 
 
-  Future<Response> addQuestionAnswer(int oceanId,int answerId,int questionId) async {
+  Future<Response> addQuestionAnswer(int oceanId,int answerId,int questionId,int lessonId,int stageId) async {
 
     final response = await Api.singleton.post({
       "ocean_id":oceanId,
       "answer_id":answerId,
       "question_id":questionId,
+      "lesson_id":lessonId,
+      "stage_id":stageId,
     },
       'add-question-answers',
     );

@@ -101,7 +101,7 @@ class Ocean {
   String? level;
   DateTime? createdAt;
   DateTime? updatedAt;
-  int? percentage;
+  String? percentage;
 
   Ocean({
     this.id,
@@ -120,7 +120,7 @@ class Ocean {
     level: json["level"],
     createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
     updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-    percentage: json["percentage"],
+    percentage: json["percentage"]?.toString(),
   );
 
   Map<String, dynamic> toJson() => {

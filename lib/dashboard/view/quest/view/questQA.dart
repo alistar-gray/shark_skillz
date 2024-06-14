@@ -132,6 +132,8 @@ class _QuestQAState extends State<QuestQA> {
   int? oceanId;
   int? answerId;
   int? questionId;
+  int? lessonId;
+  int carouselIndex = 0;
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -185,7 +187,7 @@ class _QuestQAState extends State<QuestQA> {
                                 print(
                                     "page index is ${1 / (6 - (pageIndex.value + 1))}");
                                 return LinearProgressIndicator(
-                                  value: (pageIndex.value) * (1 / 6),
+                                  value: (pageIndex.value) * (1 / widget.stage.questions!.length),
                                   color: DynamicColors.buttonSecondaryColor,
                                   minHeight: 25,
                                   borderRadius: BorderRadius.circular(15),
@@ -256,10 +258,12 @@ class _QuestQAState extends State<QuestQA> {
                                       ),
                                       QuestionAnswerList(
                                         questions: questions,
-                                          onTap:(oId,aId,qId){
+                                        lessonId:widget.stage.id!,
+                                          onTap:(oId,aId,qId,lId){
                                             oceanId = oId;
                                             answerId = aId;
                                             questionId = qId;
+                                            lessonId = lId;
                                           }
 
                                       ),
@@ -280,15 +284,32 @@ class _QuestQAState extends State<QuestQA> {
                                         int timeText = _counter.value;
 
                                         if(widget.index >= controller.stagesModel!.data!.length -1 ){
-                                          Get.offNamed(Routes.completeQuest, arguments: {
-                                            "id": widget.stage.id,
-                                            "timeText":timeText
+                                          controller.addQuestionAnswer(
+                                              oceanId!, answerId!, questionId!,lessonId!,widget.stage.stageId!);
+                                          oceanId = null;
+                                          answerId = null;
+                                          questionId = null;
+                                          lessonId = null;
+                                          controller.completeLesson(widget.stage.oceanId!,widget.stage.id!,widget.stage.stageId!).then((v){
+                                            Get.offNamed(Routes.completeQuest, arguments: {
+                                              "id": widget.stage.id,
+                                              "timeText":timeText
+                                            });
                                           });
+
                                         }else{
                                           controller.pageController.nextPage(
                                               duration: Duration(milliseconds: 10),
                                               curve: Curves.linear);
+                                          controller.addQuestionAnswer(
+                                              oceanId!, answerId!, questionId!,lessonId!,widget.stage.stageId!);
+                                          oceanId = null;
+                                          answerId = null;
+                                          questionId = null;
+                                          lessonId = null;
+                                          controller.completeLesson(widget.stage.oceanId!,widget.stage.id!,widget.stage.stageId!);
                                           controller.indexed.value = 0;
+                                          ///Todo
                                         }
 
 
@@ -298,10 +319,12 @@ class _QuestQAState extends State<QuestQA> {
                                       }else{
                                         if(answerId != null){
                                           controller.addQuestionAnswer(
-                                              oceanId!, answerId!, questionId!);
+                                              oceanId!, answerId!, questionId!,lessonId!,widget.stage.stageId!);
                                           oceanId = null;
                                           answerId = null;
                                           questionId = null;
+                                          lessonId = null;
+                                          carouselIndex = carouselIndex + 1;
                                           carouselController.nextPage();
                                         }else{
                                           BotToast.showText(text: "Please select any answer");
@@ -526,9 +549,10 @@ class _QuestQAState extends State<QuestQA> {
 }
 
 class QuestionAnswerList extends StatelessWidget {
-  QuestionAnswerList({super.key, required this.questions,required this.onTap,});
+  QuestionAnswerList({super.key, required this.questions,required this.onTap,required this.lessonId,});
   final Question questions;
-  final Function(int a,int b,int c) onTap;
+  final int lessonId;
+  final Function(int a,int b,int c,int d) onTap;
   DashboardController controller = Get.find();
   questionTextColor(value) {
     switch (value) {
@@ -597,7 +621,7 @@ class QuestionAnswerList extends StatelessWidget {
                   answer.isQuestionTrue!.value = "correct";
                   onTap.call(questions.oceanId!,
                       answer.id!,
-                      answer.questionId!);
+                      answer.questionId!,lessonId);
 
 
 
