@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/intro/model/topicsModel.dart';
 

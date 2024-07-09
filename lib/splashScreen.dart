@@ -6,7 +6,6 @@ import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Credentials/controller/credentialController.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
-import 'package:sharkSkills/dashboard/data/dashboardData.dart';
 import 'package:sharkSkills/singletonUser.dart';
 
 class SplashScreen extends StatefulWidget {

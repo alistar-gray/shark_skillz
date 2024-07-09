@@ -13,7 +13,6 @@ import 'package:sharkSkills/dashboard/view/courses.dart';
 import 'package:sharkSkills/dashboard/view/dashboard.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/beforeQuizStart.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/completeQuest.dart';
-import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/quizStart.dart';
 import 'package:sharkSkills/dashboard/view/shop.dart';
 import 'package:sharkSkills/intro/data/introBinding.dart';

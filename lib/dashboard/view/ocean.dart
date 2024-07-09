@@ -9,10 +9,8 @@ import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/customPaint.dart';
 import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
-import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
-import 'package:sharkSkills/singletonUser.dart';
 
 class OceanScreen extends StatelessWidget {
   OceanScreen({super.key});
@@ -232,9 +230,6 @@ class OceansList extends StatelessWidget {
                                   ? DynamicColors.buttonSecondaryColor
                                   : Colors.white,
                               BlendMode.srcIn),
-                          // color: index >= controller.oceansStagesModel!.data!.length - 1
-                          //     ? Colors.transparent
-                          //     : Colors.white
                         ),
                       )),
 

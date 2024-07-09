@@ -8,7 +8,6 @@ import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/appBarWidget.dart';
 import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
-import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/view/ocean.dart';
@@ -51,33 +50,45 @@ class QuizLesson extends StatelessWidget {
 
   final StagesModelData stage;
   final int index;
-  DashboardController controller = Get.find();
 
+  DashboardController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
+    return GetBuilder<DashboardController>(
+        initState: (crtl){
+      controller.indexed.value = controller.stagesModel!.data![0].isLessonComplete == null
+          ? 0
+          : 1;
+    },
+
+        builder: (controller)
+    {
+
       return IndexedStack(
         index: controller.indexed.value,
+
         children: [
           QuizLessonData(stage: stage,),
-          QuestQA(id: stage.stageId!, stage: stage, index: index)
+          QuestQA(id: stage.stageId!,
+              stage: stage,
+              index: index)
         ],
       );
     });
   }
 }
 
-
 class QuizLessonData extends StatelessWidget {
   QuizLessonData({super.key, required this.stage});
 
   final StagesModelData stage;
 
-
+  DashboardController controller = Get.find();
   @override
   Widget build(BuildContext context) {
-    return Container(height: Utils.height(context),
+    return
+      Container(height: Utils.height(context),
       width: Utils.width(context),
       decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -189,6 +200,7 @@ class QuizLessonData extends StatelessWidget {
                           isLong: true,
                           onTap: () {
                             controller.indexed.value =1;
+                            controller.update();
                           },
                           padding: EdgeInsets.symmetric(
                               vertical: 12, horizontal: 40),

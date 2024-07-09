@@ -7,15 +7,11 @@ import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/Dummy.dart';
-import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
-import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
-import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/intro/iconsModel.dart';
-import 'package:sharkSkills/singletonUser.dart';
 
 class Profile extends StatelessWidget {
   Profile({super.key});

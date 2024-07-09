@@ -5,7 +5,6 @@
 import 'dart:convert';
 
 import 'package:get/get.dart';
-import 'package:sharkSkills/Components/Dummy.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 
 TopicsModel topicsModelFromJson(String str) => TopicsModel.fromJson(json.decode(str));

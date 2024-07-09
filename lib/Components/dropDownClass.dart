@@ -138,7 +138,7 @@ class DropDownClass extends StatelessWidget {
                       )));
         }).toList(),
         onChanged: (value) {
-          if (_listener != null) _listener!.call(value);
+          if (_listener != null) _listener.call(value);
         },
       ),
     );

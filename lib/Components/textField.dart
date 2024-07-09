@@ -51,7 +51,7 @@ class CustomTextField extends StatelessWidget {
   final TextStyle? labelStyle;
   final TextInputAction? textInputAction;
   TextCapitalization? textCapitalization;
-
+  final FormFieldValidator? validator;
   CustomTextField(
       {super.key,
       this.hintStyle,
@@ -79,6 +79,7 @@ class CustomTextField extends StatelessWidget {
       this.prefixIcon,
       this.style,
       this.formatter,
+      this.validator,
       this.cursorColor,
       this.contentPadding,
       this.readOnly = false,
@@ -132,7 +133,7 @@ class CustomTextField extends StatelessWidget {
             : isEmail == true
                 ? TextInputType.emailAddress
                 : textInputType ?? TextInputType.text,
-        validator: (value) {
+        validator:validator?? (value) {
           if (value!.isEmpty) {
             return 'Please enter ${validationError!.toLowerCase()}';
           } else {

@@ -10,7 +10,6 @@ import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/dashboard/data/dashboardData.dart';
 import 'package:sharkSkills/dashboard/model/completeQuizModel.dart';
 import 'package:sharkSkills/dashboard/model/mainOceanModel.dart';
-import 'package:sharkSkills/dashboard/model/oceanCompletedModel.dart';
 import 'package:sharkSkills/dashboard/model/oceanStagesModel.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/singletonUser.dart';
@@ -143,7 +142,7 @@ class DashboardController extends GetxController {
 
 
   coinsDetect(int stageId, int oceanId) async {
-   final response = await dashboardData.coinsDetect(oceanId, stageId);
+   await dashboardData.coinsDetect(oceanId, stageId);
     getUserDetails();
   }
 
@@ -167,13 +166,6 @@ class DashboardController extends GetxController {
       if (file.value != null) {
         CroppedFile? croppedFile = await ImageCropper.platform.cropImage(
           sourcePath: image!.path,
-          aspectRatioPresets: [
-            CropAspectRatioPreset.square,
-            CropAspectRatioPreset.ratio3x2,
-            CropAspectRatioPreset.original,
-            CropAspectRatioPreset.ratio4x3,
-            CropAspectRatioPreset.ratio16x9
-          ],
           uiSettings: [
             AndroidUiSettings(
                 toolbarTitle: 'Cropper',

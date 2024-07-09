@@ -71,16 +71,15 @@ class IntroController extends GetxController {
       getOceanId();
     }
   }
- Future<form.Response> getOceanId() async {
+
+  Future<form.Response> getOceanId() async {
     final ocean = await Api.singleton.get("single-ocean");
-    if(ocean.statusCode == 200){
+    if (ocean.statusCode == 200) {
       Api.singleton.sp.write("oceanId", ocean.data["data"]["id"]);
       await DashboardData().selectOceanStage(ocean.data["data"]["id"]);
       return ocean;
-
-    }else{
+    } else {
       throw Exception(ocean.statusMessage);
-
     }
   }
 }

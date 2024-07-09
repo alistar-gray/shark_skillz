@@ -5,7 +5,6 @@ import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/model/completeQuizModel.dart';
 import 'package:sharkSkills/dashboard/model/mainOceanModel.dart';
-import 'package:sharkSkills/dashboard/model/oceanCompletedModel.dart';
 import 'package:sharkSkills/dashboard/model/oceanStagesModel.dart';
 import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';

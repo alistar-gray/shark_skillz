@@ -1,71 +1,5 @@
 
 import 'package:flutter/material.dart';
-import 'package:path_drawing/path_drawing.dart';
-
-
-class RPSCustomPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    Path path_0 = Path();
-    path_0.moveTo(141, 2.5);
-    path_0.cubicTo(89.6667, 25.1667, -31.9, 77.3, 12.5, 122.5);
-    path_0.cubicTo(56.9, 167.7, 190.667, 202.167, 241, 219);
-
-    Paint paint0Stroke = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = size.width * 0.01646091;
-    paint0Stroke.color = Color(0xffE9E9E9).withOpacity(1.0);
-    paint0Stroke.strokeCap = StrokeCap.round;
-
-    canvas.drawPath(dashPath(
-      path_0,
-      dashArray: CircularIntervalList<double>(<double>[15.0, 10]),
-    ), paint0Stroke);
-
-    Paint paint0Fill = Paint()..style = PaintingStyle.fill;
-    paint0Fill.color = Color(0);
-    canvas.drawPath(dashPath(
-      path_0,
-      dashArray: CircularIntervalList<double>(<double>[15.0, 10]),
-    ), paint0Fill);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return true;
-  }
-}
-
-class RPSSCustomPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-
-    Path path_0 = Path();
-    path_0.moveTo(size.width*0.8354978,size.height*0.01257862);
-    path_0.cubicTo(size.width*1.450216,size.height*1.330189,size.width*0.008658009,size.height*0.9213836,size.width*0.008658009,size.height*0.9213836);
-
-    Paint paint_0_stroke = Paint()..style=PaintingStyle.stroke..strokeWidth=size.width*0.01231602;
-    paint_0_stroke.color=Color(0xffE9E9E9).withOpacity(1.0);
-    paint_0_stroke.strokeCap = StrokeCap.round;
-    canvas.drawPath(dashPath(
-      path_0,
-      dashArray: CircularIntervalList<double>(<double>[15.0, 10]),
-    ),paint_0_stroke);
-
-    Paint paint_0_fill = Paint()..style=PaintingStyle.fill;
-    paint_0_fill.color = Color(0);
-    canvas.drawPath(dashPath(
-      path_0,
-      dashArray: CircularIntervalList<double>(<double>[15.0, 10]),
-    ),paint_0_fill);
-
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) {
-    return true;
-  }
-}
 
 class TagCustomPainter extends CustomPainter {
   @override
@@ -85,9 +19,9 @@ class TagCustomPainter extends CustomPainter {
     path_0.lineTo(0,size.height*0.05263158);
     path_0.close();
 
-    Paint paint_0_fill = Paint()..style=PaintingStyle.fill;
-    paint_0_fill.color = Color(0xff014598).withOpacity(1.0);
-    canvas.drawPath(path_0,paint_0_fill);
+    Paint paintFill = Paint()..style=PaintingStyle.fill;
+    paintFill.color = Color(0xff014598).withOpacity(1.0);
+    canvas.drawPath(path_0,paintFill);
 
   }
 
@@ -131,9 +65,9 @@ class TopStar extends CustomPainter {
     path_0.lineTo(18, 71.5335);
     path_0.close();
 
-    Paint paint_0_fill = Paint()..style = PaintingStyle.fill;
-    paint_0_fill.color = firstStar??Color(0xffFAF4F4);
-    canvas.drawPath(path_0, paint_0_fill);
+    Paint paintFill = Paint()..style = PaintingStyle.fill;
+    paintFill.color = firstStar??Color(0xffFAF4F4);
+    canvas.drawPath(path_0, paintFill);
 
     Path path_1 = Path();
     path_1.moveTo(20, 45.5335);
@@ -154,9 +88,9 @@ class TopStar extends CustomPainter {
     path_1.lineTo(20, 45.5335);
     path_1.close();
 
-    Paint paint_1_fill = Paint()..style = PaintingStyle.fill;
-    paint_1_fill.color = secondStar??Color(0xffFAF4F4);
-    canvas.drawPath(path_1, paint_1_fill);
+    Paint paint1Fill = Paint()..style = PaintingStyle.fill;
+    paint1Fill.color = secondStar??Color(0xffFAF4F4);
+    canvas.drawPath(path_1, paint1Fill);
 
     Path path_2 = Path();
     path_2.moveTo(13, 20.5335);
@@ -177,9 +111,9 @@ class TopStar extends CustomPainter {
     path_2.lineTo(13, 20.5335);
     path_2.close();
 
-    Paint paint_2_fill = Paint()..style = PaintingStyle.fill;
-    paint_2_fill.color = thirdStar??Color(0xffFAF4F4);
-    canvas.drawPath(path_2, paint_2_fill);
+    Paint paint2Fill = Paint()..style = PaintingStyle.fill;
+    paint2Fill.color = thirdStar??Color(0xffFAF4F4);
+    canvas.drawPath(path_2, paint2Fill);
   }
 
   @override
@@ -223,9 +157,9 @@ class SecondStar extends CustomPainter {
     path_0.lineTo(32,68.5335);
     path_0.close();
 
-    Paint paint_0_fill = Paint()..style=PaintingStyle.fill;
-    paint_0_fill.color = firstStar??Color(0xffE5E5E5);
-    canvas.drawPath(path_0,paint_0_fill);
+    Paint paintFill = Paint()..style=PaintingStyle.fill;
+    paintFill.color = firstStar??Color(0xffE5E5E5);
+    canvas.drawPath(path_0,paintFill);
 
     Path path_1 = Path();
     path_1.moveTo(28,43.5335);
@@ -246,9 +180,9 @@ class SecondStar extends CustomPainter {
     path_1.lineTo(28,43.5335);
     path_1.close();
 
-    Paint paint_1_fill = Paint()..style=PaintingStyle.fill;
-    paint_1_fill.color = secondStar??Color(0xffE5E5E5);
-    canvas.drawPath(path_1,paint_1_fill);
+    Paint paint1Fill = Paint()..style=PaintingStyle.fill;
+    paint1Fill.color = secondStar??Color(0xffE5E5E5);
+    canvas.drawPath(path_1,paint1Fill);
 
     Path path_2 = Path();
     path_2.moveTo(13,20.5335);
@@ -269,9 +203,9 @@ class SecondStar extends CustomPainter {
     path_2.lineTo(13,20.5335);
     path_2.close();
 
-    Paint paint_2_fill = Paint()..style=PaintingStyle.fill;
-    paint_2_fill.color = thirdStar??Color(0xffE5E5E5);
-    canvas.drawPath(path_2,paint_2_fill);
+    Paint paint2Fill = Paint()..style=PaintingStyle.fill;
+    paint2Fill.color = thirdStar??Color(0xffE5E5E5);
+    canvas.drawPath(path_2,paint2Fill);
 
   }
 
@@ -319,9 +253,9 @@ class ThirdStar extends CustomPainter {
     path_0.lineTo(47.1329,11.5964);
     path_0.close();
 
-    Paint paint_0_fill = Paint()..style=PaintingStyle.fill;
-    paint_0_fill.color = firstStar??Color(0xffE9E9E9);
-    canvas.drawPath(path_0,paint_0_fill);
+    Paint paintFill = Paint()..style=PaintingStyle.fill;
+    paintFill.color = firstStar??Color(0xffE9E9E9);
+    canvas.drawPath(path_0,paintFill);
 
     Path path_1 = Path();
     path_1.moveTo(33.1942,34.1976);
@@ -342,9 +276,9 @@ class ThirdStar extends CustomPainter {
     path_1.lineTo(33.1942,34.1976);
     path_1.close();
 
-    Paint paint_1_fill = Paint()..style=PaintingStyle.fill;
-    paint_1_fill.color = secondStar??Color(0xffE9E9E9);
-    canvas.drawPath(path_1,paint_1_fill);
+    Paint paint1Fill = Paint()..style=PaintingStyle.fill;
+    paint1Fill.color = secondStar??Color(0xffE9E9E9);
+    canvas.drawPath(path_1,paint1Fill);
 
     Path path_2 = Path();
     path_2.moveTo(34.5355,61.6238);
@@ -365,9 +299,9 @@ class ThirdStar extends CustomPainter {
     path_2.lineTo(34.5355,61.6238);
     path_2.close();
 
-    Paint paint_2_fill = Paint()..style=PaintingStyle.fill;
-    paint_2_fill.color = thirdStar??Color(0xffE9E9E9);
-    canvas.drawPath(path_2,paint_2_fill);
+    Paint paint2Fill = Paint()..style=PaintingStyle.fill;
+    paint2Fill.color = thirdStar??Color(0xffE9E9E9);
+    canvas.drawPath(path_2,paint2Fill);
 
   }
 

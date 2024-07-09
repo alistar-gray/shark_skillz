@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
@@ -92,7 +91,7 @@ class _BeforeQuizStartState extends State<BeforeQuizStart> {
                   //                 },
                   //                 padding: EdgeInsets.symmetric(vertical: 12, horizontal: 30),
                   //                 borderColor: Colors.transparent,
-                  //                 borderRadius: BorderRadius.circular(10),
+                   //                 borderRadius: BorderRadius.circular(10),
                   //                 child: Text("Cancel",style: skranjiBold(
                   //                     color: DynamicColors.black,
                   //                     fontSize: 15),),

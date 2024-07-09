@@ -93,13 +93,13 @@ class SignUpScreen extends StatelessWidget {
                                         image: DecorationImage(
                                             fit: BoxFit.cover,
                                             image: controller.file.value!.path
-                                                    .contains("http")
+                                                .contains("http")
                                                 ? CachedNetworkImageProvider(
-                                                    controller.file.value!.path)
+                                                controller.file.value!.path)
                                                 : FileImage(File(controller
-                                                    .file
-                                                    .value!
-                                                    .path)) as ImageProvider)),
+                                                .file
+                                                .value!
+                                                .path)) as ImageProvider)),
                                   );
                                 }),
                               ),
@@ -142,7 +142,7 @@ class SignUpScreen extends StatelessWidget {
                       textCapitalization: TextCapitalization.none,
                       isUnderLineBorder: false,
                       prefixIcon: Icon(
-                        ModernPictograms.mail,
+                        ModernPictograms.user,
                         color: Colors.grey,
                       ),
                       validationError: "Name",
@@ -226,7 +226,8 @@ class SignUpScreen extends StatelessWidget {
                               prefixIcon: const Icon(Icons.search),
                               border: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: const Color(0xFF8C98A8).withOpacity(0.2),
+                                  color: const Color(0xFF8C98A8).withOpacity(
+                                      0.2),
                                 ),
                               ),
                             ),
@@ -261,9 +262,13 @@ class SignUpScreen extends StatelessWidget {
                         mainPadding: EdgeInsets.zero,
                         padding: EdgeInsets.only(top: 12),
                         hint: "Password",
+                        onChanged: validatePassword,
                         textCapitalization: TextCapitalization.none,
                         isUnderLineBorder: false,
-                        obscureText:isPassword.value,
+                        // validator: (value){
+                        //   return validatePassword(value);
+                        // },
+                        obscureText: isPassword.value,
                         prefixIcon: Icon(
                           ModernPictograms.lock,
                           color: Colors.grey,
@@ -296,7 +301,8 @@ class SignUpScreen extends StatelessWidget {
                         textCapitalization: TextCapitalization.none,
                         isUnderLineBorder: false,
                         isConfirmPassword: true,
-                        obscureText:isConfirmPassword.value,
+
+                        obscureText: isConfirmPassword.value,
                         suffixIcon: InkWell(
                           onTap: () {
                             isConfirmPassword.value = !isConfirmPassword.value;
@@ -316,7 +322,29 @@ class SignUpScreen extends StatelessWidget {
                         validationError: "Confirm Password",
                       );
                     }),
-
+                    SizedBox(
+                      height: 5,
+                    ),
+                    Obx(() {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          passwordValidation(
+                              _colorsCheck[0].value,
+                              "Must contain capital letter"),
+                          passwordValidation(_colorsCheck[1].value,
+                              "Must have 8 letters"),
+                          passwordValidation(
+                              _colorsCheck[2].value,
+                              "Must contain special character"),
+                          passwordValidation(_colorsCheck[3].value,
+                              "Must contain number"),
+                        ],
+                      );
+                    }),
+                    SizedBox(
+                      height: 5,
+                    ),
                     SizedBox(
                       height: 20,
                     ),
@@ -419,14 +447,16 @@ class SignUpScreen extends StatelessWidget {
                       isLong: true,
                       onTap: () {
                         if (formKey.currentState!.validate()) {
-                          if(controller.checkBox.value == true){
+                          if (controller.checkBox.value == true) {
                             controller.signingUp();
-                          }else{
-                            BotToast.showText(text: "Please agree to our terms and conditions");
+                          } else {
+                            BotToast.showText(
+                                text: "Please agree to our terms and conditions");
                           }
                         }
                       },
-                      padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+                      padding: EdgeInsets.symmetric(
+                          vertical: 12, horizontal: 40),
                       borderColor: Colors.transparent,
                       borderRadius: BorderRadius.circular(10),
                       style: skranjiBold(
@@ -598,5 +628,103 @@ class SignUpScreen extends StatelessWidget {
             ),
           );
         });
+  }
+
+  final List<RxBool> _colorsCheck = [
+    false.obs,
+    false.obs,
+    false.obs,
+    false.obs
+  ];
+
+  Widget passwordValidation(bool check, String text) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+            flex: 1,
+            child: check == false
+                ? Icon(
+              Icons.close_rounded,
+              color: DynamicColors.liveColor,
+              size: 15,
+            )
+                : Icon(
+              Icons.check,
+              color: Colors.green.withOpacity(1),
+              size: 15,
+            )),
+        SizedBox(
+          width: 5,
+        ),
+        Expanded(
+            flex: 10,
+            child: Text(
+              text ,
+              style: skranjiRegular(
+                  fontSize: 16.0, color:check == false? DynamicColors.liveColor:Colors.green.withOpacity(1),),
+            ))
+      ],
+    );
+  }
+
+
+  passwordConfirmation(String value) {
+    if (controller.signUpPasswordController.text ==
+        controller.signUpConfirmPasswordController.text) {
+      return null;
+    } else {
+      return "Password doesn't match";
+    }
+  }
+
+  // ignore: missing_return
+  validatePassword(String value) {
+    String pattern =
+        r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$';
+    RegExp regex = RegExp(pattern);
+    print(value);
+    if (value.isEmpty) {
+      _colorsCheck[0].value = false;
+      _colorsCheck[1].value = false;
+      _colorsCheck[2].value = false;
+      _colorsCheck[3].value = false;
+      return "Enter your password";
+    } else {
+      if (RegExp(r'[0-9]').hasMatch(value)) {
+        _colorsCheck[3].value = true;
+      } else {
+        _colorsCheck[3].value = false;
+      }
+
+      if (RegExp(r'[!@#<>?":_`$~;[\]\\|=+)(*&^%\s-]').hasMatch(value)) {
+        _colorsCheck[2].value = true;
+      } else {
+        _colorsCheck[2].value = false;
+        // return 'Special letter is missing';
+
+      }
+
+      if (RegExp(r'([A-Z])').hasMatch(value)) {
+        _colorsCheck[0].value = true;
+      } else {
+        _colorsCheck[0].value = false;
+        // return 'Capital letter is missing';
+
+      }
+      if (RegExp(r'.{8,}').hasMatch(value)) {
+        _colorsCheck[1].value = true;
+      } else {
+        _colorsCheck[1].value = false;
+        // return 'Please enter at least 8 characters';
+
+      }
+      if (!regex.hasMatch(value)) {
+        return "Invalid Password";
+      }
+    }
+    controller.update();
+    return null;
   }
 }

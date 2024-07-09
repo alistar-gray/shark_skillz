@@ -9,7 +9,6 @@ import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/appBarWidget.dart';
 import 'package:sharkSkills/Components/textField.dart';
 import 'package:sharkSkills/Credentials/controller/credentialController.dart';
-import 'package:sharkSkills/Routes/app_pages.dart';
 
 class ForgotPassword extends StatelessWidget {
   ForgotPassword({super.key});

@@ -30,7 +30,7 @@ class SwitchOcean extends StatelessWidget {
         isSelected: false.obs),
     IconsModel(
         image: "assets/smallIcons/realWorld.svg",
-        title: "Real World Skillz",
+        title: "Life Skillz",
         isSelected: false.obs),
     IconsModel(
         image: "assets/smallIcons/skills.svg",

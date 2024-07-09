@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg_provider/flutter_svg_provider.dart';
 import 'package:fluttericon/font_awesome5_icons.dart';
@@ -27,26 +26,29 @@ class LoginScreen extends StatelessWidget {
             image: DecorationImage(fit: BoxFit.cover,image: Svg("assets/background.svg"))),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          bottomNavigationBar: SizedBox(
-            height: 40,
-            child: Center(
-              child: GestureDetector(
-                onTap: (){
-                  Get.back();
-                },
-                child: RichText(
-                  text: TextSpan(children: [
-                    TextSpan(
-                        text: "Don't have an account? ",
-                        style: skranjiRegular(
-                            fontSize: 12, color: DynamicColors.whiteColor)),
-                    TextSpan(
-                        text: "Sign up!",
-                        style: skranjiRegular(
-                            fontWeight: FontWeight.bold,
-                            color: DynamicColors.buttonSecondaryColor,
-                            fontSize: 12)),
-                  ]),
+          bottomNavigationBar: Padding(
+            padding: const EdgeInsets.only(bottom: 18.0),
+            child: SizedBox(
+              height: 40,
+              child: Center(
+                child: GestureDetector(
+                  onTap: (){
+                    Get.back();
+                  },
+                  child: RichText(
+                    text: TextSpan(children: [
+                      TextSpan(
+                          text: "Don't have an account? ",
+                          style: skranjiRegular(
+                              fontSize: 12, color: DynamicColors.whiteColor)),
+                      TextSpan(
+                          text: "Sign up!",
+                          style: skranjiRegular(
+                              fontWeight: FontWeight.bold,
+                              color: DynamicColors.buttonSecondaryColor,
+                              fontSize: 12)),
+                    ]),
+                  ),
                 ),
               ),
             ),

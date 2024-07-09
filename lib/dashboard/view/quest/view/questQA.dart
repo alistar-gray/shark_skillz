@@ -3,12 +3,10 @@ import 'dart:async';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttericon/font_awesome_icons.dart';
 import 'package:get/get.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
-import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
@@ -155,7 +153,12 @@ class _QuestQAState extends State<QuestQA> {
           )),
           child: Scaffold(
             backgroundColor: Colors.transparent,
-            body: GetBuilder<DashboardController>(builder: (controller) {
+            body: GetBuilder<DashboardController>(
+                initState: (a){
+                  controller.coinsDetect(controller.stagesModel!.data![0].stageId!,controller.stagesModel!.data![0].oceanId!);
+                },
+
+                builder: (controller) {
               if (controller.stagesModel == null) {
                 return Center(
                   child: LoaderClass(),

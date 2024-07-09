@@ -178,8 +178,6 @@ class _CountryListViewState extends State<CountryListView> {
     final TextStyle _textStyle =
         widget.countryListTheme?.textStyle ?? _defaultTextStyle;
 
-    final bool isRtl = Directionality.of(context) == TextDirection.rtl;
-
     return Material(
       // Add Material Widget with transparent color
       // so the ripple effect of InkWell will show on tap

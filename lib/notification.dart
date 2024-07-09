@@ -5,7 +5,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sharkSkills/config.dart';
 
@@ -98,7 +97,7 @@ noti(notification, data) {
 
 Future<dynamic> onSelectNotification(
     NotificationResponse notificationResponse) async {
-  var data = jsonDecode(notificationResponse.payload!);
+  jsonDecode(notificationResponse.payload!);
   flutterLocalNotificationsPlugin.cancelAll();
 
 }

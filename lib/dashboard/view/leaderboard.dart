@@ -1,7 +1,6 @@
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:country_flags/country_flags.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -11,7 +10,6 @@ import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/customPaint.dart';
 import 'package:sharkSkills/Components/utils.dart';
-import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/view/switchOceanBottom.dart';
 
 class Leaderboard extends StatelessWidget {
@@ -452,7 +450,9 @@ class Leaderboard extends StatelessWidget {
                               usersList[index].flag,
                               height: 30,
                               width: 30,
-                              borderRadius: 3,
+                              shape:RoundedRectangle(
+                                3
+                              ),
                             ),
                             SizedBox(width: 15,),
                             Text(usersList[index].name,style: skranjiRegular(fontSize: 16,color: DynamicColors.black.withOpacity(0.8)),),
