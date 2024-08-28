@@ -9,6 +9,7 @@ import 'package:sharkSkills/Components/customWidget.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/mainOceanModel.dart';
+import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 
 
 class Courses extends StatelessWidget {
@@ -51,25 +52,24 @@ class Courses extends StatelessWidget {
           return ListView.builder(
               shrinkWrap: true,
               // physics: NeverScrollableScrollPhysics(),
-              itemCount: controller.oceansModel!.data!.data!.length,
+              itemCount: controller.oceansModel!.data!.length,
               itemBuilder: (context, index) {
-                OceanModelResult data = controller.oceansModel!.data!
-                    .data![index];
+                OceansData data = controller.oceansModel!.data![index];
                 return GestureDetector(
                   onTap: () {
-                    controller.selectOceanStage(data.oceanId!);
+                    controller.selectOceanStage(data.id!);
                   },
                   child: Padding(
                     padding: const EdgeInsets.only(
                         bottom: 10, left: 10, right: 10),
                     child: CustomContainer(
-                      color: data.userSelectedOcean == true
+                      color: data.isSelected!.value == true
                           ? DynamicColors.buttonColor
                           : DynamicColors.whiteColor,
-                      buttonPrimaryColor: data.userSelectedOcean == true
+                      buttonPrimaryColor: data.isSelected!.value == true
                           ? null
                           : DynamicColors.buttonColor,
-                      buttonSecondaryColor: data.userSelectedOcean == true
+                      buttonSecondaryColor: data.isSelected!.value == true
                           ? null
                           : DynamicColors.buttonColor,
                       child: Padding(
@@ -78,7 +78,7 @@ class Courses extends StatelessWidget {
                         child: Row(
                           children: [
                             CachedNetworkImage(
-                              imageUrl: data.ocean!.image!,
+                              imageUrl: data.image!,
                               height: 50,
                             ),
                             SizedBox(
@@ -90,9 +90,9 @@ class Courses extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    data.ocean!.name!,
+                                    data.name!,
                                     style: skranjiRegular(
-                                        color: data.userSelectedOcean == true ?
+                                        color: data.isSelected!.value == true ?
                                         DynamicColors.whiteColor
                                             : DynamicColors.black,
                                         fontSize: 14),
@@ -100,11 +100,11 @@ class Courses extends StatelessWidget {
                                   SizedBox(height: 10,),
                                   Row(
                                     children: [
-                                      data.userSelectedOcean == false
+                                      data.isSelected!.value == false
                                           ? Row(
                                         children: [
                                           Text(
-                                            "${data.ocean!.level} . ",
+                                            "${data.level} . ",
                                             style: skranjiRegular(
                                                 color:
                                                 DynamicColors.textColorGrey,
@@ -112,16 +112,16 @@ class Courses extends StatelessWidget {
                                           ),
                                           Icon(
                                             Icons.watch_later_outlined,
-                                            color: data.userSelectedOcean ==
+                                            color: data.isSelected!.value ==
                                                 true
                                                 ? DynamicColors.whiteColor
                                                 : DynamicColors.textColorGrey,
                                             size: 15,
                                           ),
-                                          Text(getTimeMethod(data.createdAt!),
+                                          Text(getTimeMethod(data.createdAt!.toIso8601String()),
                                               style: skranjiRegular(
                                                   color: data
-                                                      .userSelectedOcean ==
+                                                      .isSelected!.value ==
                                                       true
                                                       ? DynamicColors.whiteColor
                                                       : DynamicColors
@@ -143,10 +143,10 @@ class Courses extends StatelessWidget {
                                                       .buttonSecondaryColor,
                                                   backgroundColor: Colors.white,
                                                   minHeight: 8,
-                                                  value: double.parse(data.ocean!
+                                                  value: double.parse(data
                                                       .percentage!) == 0
                                                       ? 0
-                                                      : (double.parse(data.ocean!
+                                                      : (double.parse(data
                                                       .percentage!) /
                                                       100),
                                                 ),
@@ -158,7 +158,7 @@ class Courses extends StatelessWidget {
                                             Flexible(
                                               flex: 3,
                                               child: Text(
-                                                "${data.ocean!
+                                                "${data
                                                     .percentage} complete",
                                                 style: skranjiRegular(
                                                     color: DynamicColors
@@ -176,7 +176,7 @@ class Courses extends StatelessWidget {
                                                   Icon(
                                                     Icons.watch_later_outlined,
                                                     color: data
-                                                        .userSelectedOcean ==
+                                                        .isSelected!.value ==
                                                         true
                                                         ? DynamicColors
                                                         .whiteColor
@@ -185,10 +185,10 @@ class Courses extends StatelessWidget {
                                                     size: 15,
                                                   ),
                                                   Text(getTimeMethod(
-                                                      data.createdAt!),
+                                                      data.createdAt!.toIso8601String()),
                                                       style: skranjiRegular(
                                                           color: data
-                                                              .userSelectedOcean ==
+                                                              .isSelected!.value ==
                                                               true
                                                               ? DynamicColors
                                                               .whiteColor

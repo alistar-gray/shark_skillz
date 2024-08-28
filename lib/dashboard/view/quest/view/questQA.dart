@@ -36,7 +36,7 @@ class _QuestQAState extends State<QuestQA> {
 
   final RxInt _counter = 0.obs;
   Timer? _timer;
-  final CarouselController carouselController = CarouselController();
+  final CarouselSliderController carouselController = CarouselSliderController();
 
   void startTimer() {
     _timer = Timer.periodic(Duration(seconds: 1), (timer) {

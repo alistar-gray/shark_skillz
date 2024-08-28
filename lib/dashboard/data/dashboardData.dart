@@ -180,7 +180,7 @@ class DashboardData{
       Api.singleton.sp.erase();
       Api.singleton.sp.write("isIntro", true);
       Api.singleton.sp.write("guest", false);
-      getx.Get.offAllNamed(Routes.loginScreen);
+      getx.Get.offAllNamed(Routes.selectionScreen);
       return response;
     } else {
       throw Exception(response.statusMessage);

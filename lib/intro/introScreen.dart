@@ -12,7 +12,7 @@ import 'package:sharkSkills/Routes/app_pages.dart';
 class IntroScreen extends StatelessWidget {
   IntroScreen({super.key});
   final RxInt index = 0.obs;
-  final CarouselController controller = CarouselController();
+  final CarouselSliderController controller = CarouselSliderController();
 
   List<CarouselDetails> list = [
     CarouselDetails(key:0,image: "assets/introShark.png", title: "Test your knowledge", description: "Highly engaged, educational and inspiring"),

@@ -11,6 +11,7 @@ import 'package:sharkSkills/dashboard/data/dashboardData.dart';
 import 'package:sharkSkills/dashboard/model/completeQuizModel.dart';
 import 'package:sharkSkills/dashboard/model/mainOceanModel.dart';
 import 'package:sharkSkills/dashboard/model/oceanStagesModel.dart';
+import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/singletonUser.dart';
 import 'package:dio/dio.dart' as form;
@@ -30,7 +31,7 @@ class DashboardController extends GetxController {
   final updateNameController = TextEditingController();
   final updateCountryController = TextEditingController();
 
-  MainOceanModel? oceansModel;
+  OceansModel? oceansModel;
   OceanStagesModel? oceansStagesModel;
   StagesModel? stagesModel;
   CompleteQuizModel? oceanCompletedModel;
@@ -46,15 +47,15 @@ class DashboardController extends GetxController {
   }
 
   getAllOceans({bool noUpdate = false}) async {
-    oceansModel = await dashboardData.getOceans();
-    oceansModel!.data!.data!
+    oceansModel = await dashboardData.getTopicOceans();
+    oceansModel!.data!
         .sort((a, b) => a.updatedAt!.compareTo(b.updatedAt!));
     if (noUpdate == false) {
-      if (oceansModel!.data!.data!.every((e) => e.userSelectedOcean == false)) {
-        selectOceanStage(oceansModel!.data!.data!.first.oceanId!);
+      if (oceansModel!.data!.every((e) => e.isSelected!.value == false)) {
+        selectOceanStage(oceansModel!.data!.first.id!);
         getAllOceans(noUpdate: true);
       } else {
-        selectOceanStage(oceansModel!.data!.data!.first.oceanId!,
+        selectOceanStage(oceansModel!.data!.singleWhere((e)=>e.isSelected!.value == true).id!,
             noUpdate: true);
       }
     }
@@ -94,16 +95,21 @@ class DashboardController extends GetxController {
   selectOceanStage(int oceanId, {bool noUpdate = false}) async {
     final response = await dashboardData.selectOceanStage(oceanId);
     if (response.statusCode == 200) {
-      if (noUpdate == false) {
-        oceansModel!.data!.data!.removeWhere((e) => e.oceanId == oceanId);
-        int index = oceansModel!.data!.data!
-            .indexWhere((e) => e.userSelectedOcean == true);
-        if (index != -1) {
-          oceansModel!.data!.data![index].userSelectedOcean = false;
-        }
-        oceansModel!.data!.data!.insert(
-            0, OceanModelResult.fromJson(response.data["data"], isTrue: true));
-      }
+      getAllOceans(noUpdate: true);
+      // if (noUpdate == false) {
+      //   String name = response.data["data"]["ocean"]["name"];
+      //   for (var e in oceansModel!.data!) {
+      //     e.isSelected!.value = false;
+      //   }
+      //   int index = oceansModel!.data!
+      //       .indexWhere((e) => e.name == name);
+      //   if (index != -1) {
+      //     oceansModel!.data![index].isSelected!.value = true;
+      //   }else{
+      //     oceansModel!.data![0].isSelected!.value = true;
+      //   }
+      //
+      // }
       getOceansStages(oceanId);
     }
   }

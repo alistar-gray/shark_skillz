@@ -64,17 +64,10 @@ class OceanScreen extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  controller.oceansModel!.data!.data!
+                                  controller.oceansModel!.data!
                                       .isEmpty
                                       ? ""
-                                      : controller.oceansModel!.data!
-                                      .data!
-                                      .singleWhere((e) =>
-                                  e.userSelectedOcean ==
-                                      true)
-                                      .ocean!
-                                      .name ??
-                                      "",
+                                      : getOceanName(),
                                   style: skranjiRegular(
                                       color: DynamicColors.buttonColor,
                                       fontSize: 15),
@@ -168,6 +161,17 @@ class OceanScreen extends StatelessWidget {
         ),
       );
     });
+  }
+  String getOceanName(){
+    for(int  i =0; i< controller.oceansModel!.data!.length;i++){
+      if(controller.oceansModel!.data![i].isSelected!.value == true){
+        return controller.oceansModel!.data![i].name!;
+      }else{
+        continue;
+      }
+    }
+    return "";
+
   }
 }
 

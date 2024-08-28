@@ -420,7 +420,7 @@ class Api {
             Api.singleton.sp.erase();
             Api.singleton.sp.write("isIntro", true);
             Api.singleton.sp.write("guest", false);
-            getx.Get.offAllNamed(Routes.loginScreen);
+            getx.Get.offAllNamed(Routes.selectionScreen);
             BotToast.showText(text: "Your session has been expired");
           }else{
             BotToast.showText(text: response.data["message"].toString());

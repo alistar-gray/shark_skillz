@@ -70,7 +70,7 @@ class CredentialController extends GetxController {
           contentType: MediaType("image", file.value!.path.split(".").last,
               {"fileName": file.value!.path}));
     }
-    var formData = form.FormData.fromMap({
+    final formData = form.FormData.fromMap({
       "name": signUpNameController.text,
       "email": signUpEmailController.text,
       "password": signUpPasswordController.text,
@@ -79,11 +79,12 @@ class CredentialController extends GetxController {
       "platform": Platform.isIOS ? "ios" : "android",
       "device_token": token ?? "",
       "country":countryController.text,
+      if(Api.singleton.sp.read("id") != null) "user_id":Api.singleton.sp.read("id"),
       "is_agreed": checkBox.value == true?1:0,
       if(multipartFile != null )"image": multipartFile,
     });
-    String hitUrl = 'register';
-    final response = await Api.singleton.post(formData, hitUrl, auth: true,multiPart: true,firstTime:true);
+    String hitUrl = Api.singleton.sp.read("id") != null?'guest-sign-up': 'register';
+    final response = await Api.singleton.post(formData, hitUrl, auth:Api.singleton.sp.read("id") != null?false: true,multiPart: true,firstTime:true);
     if (response.statusCode == 200) {
       AuthModel model = AuthModel.fromJson(response.data);
       SingletonUser.singletonClass.setUser(model.data!.userDetails!);
@@ -91,7 +92,7 @@ class CredentialController extends GetxController {
       Api.singleton.sp.write('name', response.data['data']['user_details']['name']);
       Api.singleton.sp.write('email', response.data['data']['user_details']['email']);
       Api.singleton.sp.write('id', response.data['data']['user_details']['id']);
-
+      Api.singleton.sp.write("guest", false);
       signUpEmailController.clear();
       signUpConfirmPasswordController.clear();
       signUpNameController.clear();
@@ -111,8 +112,7 @@ class CredentialController extends GetxController {
       print(e);
     }
 
-    var formData = form.FormData.fromMap({
-
+    final formData = form.FormData.fromMap({
       "device_id": deviceId,
       "platform": Platform.isIOS ? "ios" : "android",
       "device_token": token ?? "",

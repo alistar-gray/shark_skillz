@@ -57,7 +57,7 @@ class OceansData {
     this.isSelected,
   });
 
-  factory OceansData.fromJson(Map<String, dynamic> json) => OceansData(
+  factory OceansData.fromJson(Map<String, dynamic> json,{isTrue = false}) => OceansData(
     id: json["id"],
     name: json["name"],
     image:json["image"] == null?null: imageUrl+ json["image"],
@@ -65,7 +65,7 @@ class OceansData {
     createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
     updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
     percentage: json["percentage"]?.toString(),
-    isSelected:json["user_selected_ocean"] == null? false.obs:true.obs,
+    isSelected:json["user_selected_option"] == null? false.obs:true.obs,
   );
 
   Map<String, dynamic> toJson() => {
