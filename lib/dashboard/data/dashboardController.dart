@@ -8,8 +8,8 @@ import 'package:sharkSkills/Components/Dummy.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/dashboard/data/dashboardData.dart';
+import 'package:sharkSkills/dashboard/model/challengesModel.dart';
 import 'package:sharkSkills/dashboard/model/completeQuizModel.dart';
-import 'package:sharkSkills/dashboard/model/mainOceanModel.dart';
 import 'package:sharkSkills/dashboard/model/oceanStagesModel.dart';
 import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
@@ -48,14 +48,16 @@ class DashboardController extends GetxController {
 
   getAllOceans({bool noUpdate = false}) async {
     oceansModel = await dashboardData.getTopicOceans();
-    oceansModel!.data!
-        .sort((a, b) => a.updatedAt!.compareTo(b.updatedAt!));
+    oceansModel!.data!.sort((a, b) => a.updatedAt!.compareTo(b.updatedAt!));
     if (noUpdate == false) {
       if (oceansModel!.data!.every((e) => e.isSelected!.value == false)) {
         selectOceanStage(oceansModel!.data!.first.id!);
         getAllOceans(noUpdate: true);
       } else {
-        selectOceanStage(oceansModel!.data!.singleWhere((e)=>e.isSelected!.value == true).id!,
+        selectOceanStage(
+            oceansModel!.data!
+                .singleWhere((e) => e.isSelected!.value == true)
+                .id!,
             noUpdate: true);
       }
     }
@@ -114,11 +116,17 @@ class DashboardController extends GetxController {
     }
   }
 
-  addQuestionAnswer(
-      int oceanId, int answerId, int questionId, int lessonId, int stageId) async {
-
+  addQuestionAnswer(int oceanId, int answerId, int questionId, int lessonId,
+      int stageId) async {
     await dashboardData.addQuestionAnswer(
-        oceanId, answerId, questionId, lessonId,stageId);
+        oceanId, answerId, questionId, lessonId, stageId);
+  }
+
+  ChallengesModel? challengesModel;
+
+  getChallenges() async {
+    challengesModel = await dashboardData.getChallenges();
+    update();
   }
 
   isCompleteQuiz(int stageId, int oceanId, {int? time}) async {
@@ -136,19 +144,19 @@ class DashboardController extends GetxController {
   ) async {
     return await dashboardData.completeLesson(oceanId, lessonId, stageId);
   }
+
   List<StagesModelData> stageData = [];
   getAllStages(int stageId, int oceanId) async {
     stageData.clear();
-     stagesModel = await dashboardData.getAllStages(stageId, oceanId);
-    final d  = await dashboardData.getAllStages(stageId, oceanId);
+    stagesModel = await dashboardData.getAllStages(stageId, oceanId);
+    final d = await dashboardData.getAllStages(stageId, oceanId);
     stageData = d.data!;
-    stagesModel!.data!.removeWhere((e)=>e.isLessonComplete != null);
+    stagesModel!.data!.removeWhere((e) => e.isLessonComplete != null);
     update();
   }
 
-
   coinsDetect(int stageId, int oceanId) async {
-   await dashboardData.coinsDetect(oceanId, stageId);
+    await dashboardData.coinsDetect(oceanId, stageId);
     getUserDetails();
   }
 

@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
+import 'package:sharkSkills/dashboard/model/challengesModel.dart';
 import 'package:sharkSkills/dashboard/model/completeQuizModel.dart';
 import 'package:sharkSkills/dashboard/model/mainOceanModel.dart';
 import 'package:sharkSkills/dashboard/model/oceanStagesModel.dart';
@@ -87,6 +88,19 @@ class DashboardData{
     if (response.statusCode == 200) {
       Api.singleton.sp.write("oceanId", response.data["data"]["id"]);
       return response;
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+  Future<ChallengesModel> getChallenges() async {
+
+    final response = await Api.singleton.get(
+      'challenges',
+    );
+    if (response.statusCode == 200) {
+      return ChallengesModel.fromJson(response.data);
     } else {
       throw Exception(response.statusMessage);
     }
