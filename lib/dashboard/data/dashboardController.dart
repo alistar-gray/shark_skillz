@@ -9,6 +9,7 @@ import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/dashboard/data/dashboardData.dart';
 import 'package:sharkSkills/dashboard/model/challengesModel.dart';
+import 'package:sharkSkills/dashboard/model/completeChallengeModel.dart';
 import 'package:sharkSkills/dashboard/model/completeQuizModel.dart';
 import 'package:sharkSkills/dashboard/model/oceanStagesModel.dart';
 import 'package:sharkSkills/dashboard/model/oceansModel.dart';
@@ -95,6 +96,8 @@ class DashboardController extends GetxController {
   }
 
   selectOceanStage(int oceanId, {bool noUpdate = false}) async {
+    getChallenges(oceanId);
+    getQuest(oceanId);
     final response = await dashboardData.selectOceanStage(oceanId);
     if (response.statusCode == 200) {
       getAllOceans(noUpdate: true);
@@ -123,9 +126,14 @@ class DashboardController extends GetxController {
   }
 
   ChallengesModel? challengesModel;
+  ChallengesModel? questModel;
 
-  getChallenges() async {
-    challengesModel = await dashboardData.getChallenges();
+  getChallenges(oceanId) async {
+    challengesModel = await dashboardData.getChallenges(oceanId);
+    update();
+  }
+  getQuest(oceanId) async {
+    questModel = await dashboardData.getQuest(oceanId);
     update();
   }
 
@@ -145,6 +153,32 @@ class DashboardController extends GetxController {
     return await dashboardData.completeLesson(oceanId, lessonId, stageId);
   }
 
+
+  Future<CompleteChallengeModel> completeQuest(
+    int oceanId,
+    int questId,
+    int time,
+    String type,
+  ) async {
+    if(type == "quest"){
+      return await dashboardData.completeQuest(oceanId, questId,time);
+    }else{
+      return await dashboardData.completeChallenge(oceanId, questId,time);
+
+    }
+  }
+
+
+  Future<form.Response> questAddQuestionAnswer(
+    int oceanId,
+    int lessonId,
+    int stageId,
+    String type,
+    int questId,
+  ) async {
+    return await dashboardData.questAddQuestionAnswer(oceanId, lessonId, stageId,type,questId);
+  }
+
   List<StagesModelData> stageData = [];
   getAllStages(int stageId, int oceanId) async {
     stageData.clear();
@@ -158,6 +192,12 @@ class DashboardController extends GetxController {
   coinsDetect(int stageId, int oceanId) async {
     await dashboardData.coinsDetect(oceanId, stageId);
     getUserDetails();
+  }
+
+  QuestionsModel? questionsModel;
+  questQA(int oceanId,String level,String type) async {
+    questionsModel = await dashboardData.questQA(oceanId, level,type);
+    update();
   }
 
   getUserDetails() async {

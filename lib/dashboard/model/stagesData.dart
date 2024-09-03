@@ -33,6 +33,29 @@ class StagesModel {
     "message": message,
   };
 }
+class QuestionsModel {
+  bool? status;
+  List<Question>? questions;
+  String? message;
+
+  QuestionsModel({
+    this.status,
+    this.questions,
+    this.message,
+  });
+
+  factory QuestionsModel.fromJson(Map<String, dynamic> json) => QuestionsModel(
+    status: json["status"],
+    questions: json["data"] == null ? [] : List<Question>.from(json["data"]!.map((x) => Question.fromJson(x))),
+    message: json["message"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "status": status,
+    "data": questions == null ? [] : List<dynamic>.from(questions!.map((x) => x.toJson())),
+    "message": message,
+  };
+}
 
 class StagesModelData {
   int? id;

@@ -8,6 +8,7 @@ import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
+import 'package:sharkSkills/dashboard/model/completeChallengeModel.dart';
 
 class CompleteQuest extends StatefulWidget {
   CompleteQuest({super.key});
@@ -18,17 +19,35 @@ class CompleteQuest extends StatefulWidget {
 
 class _CompleteQuestState extends State<CompleteQuest> {
   int id = Get.arguments["id"];
+  int? oceanId = Get.arguments["oceanId"];
 
-  int timeText = Get.arguments["timeText"];
+  int? timeText = Get.arguments["timeText"];
+  String? type = Get.arguments["type"];
 
   DashboardController controller = Get.find();
-
+  CompleteChallengeModel? model;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    controller.isCompleteQuiz(controller.stagesModel!.data![0].stageId!,controller.stagesModel!.data![0].oceanId!,time: timeText );
+    if (type == null) {
+      controller.isCompleteQuiz(controller.stagesModel!.data![0].stageId!,
+          controller.stagesModel!.data![0].oceanId!,
+          time: timeText);
+    } else {
+      getModel();
+    }
+  }
+
+  getModel() async {
+    model = await controller.completeQuest(oceanId!, id, timeText!, type!);
+    controller.update();
+    if (type == "quest") {
+      controller.getQuest(oceanId);
+    } else {
+      controller.getChallenges(oceanId);
+    }
   }
 
   @override
@@ -40,13 +59,13 @@ class _CompleteQuestState extends State<CompleteQuest> {
           width: Utils.width(context),
           decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [
-                  DynamicColors.secondaryColorLight,
-                  DynamicColors.primaryColor,
-                ],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              )),
+            colors: [
+              DynamicColors.secondaryColorLight,
+              DynamicColors.primaryColor,
+            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          )),
           child: Scaffold(
             bottomNavigationBar: SizedBox(
               height: kBottomNavigationBarHeight + 20,
@@ -56,10 +75,17 @@ class _CompleteQuestState extends State<CompleteQuest> {
                   text: "Continue",
                   isLong: true,
                   onTap: () {
-                   if(controller.oceanCompletedModel != null) {
+                    if (type == null) {
+                      if (controller.oceanCompletedModel != null) {
+                        Get.offNamedUntil(Routes.dashboard,
+                            ModalRoute.withName(Routes.dashboard));
+                        controller.getOceansStages(
+                            controller.stagesModel!.data![0].oceanId!);
+                        Get.back();
+                      }
+                    } else {
                       Get.offNamedUntil(Routes.dashboard,
                           ModalRoute.withName(Routes.dashboard));
-                      controller.getOceansStages(controller.stagesModel!.data![0].oceanId!);
                       Get.back();
                     }
                   },
@@ -73,134 +99,300 @@ class _CompleteQuestState extends State<CompleteQuest> {
             ),
             backgroundColor: Colors.transparent,
             body: GetBuilder<DashboardController>(builder: (controller) {
+              if (type == null) {
+                if (controller.oceanCompletedModel == null) {
+                  return Center(
+                    child: LoaderClass(),
+                  );
+                } else if (controller.oceanCompletedModel!.data == null) {
+                  return SizedBox.shrink();
+                }
+                return buildSingleChildScrollView(controller);
+              } else {
+                if (model == null) {
+                  return Center(
+                    child: LoaderClass(),
+                  );
+                }
 
-              if(controller.oceanCompletedModel == null){
-                return Center(
-                  child: LoaderClass(),
+                return CompleteQuizWidget(
+                  data: model!.data!,
+                  type: type!,
                 );
-              }else if(controller.oceanCompletedModel!.data == null){
-                return SizedBox.shrink();
               }
-              return SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    children: [
-                      SizedBox(
-                        height: kToolbarHeight,
-                      ),
-                      SvgPicture.asset(
-                        "assets/check.svg",
-                        height: 80,
-                      ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                        "${controller.stagesModel!.data![0].name} completed",
-                        style: josefRegular(fontSize: 16),
-                      ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                        "Nice job reaching your goal!",
-                        style:
-                        josefRegular(fontSize: 15, fontWeight: FontWeight.w300),
-                      ),
-                      SizedBox(
-                        height: 30,
-                      ),
-                      CustomContainer(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 10),
-                          child: Row(
-                            children: [
-                              SvgPicture.asset(
-                                "assets/accuracy.svg",
-                                height: 30,
-                              ),
-                              SizedBox(
-                                width: 10,
-                              ),
-                              Text(
-                                "Accuracy",
-                                style: josefRegular(fontSize: 16),
-                              ),
-                              Spacer(),
-                              Text(
-                                "${double.parse(controller.oceanCompletedModel!.data!.accuracy!).toStringAsFixed(2)}%",
-                                style: josefRegular(fontSize: 16),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      controller.oceanCompletedModel!.data!.time == null?SizedBox.shrink(): SizedBox(
-                        height: 20,
-                      ),
-                      controller.oceanCompletedModel!.data!.time == null?SizedBox.shrink(): CustomContainer(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 10),
-                          child: Row(
-                            children: [
-                              SvgPicture.asset(
-                                "assets/watch.svg",
-                                height: 30,
-                              ),
-                              SizedBox(
-                                width: 10,
-                              ),
-                              Text(
-                                "Time",
-                                style: josefRegular(fontSize: 16),
-                              ),
-                              Spacer(),
-                              Text(
-                                controller.oceanCompletedModel!.data!.time??"",
-                                style: josefRegular(fontSize: 16),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        height: 20,
-                      ),
-                      CustomContainer(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 10),
-                          child: Row(
-                            children: [
-                              SvgPicture.asset(
-                                "assets/badge.svg",
-                                height: 30,
-                              ),
-                              SizedBox(
-                                width: 10,
-                              ),
-                              Text(
-                                "Coins",
-                                style: josefRegular(fontSize: 16),
-                              ),
-                              Spacer(),
-                              Text(
-                                controller.oceanCompletedModel!.data!.spendCoins.toString(),
-                                style: josefRegular(fontSize: 16),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
             }),
           )),
+    );
+  }
+
+  Widget buildSingleChildScrollView(DashboardController controller) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Column(
+          children: [
+            SizedBox(
+              height: kToolbarHeight,
+            ),
+            SvgPicture.asset(
+              "assets/check.svg",
+              height: 80,
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Text(
+              double.parse(controller.oceanCompletedModel!.data!.accuracy!) < 80
+                  ? "Quest Failed"
+                  : "${controller.stagesModel!.data![0].name} completed",
+              style: josefRegular(fontSize: 16),
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Text(
+              double.parse(controller.oceanCompletedModel!.data!.accuracy!) < 80
+                  ? "Please try again to move to the next level of quest"
+                  : "Nice job reaching your goal!",
+              style: josefRegular(fontSize: 15, fontWeight: FontWeight.w300),
+            ),
+            SizedBox(
+              height: 30,
+            ),
+            CustomContainer(
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                child: Row(
+                  children: [
+                    SvgPicture.asset(
+                      "assets/accuracy.svg",
+                      height: 30,
+                    ),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      "Accuracy",
+                      style: josefRegular(fontSize: 16),
+                    ),
+                    Spacer(),
+                    Text(
+                      "${double.parse(controller.oceanCompletedModel!.data!.accuracy!).toStringAsFixed(2)}%",
+                      style: josefRegular(fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            controller.oceanCompletedModel!.data!.time == null
+                ? SizedBox.shrink()
+                : SizedBox(
+                    height: 20,
+                  ),
+            controller.oceanCompletedModel!.data!.time == null
+                ? SizedBox.shrink()
+                : CustomContainer(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 10),
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(
+                            "assets/watch.svg",
+                            height: 30,
+                          ),
+                          SizedBox(
+                            width: 10,
+                          ),
+                          Text(
+                            "Time",
+                            style: josefRegular(fontSize: 16),
+                          ),
+                          Spacer(),
+                          Text(
+                            controller.oceanCompletedModel!.data!.time ?? "",
+                            style: josefRegular(fontSize: 16),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+            SizedBox(
+              height: 20,
+            ),
+            CustomContainer(
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                child: Row(
+                  children: [
+                    SvgPicture.asset(
+                      "assets/badge.svg",
+                      height: 30,
+                    ),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      "Coins",
+                      style: josefRegular(fontSize: 16),
+                    ),
+                    Spacer(),
+                    Text(
+                      controller.oceanCompletedModel!.data!.spendCoins
+                          .toString(),
+                      style: josefRegular(fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class CompleteQuizWidget extends StatelessWidget {
+  CompleteQuizWidget({super.key, required this.data, required this.type});
+
+  CompleteChallengeData data;
+  String type;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Column(
+          children: [
+            SizedBox(
+              height: kToolbarHeight,
+            ),
+            SvgPicture.asset(
+              "assets/check.svg",
+              height: 80,
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Text(
+              double.parse(data.accuracy!) < 80
+                  ? type == "quest"
+                      ? "Quest Failed"
+                      : "Challenge Failed"
+                  : "${type.capitalizeFirst} completed",
+              style: josefBold(fontSize: 16),
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Text(
+                double.parse(data.accuracy!) < 80
+                    ? type == "quest"
+                        ? "Please try again to move to the next level of quest"
+                        : "Please try again. A minimum of 80% accuracy is required to pass."
+                    : "Nice job reaching your goal!",
+                textAlign: TextAlign.center,
+                style: josefBold(fontSize: 15, fontWeight: FontWeight.w300),
+              ),
+            ),
+            SizedBox(
+              height: 30,
+            ),
+            CustomContainer(
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                child: Row(
+                  children: [
+                    SvgPicture.asset(
+                      "assets/accuracy.svg",
+                      height: 30,
+                    ),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      "Accuracy",
+                      style: josefRegular(fontSize: 16),
+                    ),
+                    Spacer(),
+                    Text(
+                      "${double.parse(data.accuracy!).toStringAsFixed(2)}%",
+                      style: josefRegular(fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            CustomContainer(
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                child: Row(
+                  children: [
+                    SvgPicture.asset(
+                      "assets/watch.svg",
+                      height: 30,
+                    ),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      "Time",
+                      style: josefRegular(fontSize: 16),
+                    ),
+                    Spacer(),
+                    Text(
+                      data.time.toString(),
+                      style: josefRegular(fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            double.parse(data.accuracy!) < 80
+                ? SizedBox.shrink()
+                : CustomContainer(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 10),
+                      child: Row(
+                        children: [
+                          SvgPicture.asset(
+                            "assets/badge.svg",
+                            height: 30,
+                          ),
+                          SizedBox(
+                            width: 10,
+                          ),
+                          Text(
+                            "Reward",
+                            style: josefRegular(fontSize: 16),
+                          ),
+                          Spacer(),
+                          Text(
+                            data.quest!.rewardPrice.toString(),
+                            style: josefRegular(fontSize: 16),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+          ],
+        ),
+      ),
     );
   }
 }

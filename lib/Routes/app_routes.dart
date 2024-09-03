@@ -30,6 +30,7 @@ abstract class Routes {
   static const questQA = _Paths.questQA;
   static const completeQuest = _Paths.completeQuest;
   static const quizStart = _Paths.quizStart;
+  static const questQuiz = _Paths.questQuiz;
   static const beforeQuizStart = _Paths.beforeQuizStart;
 
 }
@@ -61,6 +62,7 @@ abstract class _Paths {
   static const questQA = '/questQA';
   static const completeQuest = '/completeQuest';
   static const quizStart = '/quizStart';
+  static const questQuiz = '/questQuiz';
   static const beforeQuizStart = '/beforeQuizStart';
 
 }

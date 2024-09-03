@@ -13,6 +13,7 @@ import 'package:sharkSkills/dashboard/view/courses.dart';
 import 'package:sharkSkills/dashboard/view/dashboard.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/beforeQuizStart.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/completeQuest.dart';
+import 'package:sharkSkills/dashboard/view/quest/view/questQuiz.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/quizStart.dart';
 import 'package:sharkSkills/dashboard/view/shop.dart';
 import 'package:sharkSkills/intro/data/introBinding.dart';
@@ -71,6 +72,7 @@ class AppPages {
     // GetPage(name: _Paths.questQA, page: () => QuestQA()),
     GetPage(name: _Paths.completeQuest, page: () => CompleteQuest()),
     GetPage(name: _Paths.quizStart, page: () => QuizStart()),
+    GetPage(name: _Paths.questQuiz, page: () => QuestQuiz()),
     GetPage(name: _Paths.beforeQuizStart, page: () => BeforeQuizStart()),
   ];
 }

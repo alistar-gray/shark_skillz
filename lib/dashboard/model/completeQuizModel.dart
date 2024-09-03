@@ -10,7 +10,7 @@ String completeQuizModelToJson(CompleteQuizModel data) => json.encode(data.toJso
 
 class CompleteQuizModel {
   bool? status;
-  CompleteQuizData? data;
+  CompleteQuizData?   data;
   String? message;
 
   CompleteQuizModel({

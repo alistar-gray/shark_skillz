@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/customPaint.dart';
+import 'package:sharkSkills/Routes/app_pages.dart';
+import 'package:sharkSkills/dashboard/data/dashboardController.dart';
+import 'package:sharkSkills/dashboard/model/challengesModel.dart';
 
 class Quest extends StatelessWidget {
-   Quest({super.key});
+  Quest({super.key});
+
   List<QuestModel> questionModel = [
     QuestModel(
       question: "Answer 8 questions to reach next level.",
@@ -45,190 +50,203 @@ class Quest extends StatelessWidget {
         centerTitle: true,
 
       ),
-      body: Padding(
-        padding: const EdgeInsets.only(top: 20,left: 15,right: 15),
-        child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: questionModel.length,
-            itemBuilder: (context,index){
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 15),
-            child: CustomContainer(
-              buttonPrimaryColor: DynamicColors.buttonLightSecondaryColor,
-              buttonSecondaryColor: DynamicColors.buttonLightSecondaryColor,
-              color: DynamicColors.buttonLightColor,
-              borderRadius: BorderRadius.circular(3),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Column(
-                  children: [
-                    SizedBox(
-                      height: 15,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      body: GetBuilder<DashboardController>(builder: (controller) {
+        if(controller.questModel == null){
+          return SizedBox.shrink();
+        }
+        return Padding(
+          padding: const EdgeInsets.only(top: 20, left: 15, right: 15),
+          child: ListView.builder(
+              itemCount: controller.questModel!.data!.data!.length,
+              padding: EdgeInsets.zero,
+              shrinkWrap: true,
+              // physics: NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                ChallengesResult data = controller.questModel!.data!
+                    .data![index];
+                return CustomContainer(
+                  buttonPrimaryColor: DynamicColors.buttonLightSecondaryColor,
+                  buttonSecondaryColor: DynamicColors.buttonLightSecondaryColor,
+                  color: DynamicColors.buttonLightColor,
+                  borderRadius: BorderRadius.circular(3),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Column(
                       children: [
-                        Expanded(
-                          flex: 9,
-                          child: CustomPaint(
-                            // size: Size(Utils.width(context)/1.5, (Utils.width(context)/1.5*0.168141592920354).toDouble()), //You can Replace [WIDTH] with your desired width for Custom Paint and height will be calculated automatically
-                            painter: TagCustomPainter(),
-                            child: Padding(
-                              padding: const EdgeInsets.only(
-                                   left: 10, top: 10, bottom: 10),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  SvgPicture.asset("assets/bottom/quest.svg",height: 20,),
-                                  SizedBox(
-                                    width: 5,
+                        SizedBox(
+                          height: 15,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              flex: 9,
+                              child: CustomPaint(
+                                // size: Size(Utils.width(context)/1.5, (Utils.width(context)/1.5*0.168141592920354).toDouble()), //You can Replace [WIDTH] with your desired width for Custom Paint and height will be calculated automatically
+                                painter: TagCustomPainter(),
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 10, top: 10, bottom: 10),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      SvgPicture.asset(
+                                        "assets/bottom/quest.svg", height: 20,),
+                                      SizedBox(
+                                        width: 5,
+                                      ),
+                                      Text(
+                                        data.ocean!.name!,
+                                        style: skranjiRegular(
+                                            color: DynamicColors.whiteColor,
+                                            fontSize: 13),
+                                      ),
+                                      SizedBox(
+                                        width: 40,
+                                      ),
+                                    ],
                                   ),
-                                  Text(
-                                    "Business & money skillz",
-                                    style: skranjiRegular(
-                                        color: DynamicColors.whiteColor,
-                                        fontSize: 13),
-                                  ),
-                                  SizedBox(
-                                    width: 40,
-                                  ),
-                                ],
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 5,
+                            ),
+                            Flexible(
+                              flex: 3,
+                              child: Text(
+                                data.level == "very_hard"?"Very Hard":   data.level!.capitalizeFirst!,
+
+                                style: skranjiRegular(
+                                    color: DynamicColors.primaryColor,
+                                    fontSize: 15),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                                flex: 6,
+                                child: CustomContainer(
+                                  height: 100,
+                                  contentPadding: EdgeInsets.all(2),
+                                  color: DynamicColors.primaryColor,
+                                  borderRadius: BorderRadius.circular(3),
+                                  child: Padding(
+                                      padding: const EdgeInsets.all(8),
+                                      child: Text(
+                                        data.description!,
+                                        style: skranjiRegular(fontSize: 14),
+                                      )),
+                                )),
+                            SizedBox(
+                              width: 10,
+                            ),
+                            Expanded(
+                                flex: 4,
+                                child: CustomContainer(
+                                  height: 100,
+                                  contentPadding: EdgeInsets.all(2),
+                                  color: DynamicColors.primaryColor,
+                                  borderRadius: BorderRadius.circular(3),
+                                  child: Padding(
+                                      padding: const EdgeInsets.all(8),
+                                      child: Column(
+                                        children: [
+                                          Text(
+                                            "Reward",
+                                            style: skranjiRegular(
+                                                color: DynamicColors
+                                                    .buttonSecondaryColor),
+                                          ),
+                                          SizedBox(
+                                            height: 20,
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                            children: [
+                                              SvgPicture.asset(
+                                                  "assets/badge.svg"),
+                                              SizedBox(
+                                                width: 2,
+                                              ),
+                                              Text(
+                                                data.rewardPrice.toString(),
+                                                style: skranjiRegular(
+                                                    color: DynamicColors
+                                                        .buttonSecondaryColor),
+                                              ),
+                                            ],
+                                          )
+                                        ],
+                                      )),
+                                )),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 15,
+                        ),
+                        Container(
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(5),
+                            color: DynamicColors.primaryColor,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Center(
+                              child: Text(
+                                "${data.correctAnswer}/${data.questionsCount}",
+                                style: skranjiRegular(
+                                    color: DynamicColors.buttonSecondaryColor),
                               ),
                             ),
                           ),
                         ),
                         SizedBox(
-                          width: 5,
+                          height: 15,
                         ),
-                        Flexible(
-                          flex: 3,
-                          child: Text(
-                            questionModel[index].type,
-
-                            style: skranjiRegular(
-                                color: DynamicColors.primaryColor,
-                                fontSize: 15),
-                          ),
+                        CustomButton(
+                          text: "Start",
+                          isLong: true,
+                          onTap: () {
+                            Get.toNamed(Routes.questQuiz, arguments: {
+                              "id":data.id,
+                              "oceanId":data.oceanId,
+                              "level":data.level,
+                              "time":data.time,
+                              "type":"quest",
+                            });
+                          },
+                          padding:
+                          EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+                          borderColor: Colors.transparent,
+                          borderRadius: BorderRadius.circular(10),
+                          style: skranjiBold(
+                              color: DynamicColors.buttonSecondaryColor,
+                              fontSize: 15),
                         ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 15,
-                    ),
-                    Row(
-                      children: [
-                        Expanded(
-                            flex: 6,
-                            child: CustomContainer(
-                              height: 100,
-                              contentPadding: EdgeInsets.all(2),
-                              color: DynamicColors.primaryColor,
-                              borderRadius: BorderRadius.circular(3),
-                              child: Padding(
-                                  padding: const EdgeInsets.all(8),
-                                  child: Text(
-                                    questionModel[index].question,
-
-                                    style: skranjiRegular(fontSize: 14),
-                                  )),
-                            )),
                         SizedBox(
-                          width: 10,
+                          height: 15,
                         ),
-                        Expanded(
-                            flex: 4,
-                            child: CustomContainer(
-                              height: 100,
-                              contentPadding: EdgeInsets.all(2),
-                              color: DynamicColors.primaryColor,
-                              borderRadius: BorderRadius.circular(3),
-                              child: Padding(
-                                  padding: const EdgeInsets.all(8),
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        "Reward",
-                                        style: skranjiRegular(
-                                            color: DynamicColors
-                                                .buttonSecondaryColor),
-                                      ),
-                                      SizedBox(
-                                        height: 20,
-                                      ),
-                                      Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        mainAxisAlignment:
-                                        MainAxisAlignment.center,
-                                        children: [
-                                          SvgPicture.asset("assets/badge.svg"),
-                                          SizedBox(
-                                            width: 2,
-                                          ),
-                                          Text(
-                                            questionModel[index].reward,
-                                            style: skranjiRegular(
-                                                color: DynamicColors
-                                                    .buttonSecondaryColor),
-                                          ),
-                                        ],
-                                      )
-                                    ],
-                                  )),
-                            )),
                       ],
                     ),
-                    SizedBox(
-                      height: 15,
-                    ),
-                    Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        color: DynamicColors.primaryColor,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: Center(
-                          child: Text(
-                            "0/8",
-                            style: skranjiRegular(
-                                color: DynamicColors.buttonSecondaryColor),
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 15,
-                    ),
-                    CustomButton(
-                      text: "Start",
-                      isLong: true,
-                      onTap: () {
-                        // Get.toNamed(Routes.questQA);
-                      },
-                      padding:
-                      EdgeInsets.symmetric(vertical: 12, horizontal: 40),
-                      borderColor: Colors.transparent,
-                      borderRadius: BorderRadius.circular(10),
-                      style: skranjiBold(
-                          color: DynamicColors.buttonSecondaryColor,
-                          fontSize: 15),
-                    ),
-                    SizedBox(
-                      height: 15,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
-        }),
-      ),
+                  ),
+                );
+              }),
+        );
+      }),
     );
   }
 }
 
-class QuestModel{
+class QuestModel {
   String type;
   String question;
   String reward;
@@ -237,5 +255,5 @@ class QuestModel{
     required this.type,
     required this.question,
     required this.reward,
-});
+  });
 }

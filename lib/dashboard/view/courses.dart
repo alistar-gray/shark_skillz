@@ -8,7 +8,6 @@ import 'package:sharkSkills/Components/appBarWidget.dart';
 import 'package:sharkSkills/Components/customWidget.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
-import 'package:sharkSkills/dashboard/model/mainOceanModel.dart';
 import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 
 

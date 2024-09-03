@@ -136,7 +136,7 @@ class _QuestQAState extends State<QuestQA> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (value){
+      onPopInvokedWithResult: (_,value){
         showAlert();
       },
       child: Container(
@@ -383,178 +383,12 @@ class _QuestQAState extends State<QuestQA> {
           )),
     );
   }
-
-  // questionValue(value, index) {
-  //   DashboardController controller = Get.find();
-  //   switch (value) {
-  //     case "correct":
-  //       return Container(
-  //         color: DynamicColors.primaryColor,
-  //         child: Column(
-  //           children: [
-  //             SizedBox(
-  //               height: 20,
-  //             ),
-  //             Padding(
-  //               padding: const EdgeInsets.symmetric(horizontal: 20),
-  //               child: Row(
-  //                 children: [
-  //                   Icon(
-  //                     FontAwesome.ok_circled,
-  //                     color: Colors.white,
-  //                   ),
-  //                   SizedBox(
-  //                     width: 2,
-  //                   ),
-  //                   Text(
-  //                     "Correct",
-  //                     style: skranjiRegular(),
-  //                   )
-  //                 ],
-  //               ),
-  //             ),
-  //             SizedBox(
-  //               height: 20,
-  //             ),
-  //             Padding(
-  //               padding:
-  //                   const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-  //               child: CustomContainer(
-  //                 onTap: () {
-  //                   if (pageIndex.value >=
-  //                       controller.stagesModel!.data!.questions!.length - 1) {
-  //                     int j = 0;
-  //                     _timer?.cancel();
-  //                     String timeText = timerText();
-  //                     for (int i = 0;
-  //                         i < controller.stagesModel!.data!.questions!.length;
-  //                         i++) {
-  //                       j = j +
-  //                           controller.stagesModel!.data!.questions![i].wrongs!;
-  //                     }
-  //
-  //                     double ac = (controller.stagesModel!.data!.questions!.length / (j+controller.stagesModel!.data!.questions!.length)) * 100;
-  //                     print("accuracy is $ac");
-  //                     Get.offNamed(Routes.completeQuest, arguments: {
-  //                       "accuracy": ac.toStringAsFixed(1),
-  //                       "timeText": timeText.toString(),
-  //                       "id": id,
-  //                     });
-  //                   }
-  //
-  //                   carouselController.nextPage();
-  //                 },
-  //                 width: Utils.width(context),
-  //                 child: Padding(
-  //                   padding: const EdgeInsets.symmetric(
-  //                       horizontal: 10, vertical: 15),
-  //                   child: Center(
-  //                     child: Text(
-  //                       "Continue",
-  //                       style: skranjiRegular(
-  //                           fontSize: 16,
-  //                           color: DynamicColors.buttonSecondaryColor),
-  //                     ),
-  //                   ),
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       );
-  //     case "incorrect":
-  //       return Container(
-  //         color: DynamicColors.redLightBottom,
-  //         child: Column(
-  //           children: [
-  //             SizedBox(
-  //               height: 20,
-  //             ),
-  //             Padding(
-  //               padding: const EdgeInsets.symmetric(horizontal: 20),
-  //               child: Row(
-  //                 children: [
-  //                   Icon(
-  //                     FontAwesome.cancel_circled,
-  //                     color: DynamicColors.customRed,
-  //                   ),
-  //                   SizedBox(
-  //                     width: 2,
-  //                   ),
-  //                   Text(
-  //                     "Incorrect",
-  //                     style: skranjiRegular(color: DynamicColors.customRed),
-  //                   )
-  //                 ],
-  //               ),
-  //             ),
-  //             SizedBox(
-  //               height: 20,
-  //             ),
-  //             Padding(
-  //               padding:
-  //                   const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-  //               child: CustomContainer(
-  //                 onTap: () {
-  //                   carouselController.nextPage();
-  //                   // controller.stagesModel!.data!.questions![index]
-  //                   //     .isQuestionTrue!.value = "check";
-  //                   // for (int i = 0;
-  //                   //     i <
-  //                   //         controller.stagesModel!.data!.questions![index]
-  //                   //             .answers!.length;
-  //                   //     i++) {
-  //                   //   controller.stagesModel!.data!.questions![index]
-  //                   //       .answers![i].isQuestionTrue!.value = "check";
-  //                   // }
-  //                 },
-  //                 buttonSecondaryColor: DynamicColors.customRed,
-  //                 buttonPrimaryColor: DynamicColors.customRed,
-  //                 color: DynamicColors.customRed,
-  //                 width: Utils.width(context),
-  //                 child: Padding(
-  //                   padding: const EdgeInsets.symmetric(
-  //                       horizontal: 10, vertical: 15),
-  //                   child: Center(
-  //                     child: Text(
-  //                       "Next",
-  //                       style:
-  //                           skranjiRegular(fontSize: 16, color: Colors.white),
-  //                     ),
-  //                   ),
-  //                 ),
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       );
-  //     default:
-  //       return Padding(
-  //         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-  //         child: CustomContainer(
-  //           buttonSecondaryColor: Colors.grey,
-  //           buttonPrimaryColor: Colors.grey,
-  //           color: Colors.white,
-  //           width: Utils.width(context),
-  //           child: Padding(
-  //             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-  //             child: Center(
-  //               child: Text(
-  //                 "Check",
-  //                 style: skranjiRegular(fontSize: 16, color: Colors.black),
-  //               ),
-  //             ),
-  //           ),
-  //         ),
-  //       );
-  //   }
-  // }
 }
 
 class QuestionAnswerList extends StatelessWidget {
-  QuestionAnswerList({super.key, required this.questions,required this.onTap,required this.lessonId,});
+  QuestionAnswerList({super.key, required this.questions,required this.onTap, this.lessonId,});
   final Question questions;
-  final int lessonId;
+  final int? lessonId;
   final Function(int a,int b,int c,int d) onTap;
   DashboardController controller = Get.find();
   questionTextColor(value) {
@@ -622,13 +456,12 @@ class QuestionAnswerList extends StatelessWidget {
                   }
 
                   answer.isQuestionTrue!.value = "correct";
-                  onTap.call(questions.oceanId!,
-                      answer.id!,
-                      answer.questionId!,lessonId);
+                  if(lessonId != null){
+                    onTap.call(questions.oceanId!, answer.id!,
+                        answer.questionId!, lessonId!);
+                  }else{
 
-
-
-
+                  }
                 },
                 buttonSecondaryColor: questionPrimaryColor(
                     answer.isQuestionTrue!.value),

@@ -4,6 +4,7 @@
 
 import 'dart:convert';
 
+import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 import 'package:sharkSkills/linkModel.dart';
 
 ChallengesModel challengesModelFromJson(String str) => ChallengesModel.fromJson(json.decode(str));
@@ -108,10 +109,12 @@ class ChallengesResult {
   int? time;
   int? rewardPrice;
   int? questionsCount;
+  int? correctAnswer;
   String? description;
   String? createdAt;
   String? updatedAt;
   dynamic userChallenge;
+  OceansData? ocean;
 
   ChallengesResult({
     this.id,
@@ -124,9 +127,11 @@ class ChallengesResult {
     this.rewardPrice,
     this.questionsCount,
     this.description,
+    this.correctAnswer,
     this.createdAt,
     this.updatedAt,
     this.userChallenge,
+    this.ocean,
   });
 
   factory ChallengesResult.fromJson(Map<String, dynamic> json) => ChallengesResult(
@@ -140,9 +145,11 @@ class ChallengesResult {
     rewardPrice: json["reward_price"],
     questionsCount: json["questions_count"],
     description: json["description"],
+    correctAnswer: json["correct_question_answers_count"],
     createdAt: json["created_at"],
     updatedAt: json["updated_at"],
     userChallenge: json["user_challenge"],
+    ocean: json["ocean"] == null?null:OceansData.fromJson(json["ocean"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -156,9 +163,11 @@ class ChallengesResult {
     "reward_price": rewardPrice,
     "questions_count": questionsCount,
     "description": description,
+    "correct_question_answers_count": correctAnswer,
     "created_at": createdAt,
     "updated_at": updatedAt,
     "user_challenge": userChallenge,
+    "ocean": ocean?.toJson(),
   };
 }
 

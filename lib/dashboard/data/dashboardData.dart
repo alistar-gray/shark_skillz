@@ -4,6 +4,7 @@ import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/model/challengesModel.dart';
+import 'package:sharkSkills/dashboard/model/completeChallengeModel.dart';
 import 'package:sharkSkills/dashboard/model/completeQuizModel.dart';
 import 'package:sharkSkills/dashboard/model/mainOceanModel.dart';
 import 'package:sharkSkills/dashboard/model/oceanStagesModel.dart';
@@ -65,6 +66,24 @@ class DashboardData{
   }
 
 
+
+  Future<QuestionsModel> questQA(int oceanId,String level,String type) async {
+
+    final response = await Api.singleton.post({
+      "ocean_id":oceanId,
+      "level":level,
+      "type":type,
+    },
+      'question-answers-quest',
+    );
+    if (response.statusCode == 200) {
+      return QuestionsModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
   Future<UserDetails> getUserDetails() async {
 
     final response = await Api.singleton.get(
@@ -94,10 +113,28 @@ class DashboardData{
   }
 
 
-  Future<ChallengesModel> getChallenges() async {
+  Future<ChallengesModel> getChallenges(oceanId) async {
 
     final response = await Api.singleton.get(
-      'challenges',
+      'challenges',queryParameters: {
+        "ocean_id":oceanId
+    }
+    );
+    if (response.statusCode == 200) {
+      return ChallengesModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+
+  Future<ChallengesModel> getQuest(oceanId) async {
+
+    final response = await Api.singleton.get(
+      'quests',queryParameters: {
+        "ocean_id":oceanId
+    }
     );
     if (response.statusCode == 200) {
       return ChallengesModel.fromJson(response.data);
@@ -145,6 +182,46 @@ class DashboardData{
   }
 
 
+  Future<CompleteChallengeModel> completeQuest(int oceanId,int questId,int time) async {
+
+
+    final response = await Api.singleton.post({
+      "ocean_id":oceanId,
+      "quest_id":questId,
+      "time":time,
+    },
+      'is-complete-quest',
+      // isProgressShow: true
+    );
+    if (response.statusCode == 200) {
+      return CompleteChallengeModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+
+  Future<CompleteChallengeModel> completeChallenge(int oceanId,int questId,int time) async {
+
+
+    final response = await Api.singleton.post({
+      "ocean_id":oceanId,
+      "challenge_id":questId,
+      "time":time,
+    },
+      'is-complete-challenge',
+      // isProgressShow: true
+    );
+    if (response.statusCode == 200) {
+      return CompleteChallengeModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+
 
   Future<CompleteQuizModel> isCompleteQuiz(int stageId,int oceanId,
       {int ?time}) async {
@@ -174,6 +251,26 @@ class DashboardData{
       "stage_id":stageId,
     },
       'add-question-answers',
+    );
+    if (response.statusCode == 200) {
+      return response;
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+
+  Future<Response> questAddQuestionAnswer(int oceanId,int answerId,int questionId,String type,int questId) async {
+
+    final response = await Api.singleton.post({
+      "ocean_id":oceanId,
+      "answer_id":answerId,
+      "question_id":questionId,
+      "type":type,
+      "quest_id":questId,
+    },
+      'add-question-answers-quest',
     );
     if (response.statusCode == 200) {
       return response;
