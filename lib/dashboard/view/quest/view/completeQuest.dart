@@ -9,6 +9,7 @@ import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/completeChallengeModel.dart';
+import 'package:sharkSkills/dashboard/model/leaderboardModel.dart';
 
 class CompleteQuest extends StatefulWidget {
   CompleteQuest({super.key});
@@ -47,6 +48,7 @@ class _CompleteQuestState extends State<CompleteQuest> {
       controller.getQuest(oceanId);
     } else {
       controller.getChallenges(oceanId);
+      controller.getLeaderBoard(oceanId);
     }
   }
 
@@ -258,7 +260,7 @@ class _CompleteQuestState extends State<CompleteQuest> {
 class CompleteQuizWidget extends StatelessWidget {
   CompleteQuizWidget({super.key, required this.data, required this.type});
 
-  CompleteChallengeData data;
+  LeaderboardData data;
   String type;
 
   @override
@@ -383,7 +385,7 @@ class CompleteQuizWidget extends StatelessWidget {
                           ),
                           Spacer(),
                           Text(
-                            data.quest!.rewardPrice.toString(),
+                            data.challenge!.rewardPrice.toString(),
                             style: josefRegular(fontSize: 16),
                           ),
                         ],

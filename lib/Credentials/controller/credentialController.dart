@@ -41,6 +41,7 @@ class CredentialController extends GetxController {
   final signUpNameController = TextEditingController();
   final signUpPasswordController = TextEditingController();
   final countryController = TextEditingController();
+  final flagController = TextEditingController();
   final signUpConfirmPasswordController = TextEditingController();
 
   final forgotEmailController = TextEditingController();
@@ -79,6 +80,7 @@ class CredentialController extends GetxController {
       "platform": Platform.isIOS ? "ios" : "android",
       "device_token": token ?? "",
       "country":countryController.text,
+      "flag":flagController.text.toUpperCase(),
       if(Api.singleton.sp.read("id") != null) "user_id":Api.singleton.sp.read("id"),
       "is_agreed": checkBox.value == true?1:0,
       if(multipartFile != null )"image": multipartFile,

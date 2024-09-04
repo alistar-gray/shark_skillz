@@ -11,6 +11,7 @@ import 'package:sharkSkills/dashboard/data/dashboardData.dart';
 import 'package:sharkSkills/dashboard/model/challengesModel.dart';
 import 'package:sharkSkills/dashboard/model/completeChallengeModel.dart';
 import 'package:sharkSkills/dashboard/model/completeQuizModel.dart';
+import 'package:sharkSkills/dashboard/model/leaderboardModel.dart';
 import 'package:sharkSkills/dashboard/model/oceanStagesModel.dart';
 import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
@@ -98,6 +99,7 @@ class DashboardController extends GetxController {
   selectOceanStage(int oceanId, {bool noUpdate = false}) async {
     getChallenges(oceanId);
     getQuest(oceanId);
+    getLeaderBoard(oceanId);
     final response = await dashboardData.selectOceanStage(oceanId);
     if (response.statusCode == 200) {
       getAllOceans(noUpdate: true);
@@ -134,6 +136,12 @@ class DashboardController extends GetxController {
   }
   getQuest(oceanId) async {
     questModel = await dashboardData.getQuest(oceanId);
+    update();
+  }
+
+  LeaderboardModel? leaderboardModel;
+  getLeaderBoard(oceanId) async {
+    leaderboardModel = await dashboardData.getLeaderBoard(oceanId);
     update();
   }
 

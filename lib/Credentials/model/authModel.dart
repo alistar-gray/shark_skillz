@@ -68,6 +68,7 @@ class UserDetails {
   int? isAgreed;
   int? isTopic;
   RxInt? totalCoins;
+  String? flag;
   String? signupPlatform;
   String? platformId;
   String? emailVerifiedAt;
@@ -82,6 +83,7 @@ class UserDetails {
     this.country,
     this.isAgreed,
     this.totalCoins,
+    this.flag,
     this.signupPlatform,
     this.platformId,
     this.isTopic,
@@ -99,6 +101,7 @@ class UserDetails {
     country: json["country"],
     totalCoins:json["total_coins"] == null ? 0.obs : int.parse(json["total_coins"].toString()).obs,
     isAgreed: json["is_agreed"],
+    flag: json["flag"],
     signupPlatform: json["signup_platform"],
     platformId: json["platform_id"],
     emailVerifiedAt: json["email_verified_at"],
@@ -115,6 +118,7 @@ class UserDetails {
     "email": email,
     "country": country,
     "is_agreed": isAgreed,
+    "flag": flag,
     "signup_platform": signupPlatform,
     "platform_id": platformId,
     "email_verified_at": emailVerifiedAt,

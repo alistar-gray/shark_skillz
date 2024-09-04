@@ -4,6 +4,7 @@
 
 import 'dart:convert';
 
+import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 import 'package:sharkSkills/intro/model/topicsModel.dart';
 
 StagesModel stagesModelFromJson(String str) => StagesModel.fromJson(json.decode(str));
@@ -68,7 +69,7 @@ class StagesModelData {
   DateTime? createdAt;
   DateTime? updatedAt;
   dynamic isLessonComplete;
-  Ocean? ocean;
+  OceansData? ocean;
   List<Question>? questions;
 
   StagesModelData({
@@ -97,7 +98,7 @@ class StagesModelData {
     createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
     updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
     isLessonComplete: json["is_lesson_complete"],
-    ocean: json["ocean"] == null ? null : Ocean.fromJson(json["ocean"]),
+    ocean: json["ocean"] == null ? null : OceansData.fromJson(json["ocean"]),
     questions: json["questions"] == null ? [] : List<Question>.from(json["questions"]!.map((x) => Question.fromJson(x))),
   );
 
@@ -117,45 +118,6 @@ class StagesModelData {
   };
 }
 
-class Ocean {
-  int? id;
-  String? name;
-  String? image;
-  String? level;
-  DateTime? createdAt;
-  DateTime? updatedAt;
-  String? percentage;
-
-  Ocean({
-    this.id,
-    this.name,
-    this.image,
-    this.level,
-    this.createdAt,
-    this.updatedAt,
-    this.percentage,
-  });
-
-  factory Ocean.fromJson(Map<String, dynamic> json) => Ocean(
-    id: json["id"],
-    name: json["name"],
-    image: json["image"],
-    level: json["level"],
-    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-    updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-    percentage: json["percentage"]?.toString(),
-  );
-
-  Map<String, dynamic> toJson() => {
-    "id": id,
-    "name": name,
-    "image": image,
-    "level": level,
-    "created_at": createdAt?.toIso8601String(),
-    "updated_at": updatedAt?.toIso8601String(),
-    "percentage": percentage,
-  };
-}
 
 class Question {
   int? id;

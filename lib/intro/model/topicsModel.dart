@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
+import 'package:sharkSkills/dashboard/model/stagesData.dart';
 
 TopicsModel topicsModelFromJson(String str) => TopicsModel.fromJson(json.decode(str));
 
@@ -13,7 +14,7 @@ String topicsModelToJson(TopicsModel data) => json.encode(data.toJson());
 
 class TopicsModel {
   bool? status;
-  List<TopicsData>? data;
+  List<Question>? data;
   String? message;
 
   TopicsModel({
@@ -24,7 +25,7 @@ class TopicsModel {
 
   factory TopicsModel.fromJson(Map<String, dynamic> json) => TopicsModel(
     status: json["status"],
-    data: json["data"] == null ? [] : List<TopicsData>.from(json["data"]!.map((x) => TopicsData.fromJson(x))),
+    data: json["data"] == null ? [] : List<Question>.from(json["data"]!.map((x) => Question.fromJson(x))),
     message: json["message"],
   );
 
@@ -35,53 +36,6 @@ class TopicsModel {
   };
 }
 
-class TopicsData {
-  int? id;
-  int? qstNo;
-  String? question;
-  dynamic stageId;
-  dynamic oceanId;
-  String? type;
-  DateTime? createdAt;
-  DateTime? updatedAt;
-  List<Answer>? answers;
-
-  TopicsData({
-    this.id,
-    this.qstNo,
-    this.question,
-    this.stageId,
-    this.oceanId,
-    this.type,
-    this.createdAt,
-    this.updatedAt,
-    this.answers,
-  });
-
-  factory TopicsData.fromJson(Map<String, dynamic> json) => TopicsData(
-    id: json["id"],
-    qstNo: json["qst_no"],
-    question: json["question"],
-    stageId: json["stage_id"],
-    oceanId: json["ocean_id"],
-    type: json["type"],
-    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-    updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-    answers: json["answers"] == null ? [] : List<Answer>.from(json["answers"]!.map((x) => Answer.fromJson(x))),
-  );
-
-  Map<String, dynamic> toJson() => {
-    "id": id,
-    "qst_no": qstNo,
-    "question": question,
-    "stage_id": stageId,
-    "ocean_id": oceanId,
-    "type": type,
-    "created_at": createdAt?.toIso8601String(),
-    "updated_at": updatedAt?.toIso8601String(),
-    "answers": answers == null ? [] : List<dynamic>.from(answers!.map((x) => x.toJson())),
-  };
-}
 
 class Answer {
   int? id;

@@ -186,6 +186,7 @@ class SignUpScreen extends StatelessWidget {
                           onSelect: (Country country) {
                             print('Select country: ${country.displayName}');
                             controller.countryController.text = country.name;
+                            controller.flagController.text = country.countryCode;
                           },
                           upperWidget: Padding(
                             padding: const EdgeInsets.only(left: 10),

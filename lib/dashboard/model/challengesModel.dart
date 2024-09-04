@@ -114,6 +114,7 @@ class ChallengesResult {
   String? createdAt;
   String? updatedAt;
   dynamic userChallenge;
+  dynamic userQuest;
   OceansData? ocean;
 
   ChallengesResult({
@@ -131,6 +132,7 @@ class ChallengesResult {
     this.createdAt,
     this.updatedAt,
     this.userChallenge,
+    this.userQuest,
     this.ocean,
   });
 
@@ -149,6 +151,7 @@ class ChallengesResult {
     createdAt: json["created_at"],
     updatedAt: json["updated_at"],
     userChallenge: json["user_challenge"],
+    userQuest: json["user_quest"],
     ocean: json["ocean"] == null?null:OceansData.fromJson(json["ocean"]),
   );
 
@@ -167,6 +170,7 @@ class ChallengesResult {
     "created_at": createdAt,
     "updated_at": updatedAt,
     "user_challenge": userChallenge,
+    "user_quest": userQuest,
     "ocean": ocean?.toJson(),
   };
 }
