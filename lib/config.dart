@@ -7,14 +7,14 @@ class DefaultFirebaseConfig {
     if (Platform.isIOS || Platform.isMacOS) {
       // iOS and MacOS
       return const FirebaseOptions(
-        appId: '1:31805142180:ios:43f2d166d38bd4277d2231',
+        appId: '1:31805142180:ios:7748a32b5070f8187d2231',
         apiKey: 'AIzaSyAW2RMAZ4vMMl47Fyyk8-KgiXxxbsp8UfE',
         iosClientId:
             "874233972240-50h4r1ap43buplbck659csqgcvvkodpd.apps.googleusercontent.com",
         projectId: 'sharkskills-d4736',
         messagingSenderId: '31805142180',
         storageBucket: "sharkskills-d4736.appspot.com",
-        iosBundleId: "com.gologonow.sharkSkills",
+        iosBundleId: "com.gologonow.sharkSkillz",
       );
     } else {
       // Android

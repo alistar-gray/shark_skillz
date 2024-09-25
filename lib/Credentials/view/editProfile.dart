@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart' as svg;
 import 'package:fluttericon/modern_pictograms_icons.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/Dummy.dart';
@@ -314,6 +315,87 @@ class _EditProfileState extends State<EditProfile> {
                     if (formKey.currentState!.validate()) {
                       controller.updateProfile();
                     }
+                  },
+                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+                  borderColor: Colors.transparent,
+                  borderRadius: BorderRadius.circular(10),
+                  style: skranjiBold(
+                      color: DynamicColors.buttonSecondaryColor,
+                      fontSize: 15),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                CustomButton(
+                  text: "Delete Account",
+                  isLong: true,
+                  onTap: () {
+                    Alert(
+                      onWillPopActive: false,
+                      context: context,
+                      title: "Are you sure you want to delete this account ?",
+                      closeIcon: SizedBox.shrink(),
+
+                      content: Column(
+                        children: [
+                          SizedBox(height: 20,),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 5),
+                            child: Center(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  CustomContainer(
+                                    color: DynamicColors.accentColor,
+                                    buttonSecondaryColor: DynamicColors.accentColor,
+                                    buttonPrimaryColor: DynamicColors.accentColor,
+                                    onTap: (){
+                                      Get.back();
+                                    },
+                                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+                                    borderColor: Colors.transparent,
+                                    borderRadius: BorderRadius.circular(10),
+                                    child: Text("Cancel",style: skranjiBold(
+                                        color: DynamicColors.black,
+                                        fontSize: 15),),
+
+
+                                  ),
+                                  SizedBox(width: 10,),
+                                  CustomButton(
+                                    text: "Delete",
+                                    isLong: true,
+                                    onTap: () {
+                                      controller.deleteAccount();                                  },
+                                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+                                    borderColor: Colors.transparent,
+                                    borderRadius: BorderRadius.circular(10),
+                                    style: skranjiBold(
+                                        color: DynamicColors.buttonSecondaryColor, fontSize: 15),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      style: AlertStyle(
+                          titleStyle: josefRegular( color: Colors.black, fontWeight: FontWeight.w200),
+                          backgroundColor: DynamicColors.whiteColor,
+
+                          animationDuration: Duration(milliseconds: 400),
+                          animationType: AnimationType.fromTop,
+                          alertAlignment: Alignment.center,
+                          isButtonVisible: false,
+
+                          isOverlayTapDismiss: true
+                      ),
+
+                    ).show();
+
+
                   },
                   padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
                   borderColor: Colors.transparent,

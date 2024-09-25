@@ -64,7 +64,7 @@ class OceansData {
     level: json["level"],
     createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
     updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-    percentage: json["percentage"]?.toString(),
+    percentage: json["completion_percentage"] == null?"":json["completion_percentage"]["percentage"]?.toString(),
     isSelected:json["user_selected_option"] == null? false.obs:true.obs,
   );
 

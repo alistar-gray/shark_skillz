@@ -9,6 +9,7 @@ import 'package:sharkSkills/Credentials/view/selectionScreen.dart';
 import 'package:sharkSkills/Credentials/view/signUpScreen.dart';
 import 'package:sharkSkills/dashboard/data/dashboardBinding.dart';
 import 'package:sharkSkills/dashboard/view/achievementProgress.dart';
+import 'package:sharkSkills/dashboard/view/allOceans.dart';
 import 'package:sharkSkills/dashboard/view/courses.dart';
 import 'package:sharkSkills/dashboard/view/dashboard.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/beforeQuizStart.dart';
@@ -65,6 +66,7 @@ class AppPages {
         binding: DashboardBinding()),
     GetPage(name: _Paths.courses, page: () => Courses()),
     GetPage(name: _Paths.shop, page: () => Shop()),
+    GetPage(name: _Paths.allOceans, page: () => AllOceans()),
     GetPage(
         name: _Paths.achievementProgress, page: () => AchievementProgress()),
 

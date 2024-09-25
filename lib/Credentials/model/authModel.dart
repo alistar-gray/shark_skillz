@@ -69,6 +69,7 @@ class UserDetails {
   int? isTopic;
   RxInt? totalCoins;
   String? flag;
+  int? dailyStreakCount;
   String? signupPlatform;
   String? platformId;
   String? emailVerifiedAt;
@@ -85,6 +86,7 @@ class UserDetails {
     this.totalCoins,
     this.flag,
     this.signupPlatform,
+    this.dailyStreakCount,
     this.platformId,
     this.isTopic,
     this.emailVerifiedAt,
@@ -106,6 +108,7 @@ class UserDetails {
     platformId: json["platform_id"],
     emailVerifiedAt: json["email_verified_at"],
     createdAt: json["created_at"],
+    dailyStreakCount: json["daily_streak_count"],
     updatedAt: json["updated_at"],
     profilePicture: json["profile_picture"] == null? dummyProfile:
     json["profile_picture"]["media_path"].toString().contains("http")?json["profile_picture"]["media_path"]:imageUrl +json["profile_picture"]["media_path"],
@@ -120,6 +123,7 @@ class UserDetails {
     "is_agreed": isAgreed,
     "flag": flag,
     "signup_platform": signupPlatform,
+    "daily_streak_count": dailyStreakCount,
     "platform_id": platformId,
     "email_verified_at": emailVerifiedAt,
     "created_at": createdAt,

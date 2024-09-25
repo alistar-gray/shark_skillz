@@ -77,6 +77,7 @@ class _CompleteQuestState extends State<CompleteQuest> {
                   text: "Continue",
                   isLong: true,
                   onTap: () {
+                    controller.getUserDetails();
                     if (type == null) {
                       if (controller.oceanCompletedModel != null) {
                         Get.offNamedUntil(Routes.dashboard,

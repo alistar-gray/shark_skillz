@@ -1,51 +1,39 @@
+import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
+import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/appBarWidget.dart';
+import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
+import 'package:sharkSkills/dashboard/data/dashboardController.dart';
+import 'package:sharkSkills/dashboard/model/packagesModel.dart';
 import 'package:sharkSkills/dashboard/view/ocean.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
+import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
 
 class Shop extends StatelessWidget {
   Shop({super.key});
 
-  final List<ShopModel> list = [
-    ShopModel(
-      price: "\$0.99",
-      title: "50 Coins"
-    ),
-    ShopModel(
-      price: "\$2.49",
-      title: "150 Coins"
-    ),
-    ShopModel(
-      price: "\$3.49",
-      title: "250 Coins"
-    ),
-    ShopModel(
-      price: "\$5.49",
-      title: "400 Coins"
-    ),
-    ShopModel(
-      price: "\$7.99",
-      title: "1000 Coins"
-    ),
-  ];
+  DashboardController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    return Container(height: Utils.height(context),
+    return Container(
+        height: Utils.height(context),
         width: Utils.width(context),
         decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                DynamicColors.secondaryColorLight,
-                DynamicColors.primaryColor,
-              ],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            )),
+          colors: [
+            DynamicColors.secondaryColorLight,
+            DynamicColors.primaryColor,
+          ],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        )),
         child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: AppBar(
@@ -63,33 +51,48 @@ class Shop extends StatelessWidget {
             automaticallyImplyLeading: false,
             elevation: 20,
             actions: [
-              CoinWidget(color:DynamicColors.buttonColor),
-              SizedBox(width: 10,),
+              CoinWidget(color: DynamicColors.buttonColor),
+              SizedBox(
+                width: 10,
+              ),
             ],
           ),
-          body: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 20,),
-                  Text(
-                    "Purchase Coins",
-                    style: josefRegular(),
-                  ),
-                  SizedBox(height: 20,),
-                  ListView.builder(
+          body: GetBuilder<DashboardController>(builder: (controller) {
+            if (controller.packagesModel == null) {
+              return Center(
+                child: LoaderClass(),
+              );
+            }
+
+            return SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Text(
+                      "Purchase Coins",
+                      style: josefRegular(),
+                    ),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    ListView.builder(
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
-                      itemCount: list.length,
-                      itemBuilder: (context,index){
+                      itemCount: controller.packagesModel!.data!.length,
+                      itemBuilder: (context, index) {
+                        PackagesData data =
+                            controller.packagesModel!.data![index];
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 15),
                           child: CustomContainer(
-                            color:  DynamicColors.whiteColor,
+                            color: DynamicColors.whiteColor,
                             buttonPrimaryColor: DynamicColors.buttonColor,
-                            buttonSecondaryColor:  DynamicColors.buttonColor,
+                            buttonSecondaryColor: DynamicColors.buttonColor,
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 10),
@@ -103,18 +106,23 @@ class Shop extends StatelessWidget {
                                     width: 10,
                                   ),
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        list[index].title,
+                                        "${data.coins} Coins",
                                         style: josefRegular(
-                                            color:DynamicColors.black, fontSize: 14),
+                                            color: DynamicColors.black,
+                                            fontSize: 14),
                                       ),
-                                      SizedBox(height: 10,),
+                                      SizedBox(
+                                        height: 10,
+                                      ),
                                       Text(
-                                        list[index].price,
+                                        "${data.amount}",
                                         style: josefRegular(
-                                            color:DynamicColors.black, fontSize: 14),
+                                            color: DynamicColors.black,
+                                            fontSize: 14),
                                       ),
                                     ],
                                   ),
@@ -122,33 +130,68 @@ class Shop extends StatelessWidget {
                                   CustomButton(
                                     text: "Buy",
                                     isLong: false,
-                                    onTap: () {
+                                    onTap: () async{
+                                      final paymentWrapper = SKPaymentQueueWrapper();
+                                      final transactions = await paymentWrapper.transactions();
+                                      transactions.forEach((transaction) async {
+                                        await paymentWrapper.finishTransaction(transaction);
+                                      });
+                                      controller
+                                          .getInAppPurchaseStatus(data.id);
+                                      if (controller.products.isNotEmpty) {
+                                        alertCustomMethod(context,
+
+                                            titleText:
+                                                "Do you want to purchase ${data.coins} coins",
+                                            buttonText: "Yes",
+                                            buttonText2: "No", click: () {
+                                          Get.back();
+                                          controller.inAppPurchase.buyConsumable(
+                                              purchaseParam: PurchaseParam(
+                                                  productDetails: controller
+                                                      .products
+                                                      .singleWhere((e) =>
+                                                          e.id ==
+                                                          "${data.coins}_coins")));
+                                        }, click2: () {
+                                          Get.back();
+                                        }, theme: DynamicColors.primaryColor);
+                                      } else {
+                                        BotToast.showText(
+                                            text: "Error buying an item");
+                                      }
                                     },
-                                    padding: EdgeInsets.symmetric(vertical: 6, horizontal: 40),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 6, horizontal: 40),
                                     borderColor: Colors.transparent,
                                     borderRadius: BorderRadius.circular(10),
                                     style: skranjiBold(
-                                        color: DynamicColors.buttonSecondaryColor, fontSize: 15),
+                                        color:
+                                            DynamicColors.buttonSecondaryColor,
+                                        fontSize: 15),
                                   ),
                                 ],
                               ),
                             ),
                           ),
                         );
-                      })
-                ],
+                      },
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ),
+            );
+          }),
         ));
   }
 }
 
-class ShopModel{
+class ShopModel {
   String title;
   String price;
+
   ShopModel({
     required this.title,
     required this.price,
-});
+  });
 }

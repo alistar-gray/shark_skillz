@@ -1,0 +1,146 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sharkSkills/Components/Buttons.dart';
+import 'package:sharkSkills/Components/Color.dart';
+import 'package:sharkSkills/Components/TextStyle.dart';
+import 'package:sharkSkills/Components/appBarWidget.dart';
+import 'package:sharkSkills/Components/customWidget.dart';
+import 'package:sharkSkills/Components/utils.dart';
+import 'package:sharkSkills/dashboard/data/dashboardController.dart';
+import 'package:sharkSkills/dashboard/model/oceansModel.dart';
+
+class AllOceans extends StatelessWidget {
+  AllOceans({super.key});
+
+  DashboardController controller = Get.find();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: Utils.height(context),
+      width: Utils.width(context),
+      decoration: BoxDecoration(
+          gradient: LinearGradient(
+        colors: [
+          DynamicColors.secondaryColorLight,
+          DynamicColors.primaryColor,
+        ],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      )),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          leadingWidth: 50,
+          leading: Padding(
+            padding: const EdgeInsets.only(left: 10, bottom: 5, top: 5),
+            child: AppBarLeading(),
+          ),
+          centerTitle: true,
+          title: Text(
+            "All Oceans",
+            style: josefRegular(),
+          ),
+          backgroundColor: Colors.transparent,
+          automaticallyImplyLeading: false,
+          elevation: 20,
+        ),
+        body: GetBuilder<DashboardController>(builder: (controller) {
+          return ListView.builder(
+              shrinkWrap: true,
+              // physics: NeverScrollableScrollPhysics(),
+              itemCount: controller.oceansModel!.data!.length,
+              itemBuilder: (context, index) {
+                OceansData data = controller.oceansModel!.data![index];
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: CustomContainer(
+                    color: DynamicColors.whiteColor,
+                    buttonPrimaryColor: DynamicColors.buttonColor,
+                    buttonSecondaryColor: DynamicColors.buttonColor,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 10),
+                      child: Row(
+                        children: [
+                          CachedNetworkImage(
+                            imageUrl: data.image!,
+                            height: 50,
+                          ),
+                          SizedBox(
+                            width: 10,
+                          ),
+                          SizedBox(
+                            width: Utils.width(context) / 1.56,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  data.name!,
+                                  style: skranjiRegular(
+                                      color: DynamicColors.black, fontSize: 14),
+                                ),
+                                Row(
+                                  children: [
+                                    Flexible(
+                                      flex: 3,
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(30),
+                                        child: LinearProgressIndicator(
+                                          color: DynamicColors.buttonColor,
+                                          backgroundColor: Colors.grey,
+                                          minHeight: 8,
+                                          value: double.parse(data.percentage!),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 5,
+                                    ),
+                                    Flexible(
+                                      flex: 3,
+                                      child: Text(
+                                        "${data.percentage} % complete",
+                                        style: skranjiRegular(
+                                            color: DynamicColors.black,
+                                            fontSize: 9),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 5,
+                                    ),
+                                    Flexible(
+                                      flex: 2,
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            Icons.watch_later_outlined,
+                                            color: DynamicColors.buttonColor,
+                                            size: 15,
+                                          ),
+                                          Text(
+                                              getTimeMethod(data.createdAt!
+                                                  .toIso8601String()),
+                                              style: skranjiRegular(
+                                                  color: DynamicColors.black,
+                                                  fontSize: 9)),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              });
+        }),
+      ),
+    );
+  }
+}

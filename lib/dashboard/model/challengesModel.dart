@@ -116,6 +116,9 @@ class ChallengesResult {
   dynamic userChallenge;
   dynamic userQuest;
   OceansData? ocean;
+  bool? isActive;
+  bool? isCompleted;
+  bool? isNextStage;
 
   ChallengesResult({
     this.id,
@@ -134,6 +137,9 @@ class ChallengesResult {
     this.userChallenge,
     this.userQuest,
     this.ocean,
+    this.isActive,
+    this.isCompleted,
+    this.isNextStage,
   });
 
   factory ChallengesResult.fromJson(Map<String, dynamic> json) => ChallengesResult(
@@ -144,6 +150,9 @@ class ChallengesResult {
     level: json["level"],
     status: json["status"],
     time: json["time"],
+    isActive: json["user_quest"] == null?false:true,
+    isCompleted: json["user_quest"] == null?false:true,
+    isNextStage: false,
     rewardPrice: json["reward_price"],
     questionsCount: json["questions_count"],
     description: json["description"],

@@ -75,7 +75,7 @@ void alertCustomMethod(context,
       style: AlertStyle(
         titleStyle: skranjiRegular(
             fontSize: fontSize, color: theme, fontWeight: FontWeight.w200),
-        backgroundColor: DynamicColors.primaryColorDark,
+        backgroundColor: DynamicColors.whiteColor,
         animationDuration: Duration(milliseconds: 400),
         animationType: AnimationType.fromTop,
         alertAlignment: Alignment.center,
@@ -87,7 +87,7 @@ void alertCustomMethod(context,
           child: Text(
             buttonText,
             style:
-                TextStyle(color: DynamicColors.primaryColorDark, fontSize: 20),
+                TextStyle(color: DynamicColors.whiteColor, fontSize: 20),
           ),
         ),
         DialogButton(
@@ -96,7 +96,7 @@ void alertCustomMethod(context,
           child: Text(
             buttonText2,
             style:
-                TextStyle(color: DynamicColors.primaryColorDark, fontSize: 20),
+                TextStyle(color: DynamicColors.whiteColor, fontSize: 20),
           ),
         )
       ]).show();

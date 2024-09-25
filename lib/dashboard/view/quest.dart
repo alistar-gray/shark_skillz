@@ -25,14 +25,44 @@ class Quest extends StatelessWidget {
           style: skranjiRegular(color: DynamicColors.whiteColor),
         ),
         centerTitle: true,
+        actions: [
+          CustomContainer(
+            onTap: () {
+              Get.toNamed(Routes.courses);
+            },
+            borderRadius: BorderRadius.circular(3),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    "Switch Ocean",
+                    style: skranjiRegular(
+                        color: DynamicColors.buttonSecondaryColor,
+                        fontSize: 14),
+                  ),
+                  SizedBox(
+                    width: 3,
+                  ),
+                  SvgPicture.asset("assets/refresh.svg")
+                ],
+              ),
+            ),
+          ),
+          SizedBox(
+            width: 5,
+          )
+        ],
       ),
-      body: GetBuilder<DashboardController>(builder: (controller) {
-        if (controller.questModel == null) {
-          return SizedBox.shrink();
-        }
-        return Padding(
-          padding: const EdgeInsets.only(top: 20, left: 15, right: 15),
-          child: ListView.builder(
+      body: GetBuilder<DashboardController>(
+        builder: (controller) {
+          if (controller.questModel == null) {
+            return SizedBox.shrink();
+          }
+          return Padding(
+            padding: const EdgeInsets.only(top: 20, left: 15, right: 15),
+            child: ListView.builder(
               itemCount: controller.questModel!.data!.data!.length,
               padding: EdgeInsets.zero,
               shrinkWrap: true,
@@ -109,63 +139,66 @@ class Quest extends StatelessWidget {
                         Row(
                           children: [
                             Expanded(
-                                flex: 6,
-                                child: CustomContainer(
-                                  height: 100,
-                                  contentPadding: EdgeInsets.all(2),
-                                  color: DynamicColors.primaryColor,
-                                  borderRadius: BorderRadius.circular(3),
-                                  child: Padding(
-                                      padding: const EdgeInsets.all(8),
-                                      child: Text(
-                                        data.description!,
-                                        style: skranjiRegular(fontSize: 14),
-                                      )),
-                                )),
+                              flex: 6,
+                              child: CustomContainer(
+                                height: 100,
+                                contentPadding: EdgeInsets.all(2),
+                                color: DynamicColors.primaryColor,
+                                borderRadius: BorderRadius.circular(3),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8),
+                                  child: Text(
+                                    data.description!,
+                                    style: skranjiRegular(fontSize: 14),
+                                  ),
+                                ),
+                              ),
+                            ),
                             SizedBox(
                               width: 10,
                             ),
                             Expanded(
-                                flex: 4,
-                                child: CustomContainer(
-                                  height: 100,
-                                  contentPadding: EdgeInsets.all(2),
-                                  color: DynamicColors.primaryColor,
-                                  borderRadius: BorderRadius.circular(3),
-                                  child: Padding(
-                                      padding: const EdgeInsets.all(8),
-                                      child: Column(
+                              flex: 4,
+                              child: CustomContainer(
+                                height: 100,
+                                contentPadding: EdgeInsets.all(2),
+                                color: DynamicColors.primaryColor,
+                                borderRadius: BorderRadius.circular(3),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8),
+                                  child: Column(
+                                    children: [
+                                      Text(
+                                        "Reward",
+                                        style: skranjiRegular(
+                                            color: DynamicColors
+                                                .buttonSecondaryColor),
+                                      ),
+                                      SizedBox(
+                                        height: 20,
+                                      ),
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
                                         children: [
+                                          SvgPicture.asset("assets/badge.svg"),
+                                          SizedBox(
+                                            width: 2,
+                                          ),
                                           Text(
-                                            "Reward",
+                                            data.rewardPrice.toString(),
                                             style: skranjiRegular(
                                                 color: DynamicColors
                                                     .buttonSecondaryColor),
                                           ),
-                                          SizedBox(
-                                            height: 20,
-                                          ),
-                                          Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              SvgPicture.asset(
-                                                  "assets/badge.svg"),
-                                              SizedBox(
-                                                width: 2,
-                                              ),
-                                              Text(
-                                                data.rewardPrice.toString(),
-                                                style: skranjiRegular(
-                                                    color: DynamicColors
-                                                        .buttonSecondaryColor),
-                                              ),
-                                            ],
-                                          )
                                         ],
-                                      )),
-                                )),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                         SizedBox(
@@ -195,14 +228,17 @@ class Quest extends StatelessWidget {
                           text: "Start",
                           isLong: true,
                           onTap: () {
-                            if(data.userQuest != null){
-                              Get.toNamed(Routes.questQuiz, arguments: {
-                                "id": data.id,
-                                "oceanId": data.oceanId,
-                                "level": data.level,
-                                "time": data.time,
-                                "type": "quest",
-                              });
+                            if (data.isActive == true) {
+                              Get.toNamed(
+                                Routes.questQuiz,
+                                arguments: {
+                                  "id": data.id,
+                                  "oceanId": data.oceanId,
+                                  "level": data.level,
+                                  "time": data.time,
+                                  "type": "quest",
+                                },
+                              );
                             }
                           },
                           padding: EdgeInsets.symmetric(
@@ -210,18 +246,28 @@ class Quest extends StatelessWidget {
                           borderColor: Colors.transparent,
                           borderRadius: BorderRadius.circular(10),
                           style: skranjiBold(
-                              color: DynamicColors.buttonSecondaryColor,
-                              fontSize: 15),
-                          child:data.userQuest != null? null: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.lock,color: Colors.grey,),
-                              SizedBox(width: 10,),
-                              Text("Locked",style: skranjiBold(
-                                  color: Colors.grey,
-                                  fontSize: 15),)
-                            ],
+                            color: DynamicColors.buttonSecondaryColor,
+                            fontSize: 15,
                           ),
+                          child: data.isActive == true
+                              ? null
+                              : Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.lock,
+                                      color: Colors.grey,
+                                    ),
+                                    SizedBox(
+                                      width: 10,
+                                    ),
+                                    Text(
+                                      "Locked",
+                                      style: skranjiBold(
+                                          color: Colors.grey, fontSize: 15),
+                                    ),
+                                  ],
+                                ),
                         ),
                         SizedBox(
                           height: 15,
@@ -230,9 +276,11 @@ class Quest extends StatelessWidget {
                     ),
                   ),
                 );
-              }),
-        );
-      }),
+              },
+            ),
+          );
+        },
+      ),
     );
   }
 }

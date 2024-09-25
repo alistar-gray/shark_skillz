@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -8,16 +9,18 @@ import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/Dummy.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
+import 'package:sharkSkills/Components/customWidget.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
+import 'package:sharkSkills/dashboard/model/badgesModel.dart';
+import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 import 'package:sharkSkills/intro/iconsModel.dart';
 
 class Profile extends StatelessWidget {
   Profile({super.key});
 
   DashboardController controller = Get.find();
-
 
   List<AchievementModel> achievementList = [
     AchievementModel(
@@ -27,7 +30,6 @@ class Profile extends StatelessWidget {
         coins: "50",
         price: "Day Streak"),
   ];
-
 
   List<AchievementCryptoModel> achievementCryptoList = [
     AchievementCryptoModel(
@@ -54,25 +56,27 @@ class Profile extends StatelessWidget {
   ];
 
   List<IconsModel> list = [
-    IconsModel(image: "assets/smallIcons/business.svg",
+    IconsModel(
+        image: "assets/smallIcons/business.svg",
         title: "Business & Money Skillz",
         progress: 100,
         percent: "100%",
         time: "4 Hours",
         isSelected: false.obs),
-    IconsModel(image: "assets/smallIcons/ai.svg",
+    IconsModel(
+        image: "assets/smallIcons/ai.svg",
         title: "A.I Skillz",
         progress: 30,
         percent: "30%",
         time: "4 Hours",
         isSelected: false.obs),
-    IconsModel(image: "assets/smallIcons/money.svg",
+    IconsModel(
+        image: "assets/smallIcons/money.svg",
         title: "Money & Finance Skillz",
         progress: 20,
         percent: "20%",
         time: "4 Hours",
         isSelected: false.obs),
-
   ];
 
   @override
@@ -103,7 +107,9 @@ class Profile extends StatelessWidget {
                     titleText: "Do you really want to Logout",
                     theme: Colors.black,
                     childrenData: [
-                      SizedBox(height: 20,),
+                      SizedBox(
+                        height: 20,
+                      ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
                         child: Row(
@@ -119,11 +125,11 @@ class Profile extends StatelessWidget {
                                   vertical: 12, horizontal: 30),
                               borderColor: Colors.transparent,
                               borderRadius: BorderRadius.circular(10),
-                              child: Text("Back", style: skranjiBold(
-                                  color: DynamicColors.black,
-                                  fontSize: 15),),
-
-
+                              child: Text(
+                                "Back",
+                                style: skranjiBold(
+                                    color: DynamicColors.black, fontSize: 15),
+                              ),
                             ),
                             Spacer(),
                             CustomButton(
@@ -143,10 +149,7 @@ class Profile extends StatelessWidget {
                           ],
                         ),
                       ),
-                    ]
-
-
-                );
+                    ]);
               },
               child: svg.SvgPicture.asset("assets/logout.svg")),
           SizedBox(
@@ -156,9 +159,9 @@ class Profile extends StatelessWidget {
         bottom: PreferredSize(
           preferredSize: Size.fromHeight(Utils.height(context) / 4),
           child: GetBuilder<DashboardController>(builder: (controller) {
-          if(controller.userDetails == null){
-            return Container();
-          }
+            if (controller.userDetails == null) {
+              return Container();
+            }
 
             return Column(
               children: [
@@ -181,10 +184,11 @@ class Profile extends StatelessWidget {
                             height: 80,
                             decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                image: DecorationImage(fit: BoxFit.cover,
-                                    image: CachedNetworkImageProvider(
-                                        controller.userDetails!
-                                            .profilePicture ?? dummyProfile))),
+                                image: DecorationImage(
+                                    fit: BoxFit.cover,
+                                    image: CachedNetworkImageProvider(controller
+                                            .userDetails!.profilePicture ??
+                                        dummyProfile))),
                           ),
                         ),
                       ),
@@ -230,111 +234,121 @@ class Profile extends StatelessWidget {
                     "Achievement",
                     style: skranjiRegular(fontSize: 16),
                   ),
-                  Spacer(),
-                  Text(
-                    "View all",
-                    style: skranjiRegular(fontSize: 14),
-                  ),
+                  // Spacer(),
+                  // Text(
+                  //   "View all",
+                  //   style: skranjiRegular(fontSize: 14),
+                  // ),
                 ],
               ),
               SizedBox(
                 height: 10,
               ),
-              SizedBox(
-                width: Utils.width(context),
-                height: Utils.height(context) / 4.5,
-                child: ListView.builder(
-                    shrinkWrap: true,
-                    padding: EdgeInsets.zero,
-                    scrollDirection: Axis.horizontal,
-                    itemCount: achievementList.length,
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 10),
-                        child: CustomContainer(
-                          width: Utils.width(context) / 2.4,
-                          color: Colors.white,
-                          buttonSecondaryColor: DynamicColors.buttonColor,
-                          buttonPrimaryColor: DynamicColors.buttonColor,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SizedBox(height: 10,),
-                              svg.SvgPicture.asset(
-                                achievementList[index].image, height: 50,),
-                              SizedBox(height: 10,),
-                              Text(
-                                achievementList[index].coins,
-                                style: josefRegular(
-                                    fontSize: 16, color: Colors.black),
-                              ),
-                              SizedBox(height: 5,),
-                              Text(
-                                achievementList[index].price,
-                                style: josefRegular(
-                                    fontSize: 16, color: Colors.black),
-                              ),
-
-                            ],
-                          ),
-                        ),
-                      );
-                    }),
-              ),
+                if(controller.userDetails != null)
+                SizedBox(
+                  width: Utils.width(context),
+                  height: Utils.height(context) / 4.5,
+                  child: Row(
+                    children: [
+                      Expanded(child: streakWidget(context,"assets/achievement/ach2.svg",controller.userDetails!.totalCoins.toString(),"Coins")),
+                      Expanded(child: streakWidget(context,"assets/achievement/fireAch.svg",controller.userDetails!.dailyStreakCount.toString(),"Daily Streak")),
+                    ],
+                  ),
+                ),
               SizedBox(
                 height: 20,
               ),
               SizedBox(
                 width: Utils.width(context),
-                height: Utils.height(context) / 5.5,
-                child: ListView.builder(
-                    shrinkWrap: true,
-                    padding: EdgeInsets.zero,
-                    scrollDirection: Axis.horizontal,
-                    itemCount: achievementCryptoList.length,
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 10),
-                        child: CustomContainer(
-                          onTap: () {
-                            if (achievementCryptoList[index].isActive ==
-                                false) {
-                              Get.toNamed(
-                                  Routes.achievementProgress, arguments: {
-                                "image": achievementCryptoList[index].image2,
-                                "name": achievementCryptoList[index].title
-                              });
+                height: Utils.height(context) / 4.5,
+                child: controller.badgesModel == null
+                    ? SizedBox.shrink()
+                    : NotificationListener<ScrollNotification>(
+                        onNotification: (scroll) {
+                          if (scroll.metrics.pixels ==
+                              scroll.metrics.maxScrollExtent) {
+                            print("max");
+                            if (controller.wait == false) {
+                              controller.wait = true;
+                              if (controller.badgesModel!.data!.nextPageUrl !=
+                                  null) {
+                                controller.getBadges(
+                                    fullUrl: controller
+                                        .badgesModel!.data!.nextPageUrl);
+                                return true;
+                              } else {
+                                print("next Url Null");
+                              }
                             }
-                          },
-                          width: Utils.width(context) / 2.5,
-                          color: achievementCryptoList[index].isActive == false
-                              ? Colors.grey
-                              : Colors.white,
-                          buttonSecondaryColor: DynamicColors.buttonColor,
-                          buttonPrimaryColor: DynamicColors.buttonColor,
-                          child: Column(
-                            children: [
-                              SizedBox(height: 20,),
-                              achievementCryptoList[index].isActive == false ?
-                              SvgPicture.asset(
-                                achievementCryptoList[index].image2,
-                                height: 50,)
-                                  : SvgPicture.asset(
-                                achievementCryptoList[index].image,
-                                height: 50,),
-                              SizedBox(height: 10,),
-
-                              Text(
-                                achievementCryptoList[index].title,
-                                style: skranjiRegular(
-                                    fontSize: 16, color: Colors.black),
-                              ),
-                              SizedBox(height: 10,),
-                            ],
-                          ),
-                        ),
-                      );
-                    }),
+                            return false;
+                          } else {
+                            print("min");
+                          }
+                          return false;
+                        },
+                        child: ListView.builder(
+                            shrinkWrap: true,
+                            padding: EdgeInsets.zero,
+                            scrollDirection: Axis.horizontal,
+                            itemCount:
+                                controller.badgesModel!.data!.data!.length,
+                            itemBuilder: (context, index) {
+                              BadgesData data =
+                                  controller.badgesModel!.data!.data![index];
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 10),
+                                child: CustomContainer(
+                                  onTap: () {
+                                    if (data.userBadge == null) {
+                                      Get.toNamed(Routes.achievementProgress,
+                                          arguments: {
+                                            "id": data.id!,
+                                          });
+                                    }
+                                  },
+                                  width: Utils.width(context) / 2.5,
+                                  color: data.userBadge == null
+                                      ? Colors.grey
+                                      : Colors.white,
+                                  buttonSecondaryColor:
+                                      DynamicColors.buttonColor,
+                                  buttonPrimaryColor: DynamicColors.buttonColor,
+                                  child: Column(
+                                    children: [
+                                      SizedBox(
+                                        height: 20,
+                                      ),
+                                      data.userBadge == null
+                                          ? CachedNetworkImage(
+                                              imageUrl: data.avatarLock!,
+                                              height: 70,
+                                            )
+                                          : CachedNetworkImage(
+                                              imageUrl: data.avatar!,
+                                              height: 50,
+                                            ),
+                                      SizedBox(
+                                        height: 10,
+                                      ),
+                                      Spacer(),
+                                      Center(
+                                        child: Text(
+                                          data.goalName!,
+                                          textAlign: TextAlign.center,
+                                          style: skranjiRegular(
+                                              fontSize: 13,
+                                              color: Colors.black),
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: 10,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            }),
+                      ),
               ),
               SizedBox(
                 height: 20,
@@ -346,102 +360,165 @@ class Profile extends StatelessWidget {
                     style: skranjiRegular(fontSize: 16),
                   ),
                   Spacer(),
-                  Text(
-                    "View all",
-                    style: skranjiRegular(fontSize: 14),
+                  GestureDetector(
+                    onTap: () {
+                      Get.toNamed(Routes.allOceans);
+                    },
+                    child: Text(
+                      "View all",
+                      style: skranjiRegular(fontSize: 14),
+                    ),
                   ),
                 ],
               ),
               SizedBox(
                 height: 20,
               ),
-
-              ListView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: list.length,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: CustomContainer(
-                        color: DynamicColors.whiteColor,
-                        buttonPrimaryColor: DynamicColors.buttonColor,
-                        buttonSecondaryColor: DynamicColors.buttonColor,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 10),
-                          child: Row(
-                            children: [
-                              svg.SvgPicture.asset(
-                                list[index].image, height: 50,),
-                              SizedBox(width: 10,),
-                              SizedBox(
-                                width: Utils.width(context) / 1.55,
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(list[index].title,
-                                      style: skranjiRegular(
-                                          color: DynamicColors.black,
-                                          fontSize: 14),),
-                                    Row(
-                                      children: [
-                                        Flexible(
-                                          flex: 3,
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(
-                                                30),
-                                            child: LinearProgressIndicator(
-                                              color: DynamicColors.buttonColor,
-                                              backgroundColor: Colors.grey,
-                                              minHeight: 8,
-
-
-                                              value: (list[index].progress /
-                                                  100),
+              if (controller.oceansModel != null)
+                ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: controller.oceansModel!.data!.length > 3
+                        ? 3
+                        : controller.oceansModel!.data!.length,
+                    itemBuilder: (context, index) {
+                      OceansData data = controller.oceansModel!.data![index];
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: CustomContainer(
+                          color: DynamicColors.whiteColor,
+                          buttonPrimaryColor: DynamicColors.buttonColor,
+                          buttonSecondaryColor: DynamicColors.buttonColor,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 10),
+                            child: Row(
+                              children: [
+                                CachedNetworkImage(
+                                  imageUrl: data.image!,
+                                  height: 50,
+                                ),
+                                SizedBox(
+                                  width: 10,
+                                ),
+                                SizedBox(
+                                  width: Utils.width(context) / 1.56,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        data.name!,
+                                        style: skranjiRegular(
+                                            color: DynamicColors.black,
+                                            fontSize: 14),
+                                      ),
+                                      Row(
+                                        children: [
+                                          Flexible(
+                                            flex: 3,
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(30),
+                                              child: LinearProgressIndicator(
+                                                color:
+                                                    DynamicColors.buttonColor,
+                                                backgroundColor: Colors.grey,
+                                                minHeight: 8,
+                                                value: double.parse(
+                                                    data.percentage!),
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                        SizedBox(width: 5,),
-                                        Flexible(
-                                          flex: 3,
-                                          child: Text(
-                                            "${list[index].percent} complete",
-                                            style: skranjiRegular(
-                                                color: DynamicColors.black,
-                                                fontSize: 9),),
-                                        ),
-                                        SizedBox(width: 5,),
-                                        Flexible(
-                                          flex: 2,
-                                          child: Row(
-                                            children: [
-                                              Icon(Icons.watch_later_outlined,
-                                                color: DynamicColors
-                                                    .buttonColor, size: 15,),
-                                              Text(list[index].time,
-                                                  style: skranjiRegular(
-                                                      color: DynamicColors
-                                                          .black,
-                                                      fontSize: 9)),
-                                            ],
+                                          SizedBox(
+                                            width: 5,
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
+                                          Flexible(
+                                            flex: 3,
+                                            child: Text(
+                                              "${data.percentage} % complete",
+                                              style: skranjiRegular(
+                                                  color: DynamicColors.black,
+                                                  fontSize: 9),
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            width: 5,
+                                          ),
+                                          Flexible(
+                                            flex: 2,
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                  Icons.watch_later_outlined,
+                                                  color:
+                                                      DynamicColors.buttonColor,
+                                                  size: 15,
+                                                ),
+                                                Text(
+                                                    getTimeMethod(data
+                                                        .createdAt!
+                                                        .toIso8601String()),
+                                                    style: skranjiRegular(
+                                                        color:
+                                                            DynamicColors.black,
+                                                        fontSize: 9)),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-
-
-                            ],
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    );
-                  }),
+                      );
+                    }),
             ],
           ),
+        ),
+      ),
+    );
+  }
+  Widget streakWidget(context,image,value,title){
+    return Padding(
+      padding: const EdgeInsets.only(right: 10),
+      child: CustomContainer(
+        width: Utils.width(context) / 2.4,
+        color: Colors.white,
+        buttonSecondaryColor: DynamicColors.buttonColor,
+        buttonPrimaryColor: DynamicColors.buttonColor,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: 10,
+            ),
+            svg.SvgPicture.asset(
+              image,
+              height: 50,
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Text(
+              value
+                  .toString(),
+              style: josefRegular(
+                  fontSize: 16, color: Colors.black),
+            ),
+            SizedBox(
+              height: 5,
+            ),
+            Text(
+              title,
+              style: josefRegular(
+                  fontSize: 16, color: Colors.black),
+            ),
+          ],
         ),
       ),
     );
@@ -459,7 +536,6 @@ class AchievementModel {
     required this.coins,
   });
 }
-
 
 class AchievementCryptoModel {
   String image;

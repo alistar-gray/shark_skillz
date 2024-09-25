@@ -294,6 +294,7 @@ class _QuestQAState extends State<QuestQA> {
                                           questionId = null;
                                           lessonId = null;
                                           controller.completeLesson(widget.stage.oceanId!,widget.stage.id!,widget.stage.stageId!).then((v){
+                                         controller.getUserDetails();
                                             Get.offNamed(Routes.completeQuest, arguments: {
                                               "id": widget.stage.id,
                                               "timeText":timeText
@@ -311,6 +312,7 @@ class _QuestQAState extends State<QuestQA> {
                                           questionId = null;
                                           lessonId = null;
                                           controller.completeLesson(widget.stage.oceanId!,widget.stage.id!,widget.stage.stageId!);
+
                                           controller.indexed.value = 0;
                                           ///Todo
                                         }

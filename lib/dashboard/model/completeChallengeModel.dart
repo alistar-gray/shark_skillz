@@ -4,10 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:sharkSkills/dashboard/model/challengesModel.dart';
 import 'package:sharkSkills/dashboard/model/leaderboardModel.dart';
-import 'package:sharkSkills/dashboard/model/oceansModel.dart';
-import 'package:sharkSkills/dashboard/view/quest.dart';
 
 CompleteChallengeModel completeChallengeModelFromJson(String str) =>
     CompleteChallengeModel.fromJson(json.decode(str));

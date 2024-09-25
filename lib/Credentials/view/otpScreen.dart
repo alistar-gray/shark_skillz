@@ -25,6 +25,7 @@ class _OTPScreenState extends State<OTPScreen> {
   final CredentialController controller = Get.find();
 
   String? email = Get.arguments == null ? null : Get.arguments["String"];
+  bool toDashboard = Get.arguments == null ? false : Get.arguments["toDashboard"]??false;
 
   String? otp;
   Timer? _timer;
@@ -157,7 +158,7 @@ class _OTPScreenState extends State<OTPScreen> {
                     isLong: true,
                     onTap: () {
                       if (otp != null) {
-                        controller.verifyOTP(otp,fromVerify:true);
+                        controller.verifyOTP(otp,fromVerify:true,toDashboard:toDashboard);
                       } else {
                         BotToast.showText(text: "OTP is empty");
                       }

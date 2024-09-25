@@ -7,7 +7,7 @@ import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/utils.dart';
-import 'package:sharkSkills/dashboard/view/leaderboard.dart';
+import 'package:sharkSkills/dashboard/view/challenge.dart';
 import 'package:sharkSkills/dashboard/view/ocean.dart';
 import 'package:sharkSkills/dashboard/view/profile.dart';
 import 'package:sharkSkills/dashboard/view/quest.dart';

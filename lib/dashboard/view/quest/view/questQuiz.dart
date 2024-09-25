@@ -4,7 +4,6 @@ import 'package:bot_toast/bot_toast.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
@@ -14,7 +13,6 @@ import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
-import 'package:sharkSkills/intro/model/topicsModel.dart';
 
 class QuestQuiz extends StatefulWidget {
     QuestQuiz({
@@ -57,6 +55,7 @@ class _QuestQuizState extends State<QuestQuiz> {
 
   @override
   void initState() {
+    controller.questionsModel = null;
     controller.questQA(oceanId,level,type);
     Future.delayed(Duration(seconds: 2),(){
       startTimer();
@@ -65,72 +64,72 @@ class _QuestQuizState extends State<QuestQuiz> {
     // startTimer();
   }
 
-  showAlert() {
-    Alert(
-      onWillPopActive: true,
-      context: context,
-      title:
-          "Your coins will be lost if you go back without answering question!! Do you still want to go back?",
-      closeIcon: SizedBox.shrink(),
-      content: Column(
-        children: [
-          SizedBox(
-            height: 20,
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            child: Row(
-              children: [
-                CustomContainer(
-                  color: DynamicColors.accentColor,
-                  buttonSecondaryColor: DynamicColors.accentColor,
-                  buttonPrimaryColor: DynamicColors.accentColor,
-                  onTap: () {
-                    Get.back();
-                  },
-                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 30),
-                  borderColor: Colors.transparent,
-                  borderRadius: BorderRadius.circular(10),
-                  child: Text(
-                    "Cancel",
-                    style:
-                        skranjiBold(color: DynamicColors.black, fontSize: 15),
-                  ),
-                ),
-                SizedBox(
-                  width: 10,
-                ),
-                CustomButton(
-                  text: "Go Back",
-                  isLong: true,
-                  onTap: () {
-                    Get.offNamedUntil(Routes.dashboard,
-                        ModalRoute.withName(Routes.dashboard));
-                    // controller.getAllStages(widget.id,widget.stage.oceanId!);
-                    Get.back();
-                  },
-                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
-                  borderColor: Colors.transparent,
-                  borderRadius: BorderRadius.circular(10),
-                  style: skranjiBold(
-                      color: DynamicColors.buttonSecondaryColor, fontSize: 15),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-      style: AlertStyle(
-          titleStyle:
-              josefRegular(color: Colors.black, fontWeight: FontWeight.w200),
-          backgroundColor: DynamicColors.whiteColor,
-          animationDuration: Duration(milliseconds: 400),
-          animationType: AnimationType.fromTop,
-          alertAlignment: Alignment.center,
-          isButtonVisible: false,
-          isOverlayTapDismiss: false),
-    ).show();
-  }
+  // showAlert() {
+  //   Alert(
+  //     onWillPopActive: true,
+  //     context: context,
+  //     title:
+  //         "Your coins will be lost if you go back without answering question!! Do you still want to go back?",
+  //     closeIcon: SizedBox.shrink(),
+  //     content: Column(
+  //       children: [
+  //         SizedBox(
+  //           height: 20,
+  //         ),
+  //         Padding(
+  //           padding: const EdgeInsets.symmetric(horizontal: 15),
+  //           child: Row(
+  //             children: [
+  //               CustomContainer(
+  //                 color: DynamicColors.accentColor,
+  //                 buttonSecondaryColor: DynamicColors.accentColor,
+  //                 buttonPrimaryColor: DynamicColors.accentColor,
+  //                 onTap: () {
+  //                   Get.back();
+  //                 },
+  //                 padding: EdgeInsets.symmetric(vertical: 12, horizontal: 30),
+  //                 borderColor: Colors.transparent,
+  //                 borderRadius: BorderRadius.circular(10),
+  //                 child: Text(
+  //                   "Cancel",
+  //                   style:
+  //                       skranjiBold(color: DynamicColors.black, fontSize: 15),
+  //                 ),
+  //               ),
+  //               SizedBox(
+  //                 width: 10,
+  //               ),
+  //               CustomButton(
+  //                 text: "Go Back",
+  //                 isLong: true,
+  //                 onTap: () {
+  //                   Get.offNamedUntil(Routes.dashboard,
+  //                       ModalRoute.withName(Routes.dashboard));
+  //                   // controller.getAllStages(widget.id,widget.stage.oceanId!);
+  //                   Get.back();
+  //                 },
+  //                 padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+  //                 borderColor: Colors.transparent,
+  //                 borderRadius: BorderRadius.circular(10),
+  //                 style: skranjiBold(
+  //                     color: DynamicColors.buttonSecondaryColor, fontSize: 15),
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //     style: AlertStyle(
+  //         titleStyle:
+  //             josefRegular(color: Colors.black, fontWeight: FontWeight.w200),
+  //         backgroundColor: DynamicColors.whiteColor,
+  //         animationDuration: Duration(milliseconds: 400),
+  //         animationType: AnimationType.fromTop,
+  //         alertAlignment: Alignment.center,
+  //         isButtonVisible: false,
+  //         isOverlayTapDismiss: false),
+  //   ).show();
+  // }
 
   int? answerId;
   int? questionId;
@@ -139,10 +138,10 @@ class _QuestQuizState extends State<QuestQuiz> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: false,
-      // onPopInvokedWithResult: (_, value) {
-      //   showAlert();
-      // },
+      canPop: true,
+      onPopInvokedWithResult: (_, value) {
+        controller.questionsModel = null;
+      },
       child: Container(
           height: Utils.height(context),
           width: Utils.width(context),
@@ -185,7 +184,7 @@ class _QuestQuizState extends State<QuestQuiz> {
                                 icon: Icon(Icons.close),
                                 color: Colors.white,
                                 onPressed: () {
-                                  showAlert();
+                                 Get.back();
                                 },
                               )),
                           Flexible(

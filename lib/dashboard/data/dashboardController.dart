@@ -1,23 +1,35 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/Dummy.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
+import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardData.dart';
+import 'package:sharkSkills/dashboard/model/badgesModel.dart';
 import 'package:sharkSkills/dashboard/model/challengesModel.dart';
+import 'package:sharkSkills/dashboard/model/coinsModel.dart';
 import 'package:sharkSkills/dashboard/model/completeChallengeModel.dart';
 import 'package:sharkSkills/dashboard/model/completeQuizModel.dart';
 import 'package:sharkSkills/dashboard/model/leaderboardModel.dart';
 import 'package:sharkSkills/dashboard/model/oceanStagesModel.dart';
 import 'package:sharkSkills/dashboard/model/oceansModel.dart';
+import 'package:sharkSkills/dashboard/model/packagesModel.dart';
+import 'package:sharkSkills/dashboard/model/singleBadgeModel.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
+import 'package:sharkSkills/dashboard/model/transactionHistoryModel.dart';
 import 'package:sharkSkills/singletonUser.dart';
 import 'package:dio/dio.dart' as form;
 import 'package:http_parser/http_parser.dart';
+import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
+
 
 class DashboardController extends GetxController {
   RxInt indexed = 0.obs;
@@ -43,23 +55,180 @@ class DashboardController extends GetxController {
 
   @override
   void onInit() {
-    getUserDetails();
     getAllOceans();
+    getCoinsData();
+    getPackagesList();
+    initStoreInfo();
+    getUserDetails();
+
+    getBadges();
+    getTransactionHistory();
+    dashboardData.dailyLogin();
     super.onInit();
   }
+
+
+  ///InAppPurchase
+
+  final InAppPurchase inAppPurchase = InAppPurchase.instance;
+  late StreamSubscription<List<PurchaseDetails>> inApp;
+  List<ProductDetails> products = [];
+  List<PurchaseDetails> purchases = [];
+  final List<String> _kProductIds = [
+    "50_coins",
+    "100_coins",
+    "150_coins",
+    "250_coins",
+    "400_coins",
+    "1000_coins",
+    "1250_coins",
+  ];
+  ///In APP Purchase
+
+  Future<void> initStoreInfo() async {
+    final bool isAvailable = await inAppPurchase.isAvailable();
+    if (!isAvailable) {
+      products = <ProductDetails>[];
+      purchases = <PurchaseDetails>[];
+
+      return;
+    }
+
+    if (Platform.isIOS) {
+      inAppPurchase
+          .getPlatformAddition<InAppPurchaseStoreKitPlatformAddition>();
+    }
+
+    final ProductDetailsResponse productDetailResponse =
+    await inAppPurchase.queryProductDetails(_kProductIds.toSet());
+     if (productDetailResponse.error != null) {
+      products = productDetailResponse.productDetails;
+      purchases = <PurchaseDetails>[];
+
+      return;
+    }
+
+    if (productDetailResponse.productDetails.isEmpty) {
+      products = productDetailResponse.productDetails;
+      purchases = <PurchaseDetails>[];
+
+      return;
+    }
+
+    products = productDetailResponse.productDetails;
+    print(products);
+  }
+
+  StreamSubscription<List<PurchaseDetails>> getInAppPurchaseStatus(int? badgeId) {
+    final Stream<List<PurchaseDetails>> purchaseUpdated =
+        inAppPurchase.purchaseStream;
+    inApp = purchaseUpdated.listen((List<PurchaseDetails> purchaseDetailsList) {
+      listenToPurchaseUpdated(purchaseDetailsList, badgeId);
+      print(inApp);
+    }, onDone: () {
+      inApp.cancel();
+    }, onError: (Object error) {
+      // handle error here.
+    });
+    return inApp;
+  }
+  Future<void> listenToPurchaseUpdated(
+      List<PurchaseDetails> purchaseDetailsList, int? badgeId) async {
+
+    for (final PurchaseDetails purchaseDetails in purchaseDetailsList) {
+      if (purchaseDetails.status == PurchaseStatus.pending) {
+        // await inAppPurchase.completePurchase(purchaseDetails);
+        break;
+      } else if (purchaseDetails.status == PurchaseStatus.canceled) {
+        print("error");
+        break;
+      } else {
+        if (purchaseDetails.status == PurchaseStatus.error) {
+          handleError(purchaseDetails.error!);
+        } else if (purchaseDetails.status == PurchaseStatus.purchased) {
+          final bool valid =  await _verifyPurchase(purchaseDetails, badgeId);
+          if (valid) {
+            unawaited(deliverProduct(purchaseDetails));
+          } else {
+            _handleInvalidPurchase(purchaseDetails);
+            return;
+          }
+          break;
+        } else {
+
+          BotToast. showText(text: "Error buying an item");
+          break;
+        }
+
+        if (purchaseDetails.pendingCompletePurchase) {
+          await inAppPurchase.completePurchase(purchaseDetails);
+        }
+
+        break;
+      }
+    }
+  }
+
+  deleteAccount()async{
+    final response = await dashboardData.deleteAccount();
+    if(response.statusCode == 200){
+      Api.singleton.sp.erase();
+      BotToast.showText(text: "Account deleted Successfully");
+      Get.offAllNamed(Routes.selectionScreen);
+    }
+  }
+
+  Future<bool> _verifyPurchase(PurchaseDetails purchaseDetails, int? badgeId) async{
+    if (purchaseDetails.status == PurchaseStatus.purchased) {
+      if (badgeId != null) {
+        buyPackage(badgeId);
+        // await inAppPurchase.completePurchase(purchaseDetails);
+      }
+    }
+    return Future<bool>.value(true);
+  }
+
+
+  void _handleInvalidPurchase(PurchaseDetails purchaseDetails) async{
+  }
+
+  Future<void> deliverProduct(PurchaseDetails purchaseDetails) async {
+
+      purchases.add(purchaseDetails);
+
+  }
+
+  void handleError(IAPError error) {
+    print("error");
+  }
+
+  buyPackage(productId) async {
+    final response = await dashboardData.buyPackage(productId);
+    if(response.statusCode == 200){
+      getTransactionHistory();
+      getUserDetails();
+      BotToast.showText(text: "Coins Purchased Successfully");
+    }
+
+    update();
+  }
+
+
+  ///InAppPurchase
+
 
   getAllOceans({bool noUpdate = false}) async {
     oceansModel = await dashboardData.getTopicOceans();
     oceansModel!.data!.sort((a, b) => a.updatedAt!.compareTo(b.updatedAt!));
     if (noUpdate == false) {
       if (oceansModel!.data!.every((e) => e.isSelected!.value == false)) {
-        selectOceanStage(oceansModel!.data!.first.id!);
+        selectOceanStage(oceansModel!.data!.first.id!,isProgressShow:true,);
         getAllOceans(noUpdate: true);
       } else {
         selectOceanStage(
             oceansModel!.data!
                 .singleWhere((e) => e.isSelected!.value == true)
-                .id!,
+                .id!,isProgressShow:true,
             noUpdate: true);
       }
     }
@@ -96,11 +265,11 @@ class DashboardController extends GetxController {
     update();
   }
 
-  selectOceanStage(int oceanId, {bool noUpdate = false}) async {
+  selectOceanStage(int oceanId, {bool noUpdate = false,isProgressShow=true,}) async {
     getChallenges(oceanId);
     getQuest(oceanId);
     getLeaderBoard(oceanId);
-    final response = await dashboardData.selectOceanStage(oceanId);
+    final response = await dashboardData.selectOceanStage(oceanId,isProgressShow:isProgressShow);
     if (response.statusCode == 200) {
       getAllOceans(noUpdate: true);
       // if (noUpdate == false) {
@@ -134,8 +303,40 @@ class DashboardController extends GetxController {
     challengesModel = await dashboardData.getChallenges(oceanId);
     update();
   }
+
+  TransactionHistoryModel? transactionHistoryModel;
+  getTransactionHistory() async {
+    transactionHistoryModel = await dashboardData.getTransactionHistory();
+    update();
+  }
   getQuest(oceanId) async {
     questModel = await dashboardData.getQuest(oceanId);
+    if (questModel!.data!.data!.isNotEmpty) {
+      if (questModel!.data!.data!.every((e) => e.userQuest == null)) {
+        questModel!.data!.data![0].isActive = true;
+        if (questModel!.data!.data!.length > 1) {
+          questModel!.data!.data![1].isNextStage = true;
+        }
+      } else {
+        int lastIndex = questModel!.data!.data!
+            .lastIndexWhere((e) => e.isCompleted == true);
+        if (lastIndex != -1) {
+          if (questModel!.data!.data!.length > lastIndex + 1) {
+            questModel!.data!.data![lastIndex + 1].isActive = true;
+            if (questModel!.data!.data!.length > lastIndex + 2) {
+              questModel!.data!.data![lastIndex + 2].isNextStage = true;
+            }
+          }
+        }
+        int index =
+        questModel!.data!.data!.lastIndexWhere((e) => e.isActive == true);
+        if (index != -1) {
+          if (questModel!.data!.data!.length > index + 1) {
+            questModel!.data!.data![index + 1].isNextStage = true;
+          }
+        }
+      }
+    }
     update();
   }
 
@@ -188,6 +389,8 @@ class DashboardController extends GetxController {
   }
 
   List<StagesModelData> stageData = [];
+
+
   getAllStages(int stageId, int oceanId) async {
     stageData.clear();
     stagesModel = await dashboardData.getAllStages(stageId, oceanId);
@@ -208,11 +411,52 @@ class DashboardController extends GetxController {
     update();
   }
 
+  BadgesModel? badgesModel;
+  bool wait = false;
+  getBadges({fullUrl}) async {
+    if(fullUrl == null){
+      badgesModel = await dashboardData.getBadges(fullUrl: fullUrl);
+    }else{
+      final model = await dashboardData.getBadges(fullUrl: fullUrl);
+      badgesModel!.data!.data!.addAll(model.data!.data!);
+      badgesModel!.data!.nextPageUrl = model.data!.nextPageUrl;
+      wait = false;
+    }
+    Future.delayed(Duration(seconds: 2),(){
+      wait = false;
+    });
+
+    update();
+  }
+
+  Future<SingleBadgeModel> getSingleBadge(int id) async {
+     return await dashboardData.getSingleBadge(id);
+  }
+
+
+  CoinsModel? coinsModel;
+  getCoinsData() async {
+    coinsModel = await dashboardData.getCoinsData();
+
+    update();
+  }
+
+
   getUserDetails() async {
     final user = await dashboardData.getUserDetails();
     SingletonUser.singletonClass.setUser(user);
     userDetails = user;
     file.value = XFile(userDetails!.profilePicture!);
+    update();
+  }
+
+  PackagesModel? packagesModel;
+
+  getPackagesList() async {
+    packagesModel = await dashboardData.getPackagesList();
+    // for(int i =0; i < packagesModel!.data!.length; i++){
+    //   getInAppPurchaseStatus(packagesModel!.data![i].id);
+    // }
     update();
   }
 

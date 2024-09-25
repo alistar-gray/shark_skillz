@@ -7,6 +7,7 @@ class Pair<T, U> {
   final T left;
   final U right;
 
+  @override
   String toString() => '($left, $right)';
 }
 

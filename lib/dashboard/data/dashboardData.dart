@@ -3,14 +3,19 @@ import 'package:dio/dio.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
+import 'package:sharkSkills/dashboard/model/badgesModel.dart';
 import 'package:sharkSkills/dashboard/model/challengesModel.dart';
+import 'package:sharkSkills/dashboard/model/coinsModel.dart';
 import 'package:sharkSkills/dashboard/model/completeChallengeModel.dart';
 import 'package:sharkSkills/dashboard/model/completeQuizModel.dart';
 import 'package:sharkSkills/dashboard/model/leaderboardModel.dart';
 import 'package:sharkSkills/dashboard/model/mainOceanModel.dart';
 import 'package:sharkSkills/dashboard/model/oceanStagesModel.dart';
 import 'package:sharkSkills/dashboard/model/oceansModel.dart';
+import 'package:sharkSkills/dashboard/model/packagesModel.dart';
+import 'package:sharkSkills/dashboard/model/singleBadgeModel.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
+import 'package:sharkSkills/dashboard/model/transactionHistoryModel.dart';
 
 class DashboardData {
   Future<OceansModel> getTopicOceans() async {
@@ -46,16 +51,62 @@ class DashboardData {
     }
   }
 
-  Future<StagesModel> getAllStages(int stageId, int oceanId) async {
-    final response = await Api.singleton.post(
-      {
-        "ocean_id": oceanId,
-        "stage_id": stageId,
-      },
-      'lessons',
+  Future<TransactionHistoryModel> getTransactionHistory() async {
+    final response = await Api.singleton.get(
+      'transaction-history',
     );
     if (response.statusCode == 200) {
+      return TransactionHistoryModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+  Future<StagesModel> getAllStages(int stageId, int oceanId) async {
+    final response = await Api.singleton.post({
+      "ocean_id": oceanId,
+      "stage_id": stageId,
+    }, 'lessons', isProgressShow: true);
+    if (response.statusCode == 200) {
       return StagesModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+  Future<Response> buyPackage(productId) async {
+    final response = await Api.singleton.post(
+      {"package_id": productId},
+      'buy-package',
+    );
+    if (response.statusCode == 200) {
+      return response;
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+  Future<Response> dailyLogin() async {
+    final response = await Api.singleton.post(
+      {},
+      'daily-login-track',
+    );
+    if (response.statusCode == 200) {
+      return response;
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+
+  Future<Response> deleteAccount() async {
+    final response = await Api.singleton.post(
+      {},
+      'delete-account/${Api.singleton.sp.read("id")}',
+    );
+    if (response.statusCode == 200) {
+      return response;
     } else {
       throw Exception(response.statusMessage);
     }
@@ -89,12 +140,57 @@ class DashboardData {
     }
   }
 
-  Future<Response> selectOceanStage(int oceanId) async {
-    final response = await Api.singleton.post(
-      {"ocean_id": oceanId},
-      'user-selected-option',
-      // isProgressShow: true
+  Future<CoinsModel> getCoinsData() async {
+    final response = await Api.singleton.get(
+      "total-coins",
     );
+    if (response.statusCode == 200) {
+      return CoinsModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+  Future<BadgesModel> getBadges({fullUrl}) async {
+    final response = await Api.singleton.get(
+      "get-badges",fullUrl:fullUrl
+    );
+    if (response.statusCode == 200) {
+      return BadgesModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+  Future<SingleBadgeModel> getSingleBadge(id) async {
+    final response = await Api.singleton.get(
+      "badge-by-id/$id",
+    );
+    if (response.statusCode == 200) {
+      return SingleBadgeModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+  Future<PackagesModel> getPackagesList() async {
+    final response = await Api.singleton.get(
+      "packages",
+    );
+    if (response.statusCode == 200) {
+      return PackagesModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+  Future<Response> selectOceanStage(int oceanId,
+      {isProgressShow = false}) async {
+    final response = await Api.singleton.post(
+        {"ocean_id": oceanId}, 'user-selected-option',
+        isProgressShow: isProgressShow
+        // isProgressShow: true
+        );
     if (response.statusCode == 200) {
       Api.singleton.sp.write("oceanId", response.data["data"]["id"]);
       return response;

@@ -35,7 +35,7 @@ class _SplashScreenState extends State<SplashScreen> {
           SingletonUser.singletonClass.setUser(details);
           if(details.emailVerifiedAt == null){
             CredentialController controller = Get.put(CredentialController());
-            controller.resendOtp("email_otp",email: details.email);
+            controller.resendOtp("email_otp",email: details.email,toDashboard:details.isTopic == 0 ? false:true);
           }else if(details.isTopic == 0){
             Get.offAllNamed(Routes.welcome);
           }else{

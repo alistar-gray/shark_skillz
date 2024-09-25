@@ -7,11 +7,9 @@ import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/customPaint.dart';
-import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/challengesModel.dart';
-import 'package:sharkSkills/dashboard/view/switchOceanBottom.dart';
 
 class Leaderboard extends StatelessWidget {
   Leaderboard({super.key});
@@ -115,18 +113,7 @@ class Leaderboard extends StatelessWidget {
         actions: [
           CustomContainer(
             onTap: () {
-              Get.bottomSheet(
-                  SizedBox(
-                      height: Utils.height(context) / 1.2,
-                      child: SingleChildScrollView(child: SwitchOcean())),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(30),
-                        topLeft: Radius.circular(30)),
-                  ),
-                  enableDrag: true,
-                  isScrollControlled: true
-              );
+              Get.toNamed(Routes.courses);
             },
             borderRadius: BorderRadius.circular(3),
             child: Padding(

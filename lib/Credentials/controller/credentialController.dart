@@ -79,20 +79,27 @@ class CredentialController extends GetxController {
       "device_id": deviceId,
       "platform": Platform.isIOS ? "ios" : "android",
       "device_token": token ?? "",
-      "country":countryController.text,
-      "flag":flagController.text.toUpperCase(),
-      if(Api.singleton.sp.read("id") != null) "user_id":Api.singleton.sp.read("id"),
-      "is_agreed": checkBox.value == true?1:0,
-      if(multipartFile != null )"image": multipartFile,
+      "country": countryController.text,
+      "flag": flagController.text.toUpperCase(),
+      if (Api.singleton.sp.read("id") != null)
+        "user_id": Api.singleton.sp.read("id"),
+      "is_agreed": checkBox.value == true ? 1 : 0,
+      if (multipartFile != null) "image": multipartFile,
     });
-    String hitUrl = Api.singleton.sp.read("id") != null?'guest-sign-up': 'register';
-    final response = await Api.singleton.post(formData, hitUrl, auth:Api.singleton.sp.read("id") != null?false: true,multiPart: true,firstTime:true);
+    String hitUrl =
+        Api.singleton.sp.read("id") != null ? 'guest-sign-up' : 'register';
+    final response = await Api.singleton.post(formData, hitUrl,
+        auth: Api.singleton.sp.read("id") != null ? false : true,
+        multiPart: true,
+        firstTime: true);
     if (response.statusCode == 200) {
       AuthModel model = AuthModel.fromJson(response.data);
       SingletonUser.singletonClass.setUser(model.data!.userDetails!);
       Api.singleton.sp.write('token', response.data['data']['token']);
-      Api.singleton.sp.write('name', response.data['data']['user_details']['name']);
-      Api.singleton.sp.write('email', response.data['data']['user_details']['email']);
+      Api.singleton.sp
+          .write('name', response.data['data']['user_details']['name']);
+      Api.singleton.sp
+          .write('email', response.data['data']['user_details']['email']);
       Api.singleton.sp.write('id', response.data['data']['user_details']['id']);
       Api.singleton.sp.write("guest", false);
       signUpEmailController.clear();
@@ -101,12 +108,13 @@ class CredentialController extends GetxController {
       signUpPasswordController.clear();
       file.value = XFile(dummyProfile);
       BotToast.showText(text: "Register Successfully");
-      Get.offAllNamed(Routes.otpScreen);
+      Get.offAllNamed(Routes.otpScreen,arguments: {
+        "toDashboard":model.data!.userDetails!.isTopic == 0?false:true
+      });
     }
   }
 
-
-    guestSignUp() async {
+  guestSignUp() async {
     final deviceId = await MobileDeviceIdentifier().getDeviceId();
     try {
       token = await FirebaseMessaging.instance.getToken();
@@ -118,16 +126,18 @@ class CredentialController extends GetxController {
       "device_id": deviceId,
       "platform": Platform.isIOS ? "ios" : "android",
       "device_token": token ?? "",
-
     });
     String hitUrl = 'guest-user-register';
-    final response = await Api.singleton.post(formData, hitUrl, auth: true,multiPart: true,firstTime:true);
+    final response = await Api.singleton
+        .post(formData, hitUrl, auth: true, multiPart: true, firstTime: true);
     if (response.statusCode == 200) {
       AuthModel model = AuthModel.fromJson(response.data);
       SingletonUser.singletonClass.setUser(model.data!.userDetails!);
       Api.singleton.sp.write('token', response.data['data']['token']);
-      Api.singleton.sp.write('name', response.data['data']['user_details']['name']);
-      Api.singleton.sp.write('email', response.data['data']['user_details']['email']);
+      Api.singleton.sp
+          .write('name', response.data['data']['user_details']['name']);
+      Api.singleton.sp
+          .write('email', response.data['data']['user_details']['email']);
       Api.singleton.sp.write('id', response.data['data']['user_details']['id']);
 
       Get.offAllNamed(Routes.welcome);
@@ -148,41 +158,40 @@ class CredentialController extends GetxController {
       "device_id": deviceId,
       "platform": Platform.isIOS ? "ios" : "android",
     });
-    form.Response response = await Api.singleton.post(
-      formData,
-      'login',
-      auth: true,
-      nonFormContent: true,firstTime:true
-    );
+    form.Response response = await Api.singleton.post(formData, 'login',
+        auth: true, nonFormContent: true, firstTime: true);
     if (response.statusCode == 200) {
       AuthModel model = AuthModel.fromJson(response.data);
       SingletonUser.singletonClass.setUser(model.data!.userDetails!);
       Api.singleton.sp.write('token', response.data['data']['token']);
-      Api.singleton.sp.write('name', response.data['data']['user_details']['name']);
-      Api.singleton.sp.write('email', response.data['data']['user_details']['email']);
+      Api.singleton.sp
+          .write('name', response.data['data']['user_details']['name']);
+      Api.singleton.sp
+          .write('email', response.data['data']['user_details']['email']);
       Api.singleton.sp.write('id', response.data['data']['user_details']['id']);
-      if(model.data!.userDetails!.emailVerifiedAt == null){
+      if (model.data!.userDetails!.emailVerifiedAt == null) {
         resendOtp("email_otp");
-        Get.offAllNamed(Routes.otpScreen);
-      }else if(model.data!.userDetails!.isTopic == 0){
+        Get.offAllNamed(Routes.otpScreen,arguments: {
+          "toDashboard":model.data!.userDetails!.isTopic == 0?false:true
+        });
+      } else if (model.data!.userDetails!.isTopic == 0) {
         Get.offAllNamed(Routes.welcome);
-      }else{
-
+      } else {
         Get.offAllNamed(Routes.dashboard);
       }
     }
   }
 
-  verifyOTP(otp,{bool fromVerify = false}) async {
-
+  verifyOTP(otp, {bool fromVerify = false, toDashboard = false}) async {
     form.FormData formData = form.FormData.fromMap({
-      "email":resetPasswordController.value.text.isNotEmpty?
-          forgotEmailController.text
+      "email": resetPasswordController.value.text.isNotEmpty
+          ? forgotEmailController.text
           : Api.singleton.sp.read("email"),
-      "otp": otp ,
-      if(resetPasswordController.value.text.isNotEmpty)"password": resetPasswordController.value.text ,
-      if(resetConfirmPasswordController.value.text.isNotEmpty)"password_confirmation": resetConfirmPasswordController.value.text ,
-
+      "otp": otp,
+      if (resetPasswordController.value.text.isNotEmpty)
+        "password": resetPasswordController.value.text,
+      if (resetConfirmPasswordController.value.text.isNotEmpty)
+        "password_confirmation": resetConfirmPasswordController.value.text,
     });
     form.Response response = await Api.singleton.post(
       formData,
@@ -190,60 +199,51 @@ class CredentialController extends GetxController {
       nonFormContent: true,
     );
     if (response.statusCode == 200) {
-     if(fromVerify == false) {
+      if (fromVerify == false) {
         BotToast.showText(text: "Password has been reset");
         Get.offAllNamed(Routes.loginScreen);
-      }else{
-       Get.offAllNamed(Routes.welcome);
-     }
+      } else {
+        if (toDashboard == false) {
+          Get.offAllNamed(Routes.welcome);
+        } else {
+          Get.offAllNamed(Routes.dashboard);
+        }
+      }
     }
   }
 
-
-
-  resendOtp(type,{email,token,fromReset = false}) async {
-
+  resendOtp(type, {email, token, fromReset = false,toDashboard = false}) async {
     form.FormData formData = form.FormData.fromMap({
-      "email": email??Api.singleton.sp.read("email"),
-      "type": type ,
-
+      "email": email ?? Api.singleton.sp.read("email"),
+      "type": type,
     });
-    form.Response response = await Api.singleton.post(
-      formData,
-      'send-password-otp',
-      nonFormContent: true,
-      auth: true
-    );
+    form.Response response = await Api.singleton
+        .post(formData, 'send-password-otp', nonFormContent: true, auth: true);
     if (response.statusCode == 200) {
       BotToast.showText(text: "OTP has been sent to your email");
 
-      if(fromReset == true){
+      if (fromReset == true) {
         Get.toNamed(Routes.resetPassword);
-      }else{
-        Get.offAllNamed(Routes.otpScreen);
+      } else {
+        Get.offAllNamed(Routes.otpScreen,arguments: {
+          "toDashboard":toDashboard
+        });
       }
     }
   }
 
   resetPassword(otp) async {
-
     form.FormData formData = form.FormData.fromMap({
       "email": forgotEmailController.text,
-      "password": resetPasswordController.text ,
+      "password": resetPasswordController.text,
       "otp": otp,
-      "password_confirmation": resetConfirmPasswordController.text ,
-
+      "password_confirmation": resetConfirmPasswordController.text,
     });
-    form.Response response = await Api.singleton.post(
-      formData,
-      'reset-password',
-      nonFormContent: true,
-      auth: true
-    );
+    form.Response response = await Api.singleton
+        .post(formData, 'reset-password', nonFormContent: true, auth: true);
     if (response.statusCode == 200) {
       BotToast.showText(text: "Reset Password Successfully");
       Get.offAllNamed(Routes.loginScreen);
-
     }
   }
 

@@ -25,6 +25,7 @@ abstract class Routes {
   static const courses = _Paths.courses;
   static const achievementProgress = _Paths.achievementProgress;
   static const shop = _Paths.shop;
+  static const allOceans = _Paths.allOceans;
 
   ///Quest
   static const questQA = _Paths.questQA;
@@ -57,6 +58,7 @@ abstract class _Paths {
   static const courses = '/courses';
   static const achievementProgress = '/achievementProgress';
   static const shop = '/shop';
+  static const allOceans = '/allOceans';
 
   ///Quest
   static const questQA = '/questQA';

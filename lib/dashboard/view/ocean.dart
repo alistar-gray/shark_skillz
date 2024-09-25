@@ -40,14 +40,14 @@ class OceanScreen extends StatelessWidget {
                       ? SizedBox.shrink()
                       : GestureDetector(
                     onTap: () {
-                      if (Api.singleton.sp.read("guest") == true) {
-                        Future.delayed(Duration(microseconds: 100), () {
-                          notAvailableFeature(context, onTap: () {
-                            Get.back();
-                            Get.back();
-                          });
-                        });
-                      }
+                      // if (Api.singleton.sp.read("guest") == true) {
+                      //   Future.delayed(Duration(microseconds: 100), () {
+                      //     notAvailableFeature(context, onTap: () {
+                      //       Get.back();
+                      //       Get.back();
+                      //     });
+                      //   });
+                      // }
                       Get.toNamed(Routes.courses);
                     },
                     child: Row(
@@ -162,16 +162,16 @@ class OceanScreen extends StatelessWidget {
       );
     });
   }
-  String getOceanName(){
-    for(int  i =0; i< controller.oceansModel!.data!.length;i++){
-      if(controller.oceansModel!.data![i].isSelected!.value == true){
+
+  String getOceanName() {
+    for (int i = 0; i < controller.oceansModel!.data!.length; i++) {
+      if (controller.oceansModel!.data![i].isSelected!.value == true) {
         return controller.oceansModel!.data![i].name!;
-      }else{
+      } else {
         continue;
       }
     }
     return "";
-
   }
 }
 
@@ -274,14 +274,14 @@ class OceansList extends StatelessWidget {
                           if (controller
                               .oceansStagesModel!.data![index].isActive ==
                               true) {
-                            if (Api.singleton.sp.read("guest") == true) {
-                              Future.delayed(Duration(microseconds: 100), () {
-                                notAvailableFeature(context, onTap: () {
-                                  Get.back();
-                                  Get.back();
-                                });
-                              });
-                            }
+                            // if (Api.singleton.sp.read("guest") == true) {
+                            //   Future.delayed(Duration(microseconds: 100), () {
+                            //     notAvailableFeature(context, onTap: () {
+                            //       Get.back();
+                            //       Get.back();
+                            //     });
+                            //   });
+                            // }
                             Get.toNamed(Routes.beforeQuizStart, arguments: {
                               "stageId":
                               controller.oceansStagesModel!.data![index].id,
@@ -527,13 +527,13 @@ class OceansList extends StatelessWidget {
                                 true) {
                               if (Api.singleton.sp.read("guest") ==
                                   true) {
-                                Future.delayed(
-                                    Duration(microseconds: 100), () {
-                                  notAvailableFeature(context, onTap: () {
-                                    Get.back();
-                                    Get.back();
-                                  });
-                                });
+                                // Future.delayed(
+                                //     Duration(microseconds: 100), () {
+                                //   notAvailableFeature(context, onTap: () {
+                                //     Get.back();
+                                //     Get.back();
+                                //   });
+                                // });
                               }
                               Get.toNamed(Routes.beforeQuizStart,
                                   arguments: {
@@ -682,69 +682,72 @@ class OceansList extends StatelessWidget {
 
 class CoinWidget extends StatelessWidget {
   CoinWidget({super.key, this.color});
+
   DashboardController controller = Get.find();
 
   final Color? color;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        if (color == null) {
-          if (Api.singleton.sp.read("guest") == true) {
-            Future.delayed(Duration(microseconds: 100), () {
-              notAvailableFeature(context, onTap: () {
-                Get.back();
-                Get.back();
+    return GetBuilder<DashboardController>(builder: (controller) {
+      return GestureDetector(
+        onTap: () {
+          if (color == null) {
+            if (Api.singleton.sp.read("guest") == true) {
+              Future.delayed(Duration(microseconds: 100), () {
+                notAvailableFeature(context, onTap: () {
+                  Get.back();
+                  Get.back();
+                });
               });
-            });
+            }
+            Get.toNamed(Routes.shop);
           }
-          Get.toNamed(Routes.shop);
-        }
-      },
-      child: Container(
-        decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(40),
-              bottomLeft: Radius.circular(40),
-              topRight: Radius.circular(15),
-              bottomRight: Radius.circular(15),
-            )),
-        child: Row(
-          children: [
-            svg.SvgPicture.asset("assets/badge.svg"),
-            SizedBox(
-              width: 3,
-            ),
-         controller.userDetails == null?
-         Text(
-           "0",
-           style: skranjiRegular(color: DynamicColors.buttonColor),
-         )
-             :   Obx(() {
-              return Text(
-                controller.userDetails!.totalCoins!.value.toString(),
+        },
+        child: Container(
+          decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(40),
+                bottomLeft: Radius.circular(40),
+                topRight: Radius.circular(15),
+                bottomRight: Radius.circular(15),
+              )),
+          child: Row(
+            children: [
+              svg.SvgPicture.asset("assets/badge.svg"),
+              SizedBox(
+                width: 3,
+              ),
+              controller.userDetails == null ?
+              Text(
+                "0",
                 style: skranjiRegular(color: DynamicColors.buttonColor),
-              );
-            }),
-            SizedBox(
-              width: 3,
-            ),
-            Container(
-              padding: EdgeInsets.symmetric(vertical: 4),
-              decoration: BoxDecoration(
-                color: color ?? DynamicColors.secondaryColor,
-                borderRadius: BorderRadius.circular(5),
+              )
+                  : Obx(() {
+                return Text(
+                  controller.userDetails!.totalCoins!.value.toString(),
+                  style: skranjiRegular(color: DynamicColors.buttonColor),
+                );
+              }),
+              SizedBox(
+                width: 3,
               ),
-              child: Icon(
-                Icons.add,
-                color: Colors.white,
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 4),
+                decoration: BoxDecoration(
+                  color: color ?? DynamicColors.secondaryColor,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Icon(
+                  Icons.add,
+                  color: Colors.white,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

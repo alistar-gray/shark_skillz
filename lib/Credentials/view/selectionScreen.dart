@@ -53,7 +53,7 @@ class SelectionScreen extends StatelessWidget {
                 text: "Guest User",
                 isLong: true,
                 onTap: () {
-                  // Api.singleton.sp.write("guest", true);
+                  Api.singleton.sp.write("guest", true);
                   controller.guestSignUp();
                 },
                 padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
