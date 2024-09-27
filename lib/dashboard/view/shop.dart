@@ -132,10 +132,17 @@ class Shop extends StatelessWidget {
                                     isLong: false,
                                     onTap: () async{
                                       final paymentWrapper = SKPaymentQueueWrapper();
-                                      final transactions = await paymentWrapper.transactions();
-                                      transactions.forEach((transaction) async {
-                                        await paymentWrapper.finishTransaction(transaction);
-                                      });
+                                      try{
+                                        final transactions =
+                                            await paymentWrapper.transactions();
+                                        transactions
+                                            .forEach((transaction) async {
+                                          await paymentWrapper
+                                              .finishTransaction(transaction);
+                                        });
+                                      }catch(e){
+                                        print(e);
+                                      }
                                       controller
                                           .getInAppPurchaseStatus(data.id);
                                       if (controller.products.isNotEmpty) {

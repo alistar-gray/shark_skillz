@@ -5,7 +5,7 @@
 
 
     <application
-        android:label="shark_skills"
+        android:label="Shark Skillz"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

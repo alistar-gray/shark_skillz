@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Shark Skills</string>
+	<string>Shark Skillz</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -29,13 +29,13 @@
 	<key>NSAppleMusicUsageDescription</key>
 	<string>Play audio files</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Need camera access so the nurse or agency can upload their profile picture and credential picture</string>
+	<string>Need camera access so the user can upload their profile picture</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string></string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Access Microphone to access camera</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Need photo library access so the nurse or agency can upload their profile picture,credential picture and any other attachment</string>
+	<string>Need photo library access so the user can upload their profile picture</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

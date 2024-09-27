@@ -7,6 +7,7 @@ import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/utils.dart';
+import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/view/challenge.dart';
 import 'package:sharkSkills/dashboard/view/ocean.dart';
 import 'package:sharkSkills/dashboard/view/profile.dart';
@@ -16,6 +17,7 @@ import 'package:sharkSkills/dashboard/view/wallet.dart';
 class Dashboard extends StatelessWidget {
   Dashboard({super.key});
 
+  DashboardController controller = Get.find();
   RxInt index = 0.obs;
 
   @override
@@ -102,6 +104,11 @@ class Dashboard extends StatelessWidget {
                           Get.back();
                         });
                       }
+                    }
+                    if(i == 3){
+                      controller.getCoinsData();
+                      controller.getTransactionHistory();
+
                     }
                       index.value = i;
 
