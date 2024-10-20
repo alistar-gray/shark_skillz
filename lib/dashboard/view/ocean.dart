@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
 import 'package:flutter_svg_provider/flutter_svg_provider.dart';
 import 'package:get/get.dart';
@@ -26,138 +27,145 @@ class OceanScreen extends StatelessWidget {
           child: LoaderClass(),
         );
       }
-      return Container(
-        decoration: BoxDecoration(),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Align(
-                alignment: Alignment.topCenter,
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                      left: 10, right: 10, top: kToolbarHeight),
-                  child: controller.oceansModel == null
-                      ? SizedBox.shrink()
-                      : GestureDetector(
-                    onTap: () {
-                      // if (Api.singleton.sp.read("guest") == true) {
-                      //   Future.delayed(Duration(microseconds: 100), () {
-                      //     notAvailableFeature(context, onTap: () {
-                      //       Get.back();
-                      //       Get.back();
-                      //     });
-                      //   });
-                      // }
-                      Get.toNamed(Routes.courses);
-                    },
-                    child: Row(
-                      children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(3),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  controller.oceansModel!.data!
-                                      .isEmpty
-                                      ? ""
-                                      : getOceanName(),
-                                  style: skranjiRegular(
-                                      color: DynamicColors.buttonColor,
-                                      fontSize: 15),
-                                ),
-                                SizedBox(
-                                  width: 5,
-                                ),
-                                Icon(
-                                  Icons.keyboard_arrow_down_sharp,
-                                  color: DynamicColors.buttonColor,
-                                )
-                              ],
-                            ),
+      return SingleChildScrollView(
+        child: Column(
+          children: [
+            Align(
+              alignment: Alignment.topCenter,
+              child: Padding(
+                padding: const EdgeInsets.only(
+                    left: 10, right: 10, top: kToolbarHeight),
+                child: controller.oceansModel == null
+                    ? SizedBox.shrink()
+                    : GestureDetector(
+                  onTap: () {
+                    // if (Api.singleton.sp.read("guest") == true) {
+                    //   Future.delayed(Duration(microseconds: 100), () {
+                    //     notAvailableFeature(context, onTap: () {
+                    //       Get.back();
+                    //       Get.back();
+                    //     });
+                    //   });
+                    // }
+                    Get.toNamed(Routes.courses);
+                  },
+                  child: Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                controller.oceansModel!.data!
+                                    .isEmpty
+                                    ? ""
+                                    : getOceanName(),
+                                style: skranjiRegular(
+                                    color: DynamicColors.buttonColor,
+                                    fontSize: 15),
+                              ),
+                              SizedBox(
+                                width: 5,
+                              ),
+                              Icon(
+                                Icons.keyboard_arrow_down_sharp,
+                                color: DynamicColors.buttonColor,
+                              )
+                            ],
                           ),
                         ),
-                        Spacer(),
-                        CoinWidget(),
-                      ],
-                    ),
+                      ),
+                      Spacer(),
+                      CoinWidget(),
+                    ],
                   ),
                 ),
               ),
-              SizedBox(
-                height: 50,
-              ),
+            ),
+            Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 10,top: 10),
+                  child: GestureDetector(
+                      onTap: (){
+                        Get.toNamed(Routes.guideClass);
+                      },
+                      child: svg.SvgPicture.asset("assets/book.svg")),
+                )),
+            SizedBox(
+              height: 40,
+            ),
 
-              ///Top Lock Circle
-              // Column(
-              //   children: [
-              //     Align(
-              //         alignment: Alignment(0.1, 0),
-              //         child: svg.SvgPicture.asset("assets/stage.svg")),
-              //     SizedBox(
-              //       height: 40,
-              //     ),
-              //     Stack(
-              //       alignment: Alignment(0.3, -1.5),
-              //       children: [
-              //         ///Top Border Curved Line
-              //
-              //         Align(
-              //             alignment: Alignment(-0.5, -0.2),
-              //             child: svg.SvgPicture.asset(
-              //                 "assets/bottom/topDotted.svg")),
-              //
-              //         Align(
-              //           alignment: Alignment(0.3, -0.6),
-              //           child: SizedBox(
-              //             width: 100,
-              //             height: 80,
-              //             child: Stack(
-              //               children: [
-              //                 Container(
-              //                   height: 70,
-              //                   width: 70,
-              //                   decoration: BoxDecoration(
-              //                       shape: BoxShape.circle,
-              //                       color: DynamicColors.buttonSecondaryColor),
-              //                   child: Container(
-              //                     margin: EdgeInsets.only(
-              //                         top: 1, bottom: 2, right: 3),
-              //                     decoration: BoxDecoration(
-              //                         shape: BoxShape.circle,
-              //                         color: DynamicColors.buttonColor,
-              //                         image: DecorationImage(fit: BoxFit.cover,
-              //                             image: Svg("assets/lock.svg"))),
-              //                   ),
-              //                 ),
-              //                 Align(
-              //                     alignment: Alignment(1, -5),
-              //                     child:
-              //                         svg.SvgPicture.asset("assets/topStar.svg")),
-              //               ],
-              //             ),
-              //           ),
-              //         ),
-              //       ],
-              //     ),
-              //   ],
-              // ),
+            ///Top Lock Circle
+            // Column(
+            //   children: [
+            //     Align(
+            //         alignment: Alignment(0.1, 0),
+            //         child: svg.SvgPicture.asset("assets/stage.svg")),
+            //     SizedBox(
+            //       height: 40,
+            //     ),
+            //     Stack(
+            //       alignment: Alignment(0.3, -1.5),
+            //       children: [
+            //         ///Top Border Curved Line
+            //
+            //         Align(
+            //             alignment: Alignment(-0.5, -0.2),
+            //             child: svg.SvgPicture.asset(
+            //                 "assets/bottom/topDotted.svg")),
+            //
+            //         Align(
+            //           alignment: Alignment(0.3, -0.6),
+            //           child: SizedBox(
+            //             width: 100,
+            //             height: 80,
+            //             child: Stack(
+            //               children: [
+            //                 Container(
+            //                   height: 70,
+            //                   width: 70,
+            //                   decoration: BoxDecoration(
+            //                       shape: BoxShape.circle,
+            //                       color: DynamicColors.buttonSecondaryColor),
+            //                   child: Container(
+            //                     margin: EdgeInsets.only(
+            //                         top: 1, bottom: 2, right: 3),
+            //                     decoration: BoxDecoration(
+            //                         shape: BoxShape.circle,
+            //                         color: DynamicColors.buttonColor,
+            //                         image: DecorationImage(fit: BoxFit.cover,
+            //                             image: Svg("assets/lock.svg"))),
+            //                   ),
+            //                 ),
+            //                 Align(
+            //                     alignment: Alignment(1, -5),
+            //                     child:
+            //                         svg.SvgPicture.asset("assets/topStar.svg")),
+            //               ],
+            //             ),
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //   ],
+            // ),
 
-              SizedBox(
-                  width: Utils.width(context) > 410
-                      ? 410
-                      : Utils.width(context) < 410 && Utils.width(context) > 390
-                      ? 400
-                      : 410,
-                  child: Center(child: OceansList())),
-            ],
-          ),
+            SizedBox(
+                width: Utils.width(context) > 410
+                    ? 410
+                    : Utils.width(context) < 410 && Utils.width(context) > 390
+                    ? 400
+                    : 410,
+                child: Center(child: OceansList())),
+          ],
         ),
       );
     });

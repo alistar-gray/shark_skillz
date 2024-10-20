@@ -12,6 +12,8 @@ import 'package:sharkSkills/dashboard/view/achievementProgress.dart';
 import 'package:sharkSkills/dashboard/view/allOceans.dart';
 import 'package:sharkSkills/dashboard/view/courses.dart';
 import 'package:sharkSkills/dashboard/view/dashboard.dart';
+import 'package:sharkSkills/dashboard/view/guideClass.dart';
+import 'package:sharkSkills/dashboard/view/guideDetails.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/beforeQuizStart.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/completeQuest.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/questQuiz.dart';
@@ -73,6 +75,8 @@ class AppPages {
     ///Quest
     // GetPage(name: _Paths.questQA, page: () => QuestQA()),
     GetPage(name: _Paths.completeQuest, page: () => CompleteQuest()),
+    GetPage(name: _Paths.guideClass, page: () => GuideClass()),
+    GetPage(name: _Paths.guideDetails, page: () => GuideDetails()),
     GetPage(name: _Paths.quizStart, page: () => QuizStart()),
     GetPage(name: _Paths.questQuiz, page: () => QuestQuiz()),
     GetPage(name: _Paths.beforeQuizStart, page: () => BeforeQuizStart()),

@@ -189,7 +189,8 @@ class _QuestQuizState extends State<QuestQuiz> {
                               )),
                           Flexible(
                               flex: 8,
-                              child: Obx(() {
+                              child:controller.questionsModel!.questions!
+                                  .isEmpty?SizedBox.shrink(): Obx(() {
                                 print(
                                     "page index is ${1 / (6 - (pageIndex.value + 1))}");
                                 return LinearProgressIndicator(

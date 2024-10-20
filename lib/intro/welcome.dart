@@ -54,7 +54,7 @@ class Welcome extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(10),
                                   color: DynamicColors.buttonColor
                               ),
-                              child: Text("Welcome to Shark Skillz, learn grow and have fun",
+                              child: Text("Welcome to SharkSkillz, learn grow and have fun",
                                 textAlign: TextAlign.center,
                                 style: skranjiRegular(
                                     color: DynamicColors.buttonSecondaryColor, fontSize: 15),),

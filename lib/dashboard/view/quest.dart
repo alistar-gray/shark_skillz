@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
+import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/customPaint.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
@@ -228,18 +229,31 @@ class Quest extends StatelessWidget {
                           text: "Start",
                           isLong: true,
                           onTap: () {
-                            if (data.isActive == true) {
-                              Get.toNamed(
-                                Routes.questQuiz,
-                                arguments: {
-                                  "id": data.id,
-                                  "oceanId": data.oceanId,
-                                  "level": data.level,
-                                  "time": data.time,
-                                  "type": "quest",
-                                },
-                              );
-                            }
+
+                            alertCustomMethod(context,
+
+                                titleText:
+                                "It cost 10 shark coins to enter a quest but you do earn 20 shark coins if you get more than 8/10.Are you sure you want to proceed?",
+                                buttonText: "Yes",
+                                buttonText2: "No", click: () {
+                                  Get.back();
+                                  if (data.isActive == true) {
+                                    Get.toNamed(
+                                      Routes.questQuiz,
+                                      arguments: {
+                                        "id": data.id,
+                                        "oceanId": data.oceanId,
+                                        "level": data.level,
+                                        "time": data.time,
+                                        "type": "quest",
+                                      },
+                                    );
+                                  }
+                                }, click2: () {
+                                  Get.back();
+                                }, theme: DynamicColors.primaryColor);
+
+
                           },
                           padding: EdgeInsets.symmetric(
                               vertical: 12, horizontal: 40),
