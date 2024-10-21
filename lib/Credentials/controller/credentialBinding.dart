@@ -7,3 +7,4 @@ class CredentialBinding implements Bindings {
     Get.lazyPut<CredentialController>(() => CredentialController());
   }
 }
+   

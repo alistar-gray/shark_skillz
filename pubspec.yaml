@@ -82,11 +82,11 @@ dependencies:
   flutter_native_splash: ^2.4.1
   flutter_html: ^3.0.0-beta.2
   country_picker:
-    path: ../shark_skills/plugins/flutter_country_picker
+    path: ../SHARK_SKILLZ/plugins/flutter_country_picker
   otp_text_field:
-    path: ../shark_skills/plugins/OTPTextField
+    path: ../SHARK_SKILLZ/plugins/OTPTextField
   bottom_bar_matu:
-    path: ../shark_skills/plugins/bottom_bar_matu
+    path: ../SHARK_SKILLZ/plugins/bottom_bar_matu
 
 dependency_overrides:
   intl: ^0.19.0
