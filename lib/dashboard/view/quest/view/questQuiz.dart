@@ -15,7 +15,7 @@ import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
 
 class QuestQuiz extends StatefulWidget {
-    QuestQuiz({
+  QuestQuiz({
     super.key,
   });
 
@@ -39,7 +39,6 @@ class _QuestQuizState extends State<QuestQuiz> {
       CarouselSliderController();
 
   void startTimer() {
-
     _timer = Timer.periodic(Duration(seconds: 1), (timer) {
       _counter.value--;
       count++;
@@ -56,8 +55,9 @@ class _QuestQuizState extends State<QuestQuiz> {
   @override
   void initState() {
     controller.questionsModel = null;
-    controller.questQA(oceanId,level,type);
-    Future.delayed(Duration(seconds: 2),(){
+    controller.questQA(oceanId, level, type, questId);
+
+    Future.delayed(Duration(seconds: 2), () {
       startTimer();
     });
     super.initState();
@@ -157,17 +157,44 @@ class _QuestQuizState extends State<QuestQuiz> {
           child: Scaffold(
             backgroundColor: Colors.transparent,
             body: GetBuilder<DashboardController>(
-            //     initState: (a) {
-            //   controller.coinsDetect(controller.stagesModel!.data![0].stageId!,
-            //       controller.stagesModel!.data![0].oceanId!);
-            // },
+                //     initState: (a) {
+                //   controller.coinsDetect(controller.stagesModel!.data![0].stageId!,
+                //       controller.stagesModel!.data![0].oceanId!);
+                // },
                 builder: (controller) {
               if (controller.questionsModel == null) {
                 return Center(
                   child: LoaderClass(),
                 );
               }
-
+              if (controller.questionsModel!.questions!.isEmpty) {
+                return Column(
+                  children: [
+                    SizedBox(height: 40),
+                    Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: Row(mainAxisSize: MainAxisSize.max, children: [
+                          Flexible(
+                              flex: 2,
+                              child: IconButton(
+                                icon: Icon(Icons.close),
+                                color: Colors.white,
+                                onPressed: () {
+                                  Get.back();
+                                },
+                              )),
+                        ])),
+                    Spacer(),
+                    Text(
+                      "No questions found",
+                      style: TextStyle(color: Colors.white, fontSize: 22),
+                    ),
+                    Spacer(
+                      flex: 2,
+                    ),
+                  ],
+                );
+              }
               return SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,24 +211,28 @@ class _QuestQuizState extends State<QuestQuiz> {
                                 icon: Icon(Icons.close),
                                 color: Colors.white,
                                 onPressed: () {
-                                 Get.back();
+                                  Get.back();
                                 },
                               )),
                           Flexible(
                               flex: 8,
-                              child: Obx(() {
-                                print(
-                                    "page index is ${1 / (6 - (pageIndex.value + 1))}");
-                                return LinearProgressIndicator(
-                                  value: (pageIndex.value) *
-                                      (1 /
-                                          controller.questionsModel!.questions!
-                                              .length),
-                                  color: DynamicColors.buttonSecondaryColor,
-                                  minHeight: 25,
-                                  borderRadius: BorderRadius.circular(15),
-                                );
-                              }))
+                              child: controller
+                                      .questionsModel!.questions!.isEmpty
+                                  ? SizedBox.shrink()
+                                  : Obx(() {
+                                      print(
+                                          "page index is ${1 / (6 - (pageIndex.value + 1))}");
+                                      return LinearProgressIndicator(
+                                        value: (pageIndex.value) *
+                                            (1 /
+                                                controller.questionsModel!
+                                                    .questions!.length),
+                                        color:
+                                            DynamicColors.buttonSecondaryColor,
+                                        minHeight: 25,
+                                        borderRadius: BorderRadius.circular(15),
+                                      );
+                                    }))
                         ],
                       ),
                     ),
@@ -213,10 +244,44 @@ class _QuestQuizState extends State<QuestQuiz> {
                             int pageViewIndex) {
                           Question questions =
                               controller.questionsModel!.questions![index];
+
+                          // controller.update();
+                          // controller.remainingQuestions =
+                          //     controller.totalQuestions;
+                          // RxInt remainingQuestions =
+                          //     controller.questionsModel!.questions!.length.obs;
+
                           return Scaffold(
                             backgroundColor: Colors.transparent,
                             body: Column(
                               children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10, vertical: 10),
+                                  child: Row(
+                                    children: [
+                                      // Obx(() {
+                                      //   return
+                                      CustomContainer(
+                                        width: 80,
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 5, vertical: 7),
+                                          child: Center(
+                                            child: Text(
+                                              "${controller.remainingQuestions.toString()} / ${controller.totalQuestions.toString()}",
+                                              style: skranjiRegular(
+                                                  fontSize: 16,
+                                                  color: DynamicColors
+                                                      .buttonSecondaryColor),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      // })
+                                    ],
+                                  ),
+                                ),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 10),
@@ -233,27 +298,28 @@ class _QuestQuizState extends State<QuestQuiz> {
                                                 style: skranjiRegular(
                                                     fontSize: 16),
                                               )),
-                                          Expanded(
-                                              flex: 2,
-                                              child: CustomContainer(
-                                                child: Padding(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 5,
-                                                      vertical: 7),
-                                                  child: Center(
-                                                    child: Obx(() {
-                                                      return Text(
-                                                        timerText(),
-                                                        style: skranjiRegular(
-                                                            fontSize: 16,
-                                                            color: DynamicColors
-                                                                .buttonSecondaryColor),
-                                                      );
-                                                    }),
+                                          if (type == "challenge")
+                                            Expanded(
+                                                flex: 2,
+                                                child: CustomContainer(
+                                                  child: Padding(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                        horizontal: 5,
+                                                        vertical: 7),
+                                                    child: Center(
+                                                      child: Obx(() {
+                                                        return Text(
+                                                          timerText(),
+                                                          style: skranjiRegular(
+                                                              fontSize: 16,
+                                                              color: DynamicColors
+                                                                  .buttonSecondaryColor),
+                                                        );
+                                                      }),
+                                                    ),
                                                   ),
-                                                ),
-                                              ))
+                                                ))
                                         ],
                                       ),
                                       SizedBox(
@@ -296,13 +362,13 @@ class _QuestQuizState extends State<QuestQuiz> {
                                               questId);
                                           answerId = null;
                                           questionId = null;
-                                            Get.offNamed(Routes.completeQuest, arguments: {
-                                              "id": questId,
-                                              "oceanId": oceanId,
-                                              "timeText":timeText,
-                                              "type":type,
-                                            });
-
+                                          Get.offNamed(Routes.completeQuest,
+                                              arguments: {
+                                                "id": questId,
+                                                "oceanId": oceanId,
+                                                "timeText": timeText,
+                                                "type": type,
+                                              });
                                         } else {
                                           controller.pageController.nextPage(
                                               duration:
@@ -328,10 +394,12 @@ class _QuestQuizState extends State<QuestQuiz> {
                                               questionId!,
                                               type,
                                               questId);
+
                                           answerId = null;
                                           questionId = null;
                                           lessonId = null;
                                           carouselIndex = carouselIndex + 1;
+                                          controller.nextQuestion();
                                           carouselController.nextPage();
                                         } else {
                                           BotToast.showText(

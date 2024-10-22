@@ -30,8 +30,10 @@ import 'package:dio/dio.dart' as form;
 import 'package:http_parser/http_parser.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 
-
 class DashboardController extends GetxController {
+  int totalQuestions = 0;
+  int remainingQuestions = 0;
+
   RxInt indexed = 0.obs;
   DashboardData dashboardData = DashboardData();
   PageController pageController = PageController();
@@ -67,6 +69,18 @@ class DashboardController extends GetxController {
     super.onInit();
   }
 
+  void initializeQuestions(int questions) {
+    totalQuestions = questions;
+    remainingQuestions = totalQuestions;
+  }
+
+  void nextQuestion() {
+    if (remainingQuestions > 0) {
+      remainingQuestions--;
+
+      update();
+    }
+  }
 
   ///InAppPurchase
 
@@ -83,6 +97,7 @@ class DashboardController extends GetxController {
     "1000_coins",
     "1250_coins",
   ];
+
   ///In APP Purchase
 
   Future<void> initStoreInfo() async {
@@ -100,8 +115,8 @@ class DashboardController extends GetxController {
     }
 
     final ProductDetailsResponse productDetailResponse =
-    await inAppPurchase.queryProductDetails(_kProductIds.toSet());
-     if (productDetailResponse.error != null) {
+        await inAppPurchase.queryProductDetails(_kProductIds.toSet());
+    if (productDetailResponse.error != null) {
       products = productDetailResponse.productDetails;
       purchases = <PurchaseDetails>[];
 
@@ -119,7 +134,8 @@ class DashboardController extends GetxController {
     print(products);
   }
 
-  StreamSubscription<List<PurchaseDetails>> getInAppPurchaseStatus(int? badgeId) {
+  StreamSubscription<List<PurchaseDetails>> getInAppPurchaseStatus(
+      int? badgeId) {
     final Stream<List<PurchaseDetails>> purchaseUpdated =
         inAppPurchase.purchaseStream;
     inApp = purchaseUpdated.listen((List<PurchaseDetails> purchaseDetailsList) {
@@ -132,9 +148,9 @@ class DashboardController extends GetxController {
     });
     return inApp;
   }
+
   Future<void> listenToPurchaseUpdated(
       List<PurchaseDetails> purchaseDetailsList, int? badgeId) async {
-
     for (final PurchaseDetails purchaseDetails in purchaseDetailsList) {
       if (purchaseDetails.status == PurchaseStatus.pending) {
         // await inAppPurchase.completePurchase(purchaseDetails);
@@ -146,7 +162,7 @@ class DashboardController extends GetxController {
         if (purchaseDetails.status == PurchaseStatus.error) {
           handleError(purchaseDetails.error!);
         } else if (purchaseDetails.status == PurchaseStatus.purchased) {
-          final bool valid =  await _verifyPurchase(purchaseDetails, badgeId);
+          final bool valid = await _verifyPurchase(purchaseDetails, badgeId);
           if (valid) {
             unawaited(deliverProduct(purchaseDetails));
           } else {
@@ -155,8 +171,7 @@ class DashboardController extends GetxController {
           }
           break;
         } else {
-
-          BotToast. showText(text: "Error buying an item");
+          BotToast.showText(text: "Error buying an item");
           break;
         }
 
@@ -169,16 +184,17 @@ class DashboardController extends GetxController {
     }
   }
 
-  deleteAccount()async{
+  deleteAccount() async {
     final response = await dashboardData.deleteAccount();
-    if(response.statusCode == 200){
+    if (response.statusCode == 200) {
       Api.singleton.sp.erase();
       BotToast.showText(text: "Account deleted Successfully");
       Get.offAllNamed(Routes.selectionScreen);
     }
   }
 
-  Future<bool> _verifyPurchase(PurchaseDetails purchaseDetails, int? badgeId) async{
+  Future<bool> _verifyPurchase(
+      PurchaseDetails purchaseDetails, int? badgeId) async {
     if (purchaseDetails.status == PurchaseStatus.purchased) {
       if (badgeId != null) {
         buyPackage(badgeId);
@@ -188,14 +204,10 @@ class DashboardController extends GetxController {
     return Future<bool>.value(true);
   }
 
-
-  void _handleInvalidPurchase(PurchaseDetails purchaseDetails) async{
-  }
+  void _handleInvalidPurchase(PurchaseDetails purchaseDetails) async {}
 
   Future<void> deliverProduct(PurchaseDetails purchaseDetails) async {
-
-      purchases.add(purchaseDetails);
-
+    purchases.add(purchaseDetails);
   }
 
   void handleError(IAPError error) {
@@ -204,7 +216,7 @@ class DashboardController extends GetxController {
 
   buyPackage(productId) async {
     final response = await dashboardData.buyPackage(productId);
-    if(response.statusCode == 200){
+    if (response.statusCode == 200) {
       getTransactionHistory();
       getUserDetails();
       BotToast.showText(text: "Coins Purchased Successfully");
@@ -213,22 +225,24 @@ class DashboardController extends GetxController {
     update();
   }
 
-
   ///InAppPurchase
-
 
   getAllOceans({bool noUpdate = false}) async {
     oceansModel = await dashboardData.getTopicOceans();
     oceansModel!.data!.sort((a, b) => a.updatedAt!.compareTo(b.updatedAt!));
     if (noUpdate == false) {
       if (oceansModel!.data!.every((e) => e.isSelected!.value == false)) {
-        selectOceanStage(oceansModel!.data!.first.id!,isProgressShow:true,);
+        selectOceanStage(
+          oceansModel!.data!.first.id!,
+          isProgressShow: true,
+        );
         getAllOceans(noUpdate: true);
       } else {
         selectOceanStage(
             oceansModel!.data!
                 .singleWhere((e) => e.isSelected!.value == true)
-                .id!,isProgressShow:true,
+                .id!,
+            isProgressShow: true,
             noUpdate: true);
       }
     }
@@ -265,11 +279,16 @@ class DashboardController extends GetxController {
     update();
   }
 
-  selectOceanStage(int oceanId, {bool noUpdate = false,isProgressShow=true,}) async {
+  selectOceanStage(
+    int oceanId, {
+    bool noUpdate = false,
+    isProgressShow = true,
+  }) async {
     getChallenges(oceanId);
     getQuest(oceanId);
     getLeaderBoard(oceanId);
-    final response = await dashboardData.selectOceanStage(oceanId,isProgressShow:isProgressShow);
+    final response = await dashboardData.selectOceanStage(oceanId,
+        isProgressShow: isProgressShow);
     if (response.statusCode == 200) {
       getAllOceans(noUpdate: true);
       // if (noUpdate == false) {
@@ -309,6 +328,7 @@ class DashboardController extends GetxController {
     transactionHistoryModel = await dashboardData.getTransactionHistory();
     update();
   }
+
   getQuest(oceanId) async {
     questModel = await dashboardData.getQuest(oceanId);
     if (questModel!.data!.data!.isNotEmpty) {
@@ -329,7 +349,7 @@ class DashboardController extends GetxController {
           }
         }
         int index =
-        questModel!.data!.data!.lastIndexWhere((e) => e.isActive == true);
+            questModel!.data!.data!.lastIndexWhere((e) => e.isActive == true);
         if (index != -1) {
           if (questModel!.data!.data!.length > index + 1) {
             questModel!.data!.data![index + 1].isNextStage = true;
@@ -362,21 +382,18 @@ class DashboardController extends GetxController {
     return await dashboardData.completeLesson(oceanId, lessonId, stageId);
   }
 
-
   Future<CompleteChallengeModel> completeQuest(
     int oceanId,
     int questId,
     int time,
     String type,
   ) async {
-    if(type == "quest"){
-      return await dashboardData.completeQuest(oceanId, questId,time);
-    }else{
-      return await dashboardData.completeChallenge(oceanId, questId,time);
-
+    if (type == "quest") {
+      return await dashboardData.completeQuest(oceanId, questId, time);
+    } else {
+      return await dashboardData.completeChallenge(oceanId, questId, time);
     }
   }
-
 
   Future<form.Response> questAddQuestionAnswer(
     int oceanId,
@@ -385,11 +402,11 @@ class DashboardController extends GetxController {
     String type,
     int questId,
   ) async {
-    return await dashboardData.questAddQuestionAnswer(oceanId, lessonId, stageId,type,questId);
+    return await dashboardData.questAddQuestionAnswer(
+        oceanId, lessonId, stageId, type, questId);
   }
 
   List<StagesModelData> stageData = [];
-
 
   getAllStages(int stageId, int oceanId) async {
     stageData.clear();
@@ -406,23 +423,29 @@ class DashboardController extends GetxController {
   }
 
   QuestionsModel? questionsModel;
-  questQA(int oceanId,String level,String type) async {
-    questionsModel = await dashboardData.questQA(oceanId, level,type);
+  questQA(int oceanId, String level, String type, int questId) async {
+    questionsModel = await dashboardData.questQA(oceanId, level, type, questId);
+    if (questionsModel != null) {
+      if (questionsModel!.questions!.isNotEmpty) {
+        int totalQuestions = questionsModel!.questions!.length;
+        initializeQuestions(totalQuestions);
+      }
+    }
     update();
   }
 
   BadgesModel? badgesModel;
   bool wait = false;
   getBadges({fullUrl}) async {
-    if(fullUrl == null){
+    if (fullUrl == null) {
       badgesModel = await dashboardData.getBadges(fullUrl: fullUrl);
-    }else{
+    } else {
       final model = await dashboardData.getBadges(fullUrl: fullUrl);
       badgesModel!.data!.data!.addAll(model.data!.data!);
       badgesModel!.data!.nextPageUrl = model.data!.nextPageUrl;
       wait = false;
     }
-    Future.delayed(Duration(seconds: 2),(){
+    Future.delayed(Duration(seconds: 2), () {
       wait = false;
     });
 
@@ -430,9 +453,8 @@ class DashboardController extends GetxController {
   }
 
   Future<SingleBadgeModel> getSingleBadge(int id) async {
-     return await dashboardData.getSingleBadge(id);
+    return await dashboardData.getSingleBadge(id);
   }
-
 
   CoinsModel? coinsModel;
   getCoinsData() async {
@@ -440,7 +462,6 @@ class DashboardController extends GetxController {
 
     update();
   }
-
 
   getUserDetails() async {
     final user = await dashboardData.getUserDetails();

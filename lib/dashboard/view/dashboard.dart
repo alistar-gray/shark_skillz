@@ -14,24 +14,44 @@ import 'package:sharkSkills/dashboard/view/profile.dart';
 import 'package:sharkSkills/dashboard/view/quest.dart';
 import 'package:sharkSkills/dashboard/view/wallet.dart';
 
-class Dashboard extends StatelessWidget {
+class Dashboard extends StatefulWidget {
   Dashboard({super.key});
 
+  @override
+  State<Dashboard> createState() => _DashboardState();
+}
+
+class _DashboardState extends State<Dashboard> {
   DashboardController controller = Get.find();
+
   RxInt index = 0.obs;
+
+  @override
+  void initState() {
+    super.initState();
+    // Api.singleton.sp.write("isOceanDialog", false);
+    if (Api.singleton.sp.read("guest") == false &&
+            Api.singleton.sp.read("isOceanDialog") == null ||
+        Api.singleton.sp.read("isOceanDialog") == false) {
+      Future.delayed(Duration(seconds: 2), () {
+        Api.singleton.sp.write("isOceanDialog", true);
+        dashboardAlert(context, isOcean: true);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
       return Container(
-      height: Utils.height(context),
-      width: Utils.width(context),
-      decoration: BoxDecoration(
-          image: index.value != 0
-              ? null
-              : DecorationImage(
-                  fit: BoxFit.cover,
-                  image: AssetImage("assets/gifs/background.gif"))),
+        height: Utils.height(context),
+        width: Utils.width(context),
+        decoration: BoxDecoration(
+            image: index.value != 0
+                ? null
+                : DecorationImage(
+                    fit: BoxFit.cover,
+                    image: AssetImage("assets/gifs/background.gif"))),
         child: Scaffold(
           backgroundColor: Colors.transparent,
           bottomNavigationBar: Obx(() {
@@ -39,7 +59,7 @@ class Dashboard extends StatelessWidget {
               color: DynamicColors.buttonColor,
               child: SafeArea(
                 child: BottomBarBubble(
-                  height: kBottomNavigationBarHeight+20,
+                  height: kBottomNavigationBarHeight + 20,
                   selectedIndex: index.value,
                   backgroundColor: DynamicColors.buttonColor,
                   items: [
@@ -88,15 +108,65 @@ class Dashboard extends StatelessWidget {
                             ? "assets/bottom/profileGold.svg"
                             : "assets/bottom/profile.svg"),
                         label: 'Profile',
-
                         labelTextStyle: skranjiRegular(
                             fontSize: 12,
                             color: index.value == 4
                                 ? DynamicColors.buttonSecondaryColor
                                 : DynamicColors.whiteColor)),
                   ],
-
                   onSelect: (i) {
+                    if (i == 0) {
+                      if (Api.singleton.sp.read("guest") == false &&
+                              Api.singleton.sp.read("isOceanDialog") == null ||
+                          Api.singleton.sp.read("isOceanDialog") == false) {
+                        Api.singleton.sp.write("isOceanDialog", true);
+                        dashboardAlert(context, isOcean: true);
+                      }
+                    } else if (i == 1) {
+                      // Api.singleton.sp.write("isChallengeDialog", false);
+                      if (Api.singleton.sp.read("guest") == false &&
+                              Api.singleton.sp.read("isChallengeDialog") ==
+                                  null ||
+                          Api.singleton.sp.read("isChallengeDialog") == false) {
+                        Api.singleton.sp.write("isChallengeDialog", true);
+                        welcomeAlert(context, onTap: () {
+                          Get.back();
+                        },
+                            title: challengeStringTitle,
+                            description: challengeStringDescription,
+                            buttonText: "Yes",
+                            isButton: true);
+                      }
+                    } else if (i == 2) {
+                      // Api.singleton.sp.write("isQuestDialog", false);
+                      if (Api.singleton.sp.read("guest") == false &&
+                              Api.singleton.sp.read("isQuestDialog") == null ||
+                          Api.singleton.sp.read("isQuestDialog") == false) {
+                        Api.singleton.sp.write("isQuestDialog", true);
+                        welcomeAlert(context, onTap: () {
+                          Get.back();
+                        },
+                            backIcon: true,
+                            title: questStringTitle,
+                            description: questStringDescription,
+                            isButton: false);
+                      }
+                    } else if (i == 3) {
+                      // Api.singleton.sp.write("isWalletDialog", false);
+                      if (Api.singleton.sp.read("guest") == false &&
+                              Api.singleton.sp.read("isWalletDialog") == null ||
+                          Api.singleton.sp.read("isWalletDialog") == false) {
+                        Api.singleton.sp.write("isWalletDialog", true);
+                        welcomeAlert(context, onTap: () {
+                          Get.back();
+                        },
+                            backIcon: true,
+                            title: walletStringTitle,
+                            description: walletStringDescription,
+                            isButton: false);
+                      }
+                    }
+
                     if (i != 0) {
                       if (Api.singleton.sp.read("guest") == true) {
                         notAvailableFeature(context, onTap: () {
@@ -105,13 +175,11 @@ class Dashboard extends StatelessWidget {
                         });
                       }
                     }
-                    if(i == 3){
+                    if (i == 3) {
                       controller.getCoinsData();
                       controller.getTransactionHistory();
-
                     }
-                      index.value = i;
-
+                    index.value = i;
                   },
                 ),
               ),

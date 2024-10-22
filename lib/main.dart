@@ -88,7 +88,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     // Api.singleton.sp.erase();
     return GetMaterialApp(
-      title: 'Shark Skillz',
+      title: 'SharkSkillz',
 
       theme: ThemeData(
         /// This is the theme of your application.

@@ -86,7 +86,6 @@ class DashboardData {
     }
   }
 
-
   Future<Response> dailyLogin() async {
     final response = await Api.singleton.post(
       {},
@@ -98,7 +97,6 @@ class DashboardData {
       throw Exception(response.statusMessage);
     }
   }
-
 
   Future<Response> deleteAccount() async {
     final response = await Api.singleton.post(
@@ -112,13 +110,23 @@ class DashboardData {
     }
   }
 
-  Future<QuestionsModel> questQA(int oceanId, String level, String type) async {
+  Future<QuestionsModel> questQA(
+      int oceanId, String level, String type, int questId) async {
+    Map challengeData = {
+      "ocean_id": oceanId,
+      "level": level,
+      "type": type,
+      "challenge_id": questId
+    };
+    Map questData = {
+      "ocean_id": oceanId,
+      "level": level,
+      "type": type,
+      "quest_id": questId
+    };
     final response = await Api.singleton.post(
-      {
-        "ocean_id": oceanId,
-        "level": level,
-        "type": type,
-      },
+      type == "challenge" ? challengeData : questData,
+      // {"ocean_id": oceanId, "level": level, "type": type, "quest_id": questId},
       'question-answers-quest',
       isProgressShow: true,
     );
@@ -152,9 +160,7 @@ class DashboardData {
   }
 
   Future<BadgesModel> getBadges({fullUrl}) async {
-    final response = await Api.singleton.get(
-      "get-badges",fullUrl:fullUrl
-    );
+    final response = await Api.singleton.get("get-badges", fullUrl: fullUrl);
     if (response.statusCode == 200) {
       return BadgesModel.fromJson(response.data);
     } else {
