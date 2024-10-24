@@ -30,6 +30,8 @@ import 'package:dio/dio.dart' as form;
 import 'package:http_parser/http_parser.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 
+import '../model/miniQuestModel.dart';
+
 class DashboardController extends GetxController {
   int totalQuestions = 0;
   int remainingQuestions = 0;
@@ -50,6 +52,7 @@ class DashboardController extends GetxController {
   OceansModel? oceansModel;
   OceanStagesModel? oceansStagesModel;
   StagesModel? stagesModel;
+  MiniQuizModel? miniQuizModel;
   CompleteQuizModel? oceanCompletedModel;
   UserDetails? userDetails;
   Rx<XFile?> file = XFile(dummyProfile).obs;
@@ -315,6 +318,12 @@ class DashboardController extends GetxController {
         oceanId, answerId, questionId, lessonId, stageId);
   }
 
+  addQuestionAnswerMiniQuiz(int oceanId, int answerId, int questionId,
+      int miniQuizId, int stageId) async {
+    await dashboardData.addQuestionAnswerMiniQuiz(
+        oceanId, answerId, questionId, miniQuizId, stageId);
+  }
+
   ChallengesModel? challengesModel;
   ChallengesModel? questModel;
 
@@ -374,6 +383,15 @@ class DashboardController extends GetxController {
     selectOceanStage(oceanId);
   }
 
+  isCompleteMiniQuiz(int stageId, int oceanId, int miniQuizId,
+      {int? time}) async {
+    oceanCompletedModel = await dashboardData
+        .isCompleteMiniQuiz(stageId, oceanId, miniQuizId, time: time);
+    update();
+    getUserDetails();
+    selectOceanStage(oceanId);
+  }
+
   Future<form.Response> completeLesson(
     int oceanId,
     int lessonId,
@@ -406,14 +424,23 @@ class DashboardController extends GetxController {
         oceanId, lessonId, stageId, type, questId);
   }
 
-  List<StagesModelData> stageData = [];
+  // List<StagesModelData> stageData = [];
 
   getAllStages(int stageId, int oceanId) async {
-    stageData.clear();
+    // stageData.clear();
     stagesModel = await dashboardData.getAllStages(stageId, oceanId);
-    final d = await dashboardData.getAllStages(stageId, oceanId);
-    stageData = d.data!;
-    stagesModel!.data!.removeWhere((e) => e.isLessonComplete != null);
+    // final d = await dashboardData.getAllStages(stageId, oceanId);
+    // stageData = d.data!;
+    // stagesModel!.data!.removeWhere((e) => e.isLessonComplete != null);
+    update();
+  }
+
+  getMiniQuiz(int stageId, int oceanId) async {
+    miniQuizModel = await dashboardData.getMiniQuiz(stageId, oceanId);
+    print(miniQuizModel);
+    // final d = await dashboardData.getAllStages(stageId, oceanId);
+    // stageData = d.data!;
+    // stagesModel!.data!.removeWhere((e) => e.isLessonComplete != null);
     update();
   }
 
@@ -433,6 +460,19 @@ class DashboardController extends GetxController {
     }
     update();
   }
+
+  // miniQuestQA(int oceanId, int stageId) async {
+  //   Question? questionsModel;
+  //   questionsModel = await dashboardData.miniQuestQA(oceanId, stageId);
+  //   miniQuizModel!.data!.question = questionsModel;
+  //   // if (questionsModel != null) {
+  //   //   if (questionsModel!.questions!.isNotEmpty) {
+  //   //     int totalQuestions = questionsModel!.questions!.length;
+  //   //     initializeQuestions(totalQuestions);
+  //   //   }
+  //   // }
+  //   update();
+  // }
 
   BadgesModel? badgesModel;
   bool wait = false;

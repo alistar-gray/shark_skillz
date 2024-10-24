@@ -13,9 +13,12 @@ import 'package:get_storage/get_storage.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'Url.dart';
 
-const String profileOne = "https://firebasestorage.googleapis.com/v0/b/sharkskills-d4736.appspot.com/o/1stProfile.jpeg?alt=media&token=83e88a97-4a4c-4bcc-8ed3-f35a9300fcd3";
-const String profileTwo = "https://firebasestorage.googleapis.com/v0/b/sharkskills-d4736.appspot.com/o/2ndProfile.jpeg?alt=media&token=f5d81ed7-37f6-41cc-9c25-19e3cc0d2624";
-const String profileThree = "https://firebasestorage.googleapis.com/v0/b/sharkskills-d4736.appspot.com/o/3rdProfile.jpeg?alt=media&token=b4b2fe68-913d-45e5-8d51-eec1caae5e0b";
+const String profileOne =
+    "https://firebasestorage.googleapis.com/v0/b/sharkskills-d4736.appspot.com/o/1stProfile.jpeg?alt=media&token=83e88a97-4a4c-4bcc-8ed3-f35a9300fcd3";
+const String profileTwo =
+    "https://firebasestorage.googleapis.com/v0/b/sharkskills-d4736.appspot.com/o/2ndProfile.jpeg?alt=media&token=f5d81ed7-37f6-41cc-9c25-19e3cc0d2624";
+const String profileThree =
+    "https://firebasestorage.googleapis.com/v0/b/sharkskills-d4736.appspot.com/o/3rdProfile.jpeg?alt=media&token=b4b2fe68-913d-45e5-8d51-eec1caae5e0b";
 
 final String baseUrl = Environment().config.baseUrl;
 final String apiUrl = Environment().config.apiUrl;
@@ -84,20 +87,22 @@ class Api {
     print('Api Get, url $url');
     dio.options.headers['Authorization'] = "Bearer ${sp.read('token')}";
 
-      try {
-        final response = await dio.get(fullUrl ?? apiUrl + url,
-            queryParameters: queryParameters,options: Options(
+    try {
+      final response = await dio.get(
+        fullUrl ?? apiUrl + url,
+        queryParameters: queryParameters,
+        options: Options(
           headers: {
-          Headers.acceptHeader: "application/json",
+            Headers.acceptHeader: "application/json",
           },
-        ),);
-        return response;
-      } on SocketException {
-        BotToast.showText(text: 'No Internet connection');
-      } on DioException catch (e) {
-        return returnResponse(e.response!);
-      }
-
+        ),
+      );
+      return response;
+    } on SocketException {
+      BotToast.showText(text: 'No Internet connection');
+    } on DioException catch (e) {
+      return returnResponse(e.response!);
+    }
   }
 
   Future<dynamic> delete(formData, String url, {isProgressShow = false}) async {
@@ -197,7 +202,7 @@ class Api {
             : null,
       );
 
-        BotToast.closeAllLoading();
+      BotToast.closeAllLoading();
 
       return response;
     } on DioException catch (e) {
@@ -209,7 +214,7 @@ class Api {
       if (e.type == DioExceptionType.connectionError) {
         BotToast.showText(text: 'No Internet connection');
       }
-      return returnResponse(e.response,firstTime:firstTime);
+      return returnResponse(e.response, firstTime: firstTime);
     } on SocketException catch (e) {
       BotToast.closeAllLoading();
       print("error $e");
@@ -288,10 +293,9 @@ class Api {
       print("error $e");
     }
   }
-  Future<dynamic> videoPost(formData, url,
-      {int? rand,
-        fullUrl}) async {
-      // showLoading();
+
+  Future<dynamic> videoPost(formData, url, {int? rand, fullUrl}) async {
+    // showLoading();
 
     // if(fullUrl != null){
     //   if (fullUrl.contains("http://18.223.229.217/api/")) {
@@ -300,30 +304,25 @@ class Api {
     //   }
     // }
     Dio dio = Dio();
-      dio.options.headers['Authorization'] = "Bearer ${sp.read('token')}";
-
+    dio.options.headers['Authorization'] = "Bearer ${sp.read('token')}";
 
     try {
-      dynamic response = await dio.post(
-        fullUrl ?? apiUrl + url,
-        data: formData,
-        options:  Options(
-          headers: {
-            Headers.acceptHeader: "application/json",
-          },
-          contentType: 'multipart/form-data',
-        ),
-        onSendProgress: (int sent, int total) {
-          onProgress(true, rand, total, sent, fullUrl);
-        }
-      );
+      dynamic response = await dio.post(fullUrl ?? apiUrl + url,
+          data: formData,
+          options: Options(
+            headers: {
+              Headers.acceptHeader: "application/json",
+            },
+            contentType: 'multipart/form-data',
+          ), onSendProgress: (int sent, int total) {
+        onProgress(true, rand, total, sent, fullUrl);
+      });
 
       // BotToast.closeAllLoading();
 
       return response;
     } on DioException catch (e) {
-        // BotToast.closeAllLoading();
-
+      // BotToast.closeAllLoading();
 
       if (e.type == DioExceptionType.connectionError) {
         BotToast.showText(text: 'No Internet connection');
@@ -333,7 +332,9 @@ class Api {
       print("error $e");
     }
   }
-  onProgress(video, rand, total, sent, fullUrl, {inboxId, fromChat = false, fromVideo = false}) {
+
+  onProgress(video, rand, total, sent, fullUrl,
+      {inboxId, fromChat = false, fromVideo = false}) {
     progress.value = (sent / total);
 
     // if (progress.value == 1.0) {
@@ -399,7 +400,7 @@ class Api {
     );
   }
 
-  dynamic returnResponse(Response? response,{bool firstTime = false}) {
+  dynamic returnResponse(Response? response, {bool firstTime = false}) {
     BotToast.closeAllLoading();
     if (response != null) {
       switch (response.statusCode) {
@@ -408,21 +409,21 @@ class Api {
           print(responseJson);
           return responseJson;
         case 400:
-          if(response.data["message"] is List){
+          if (response.data["message"] is List) {
             BotToast.showText(text: response.data["message"][0].toString());
-          }else{
+          } else {
             BotToast.showText(text: response.data["message"].toString());
           }
 
           return response;
         case 401:
-          if(firstTime == false){
+          if (firstTime == false) {
             Api.singleton.sp.erase();
             Api.singleton.sp.write("isIntro", true);
             Api.singleton.sp.write("guest", false);
             getx.Get.offAllNamed(Routes.selectionScreen);
             BotToast.showText(text: "Your session has been expired");
-          }else{
+          } else {
             BotToast.showText(text: response.data["message"].toString());
           }
 

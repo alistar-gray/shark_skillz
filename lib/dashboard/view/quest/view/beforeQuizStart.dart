@@ -23,8 +23,7 @@ class _BeforeQuizStartState extends State<BeforeQuizStart> {
   @override
   void initState() {
     super.initState();
-    controller.getAllStages(id,oceanId);
-
+    controller.getAllStages(id, oceanId);
   }
 
   @override
@@ -42,7 +41,9 @@ class _BeforeQuizStartState extends State<BeforeQuizStart> {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             children: [
-              SizedBox(height: kToolbarHeight,),
+              SizedBox(
+                height: kToolbarHeight,
+              ),
               Image.asset(
                 "assets/gifs/highFive.gif",
                 height: Utils.height(context) / 3,
@@ -57,8 +58,13 @@ class _BeforeQuizStartState extends State<BeforeQuizStart> {
                 buttonGradientColor1: DynamicColors.buttonPrimaryColor,
                 buttonGradientColor2: DynamicColors.buttonSecondaryColor,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 12),
-                  child: Text("It cost 10 coins to unlock the stage.\n Let’s learn some SharkSkillz",style: josefRegular(color: DynamicColors.buttonColor),textAlign: TextAlign.center,),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  child: Text(
+                    "It cost 10 coins to unlock the stage.\n Let’s learn some SharkSkillz",
+                    style: josefRegular(color: DynamicColors.buttonColor),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
               Spacer(),
@@ -67,7 +73,12 @@ class _BeforeQuizStartState extends State<BeforeQuizStart> {
                 isLong: true,
                 onTap: () {
                   // if(controller.stageData.any((e)=>e.isLessonComplete != null)){
-                    Get.offNamed(Routes.quizStart);
+                  // if (controller.stagesModel!.data!.isEmpty) {
+                  //   controller.getMiniQuiz(id, oceanId);
+                  //   Get.offNamed(Routes.miniQuizStart);
+                  // } else {
+                  Get.offNamed(Routes.quizStart);
+                  // }
                   // }else{
                   //   Alert(
                   //     onWillPopActive: true,
@@ -91,7 +102,7 @@ class _BeforeQuizStartState extends State<BeforeQuizStart> {
                   //                 },
                   //                 padding: EdgeInsets.symmetric(vertical: 12, horizontal: 30),
                   //                 borderColor: Colors.transparent,
-                   //                 borderRadius: BorderRadius.circular(10),
+                  //                 borderRadius: BorderRadius.circular(10),
                   //                 child: Text("Cancel",style: skranjiBold(
                   //                     color: DynamicColors.black,
                   //                     fontSize: 15),),
@@ -135,8 +146,6 @@ class _BeforeQuizStartState extends State<BeforeQuizStart> {
                   //
                   //   ).show();
                   // }
-
-
                 },
                 padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
                 borderColor: Colors.transparent,

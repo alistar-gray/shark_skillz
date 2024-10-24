@@ -15,6 +15,7 @@ import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 import 'package:sharkSkills/dashboard/model/packagesModel.dart';
 import 'package:sharkSkills/dashboard/model/singleBadgeModel.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
+import 'package:sharkSkills/dashboard/model/miniQuestModel.dart';
 import 'package:sharkSkills/dashboard/model/transactionHistoryModel.dart';
 
 class DashboardData {
@@ -69,6 +70,18 @@ class DashboardData {
     }, 'lessons', isProgressShow: true);
     if (response.statusCode == 200) {
       return StagesModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+  Future<MiniQuizModel> getMiniQuiz(int stageId, int oceanId) async {
+    final response = await Api.singleton.post({
+      "ocean_id": oceanId,
+      "stage_id": stageId,
+    }, 'mini-quiz', isProgressShow: true);
+    if (response.statusCode == 200) {
+      return MiniQuizModel.fromJson(response.data);
     } else {
       throw Exception(response.statusMessage);
     }
@@ -132,6 +145,28 @@ class DashboardData {
     );
     if (response.statusCode == 200) {
       return QuestionsModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+  Future<Question> miniQuestQA(
+    int oceanId,
+    int stageId,
+  ) async {
+    Map data = {
+      "ocean_id": oceanId,
+      "stage_id": stageId,
+    };
+
+    final response = await Api.singleton.post(
+      data,
+      // {"ocean_id": oceanId, "level": level, "type": type, "quest_id": questId},
+      'question-answers',
+      isProgressShow: true,
+    );
+    if (response.statusCode == 200) {
+      return Question.fromJson(response.data["data"]);
     } else {
       throw Exception(response.statusMessage);
     }
@@ -317,6 +352,25 @@ class DashboardData {
     }
   }
 
+  Future<CompleteQuizModel> isCompleteMiniQuiz(
+      int stageId, int oceanId, int miniQuizId,
+      {int? time}) async {
+    final response = await Api.singleton.post(
+      {
+        "ocean_id": oceanId,
+        "stage_id": stageId,
+        "mini_quiz_id": miniQuizId,
+        if (time != 0) "time": time,
+      },
+      'is-complete-mini-quiz',
+    );
+    if (response.statusCode == 200) {
+      return CompleteQuizModel.fromJson(response.data);
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
   Future<Response> addQuestionAnswer(int oceanId, int answerId, int questionId,
       int lessonId, int stageId) async {
     final response = await Api.singleton.post(
@@ -328,6 +382,25 @@ class DashboardData {
         "stage_id": stageId,
       },
       'add-question-answers',
+    );
+    if (response.statusCode == 200) {
+      return response;
+    } else {
+      throw Exception(response.statusMessage);
+    }
+  }
+
+  Future<Response> addQuestionAnswerMiniQuiz(int oceanId, int answerId,
+      int questionId, int miniQuizId, int stageId) async {
+    final response = await Api.singleton.post(
+      {
+        "ocean_id": oceanId,
+        "answer_id": answerId,
+        "question_id": questionId,
+        "mini_quiz_id": miniQuizId,
+        "stage_id": stageId,
+      },
+      'add-question-answers-mini-quiz',
     );
     if (response.statusCode == 200) {
       return response;

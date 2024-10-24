@@ -197,9 +197,7 @@ class OceansList extends StatelessWidget {
           int j = (i - 1) + (i + 1);
           int index = i == 0 ? 0 : j;
           int jIndex = index + 1;
-          print("index is $index");
-          print("jIndex is $jIndex");
-          // print("ocean is ${(controller.oceansStagesModel!.data!.length / 2).toDouble().ceil()}");
+
           return Column(
             children: [
               Stack(

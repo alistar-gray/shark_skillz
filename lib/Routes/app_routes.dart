@@ -10,7 +10,6 @@ abstract class Routes {
   static const heardAbout = _Paths.heardAbout;
   static const topicLearning = _Paths.topicLearning;
 
-
   ///Credentials
   static const signUpScreen = _Paths.signUpScreen;
   static const selectionScreen = _Paths.selectionScreen;
@@ -31,11 +30,11 @@ abstract class Routes {
   static const questQA = _Paths.questQA;
   static const completeQuest = _Paths.completeQuest;
   static const quizStart = _Paths.quizStart;
+  static const miniQuizStart = _Paths.miniQuizStart;
   static const guideDetails = _Paths.guideDetails;
   static const questQuiz = _Paths.questQuiz;
   static const beforeQuizStart = _Paths.beforeQuizStart;
   static const guideClass = _Paths.guideClass;
-
 }
 
 abstract class _Paths {
@@ -68,7 +67,7 @@ abstract class _Paths {
   static const guideClass = '/guideClass';
   static const guideDetails = '/guideDetails';
   static const quizStart = '/quizStart';
+  static const miniQuizStart = '/miniQuizStart';
   static const questQuiz = '/questQuiz';
   static const beforeQuizStart = '/beforeQuizStart';
-
 }

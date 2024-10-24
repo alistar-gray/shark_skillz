@@ -13,21 +13,26 @@ import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/view/ocean.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
 
-
 class QuizStart extends StatelessWidget {
   QuizStart({super.key});
 
-  DashboardController controller = Get.find();
-
+  // DashboardController controller = Get.find();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
-
       body: GetBuilder<DashboardController>(builder: (controller) {
         if (controller.stagesModel == null) {
           return Center(
             child: LoaderClass(),
+          );
+        }
+        if (controller.stagesModel!.data!.isEmpty) {
+          return Center(
+            child: Text(
+              "No data",
+              style: TextStyle(color: Colors.white),
+            ),
           );
         }
         return PageView.builder(
@@ -36,11 +41,10 @@ class QuizStart extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             physics: NeverScrollableScrollPhysics(),
             itemBuilder: (context, index) {
-              return QuizLesson(stage: controller.stagesModel!.data![index],index:index);
+              return QuizLesson(
+                  stage: controller.stagesModel!.data![index], index: index);
             });
       }),
-
-
     );
   }
 }
@@ -55,24 +59,18 @@ class QuizLesson extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<DashboardController>(
-        initState: (crtl){
-      controller.indexed.value = controller.stagesModel!.data![0].isLessonComplete == null
-          ? 0
-          : 1;
-    },
-
-        builder: (controller)
-    {
-
+    return GetBuilder<DashboardController>(initState: (crtl) {
+      controller.indexed.value = 0;
+      // controller.stagesModel!.data![0].isLessonComplete == null ? 0 :
+      // 1;
+    }, builder: (controller) {
       return IndexedStack(
         index: controller.indexed.value,
-
         children: [
-          QuizLessonData(stage: stage,),
-          QuestQA(id: stage.stageId!,
-              stage: stage,
-              index: index)
+          QuizLessonData(
+            stage: stage,
+          ),
+          QuestQA(id: stage.stageId!, stage: stage, index: index)
         ],
       );
     });
@@ -87,22 +85,21 @@ class QuizLessonData extends StatelessWidget {
   DashboardController controller = Get.find();
   @override
   Widget build(BuildContext context) {
-    return
-      Container(height: Utils.height(context),
+    return Container(
+      height: Utils.height(context),
       width: Utils.width(context),
       decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [
-              DynamicColors.secondaryColorLight,
-              DynamicColors.primaryColor,
-            ],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          )),
+        colors: [
+          DynamicColors.secondaryColorLight,
+          DynamicColors.primaryColor,
+        ],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      )),
       child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: AppBar(
-
             leadingWidth: 50,
             leading: Padding(
               padding: const EdgeInsets.only(left: 10, bottom: 5, top: 5),
@@ -113,9 +110,10 @@ class QuizLessonData extends StatelessWidget {
             elevation: 20,
             actions: [
               CoinWidget(),
-              SizedBox(width: 10,)
+              SizedBox(
+                width: 10,
+              )
             ],
-
           ),
           body: GetBuilder<DashboardController>(builder: (controller) {
             if (controller.stagesModel == null) {
@@ -133,42 +131,69 @@ class QuizLessonData extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(height: 20,),
-                        Text(stage.name!, style: josefRegular(),),
-                        SizedBox(height: 10,),
+                        SizedBox(
+                          height: 20,
+                        ),
                         Text(
-                          stage.ocean!.name!, style: josefRegular(),),
-                        SizedBox(height: 30,),
+                          stage.name!,
+                          style: josefRegular(),
+                        ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        Text(
+                          stage.ocean!.name!,
+                          style: josefRegular(),
+                        ),
+                        SizedBox(
+                          height: 30,
+                        ),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             SvgPicture.asset("assets/businessSkills.svg"),
-                            SizedBox(width: 10,),
+                            SizedBox(
+                              width: 10,
+                            ),
                             Padding(
                               padding: const EdgeInsets.only(top: 2),
                               child: Text(
-                                "Business Skills", style: josefRegular(),),
+                                "Business Skills",
+                                style: josefRegular(),
+                              ),
                             ),
-                            SizedBox(width: 20,),
+                            SizedBox(
+                              width: 20,
+                            ),
                             SvgPicture.asset("assets/businessQuestion.svg"),
-                            SizedBox(width: 10,),
+                            SizedBox(
+                              width: 10,
+                            ),
                             Padding(
                               padding: const EdgeInsets.only(top: 2),
-                              child: Text("${stage.questions!.length} Question",
-                                style: josefRegular(),),
+                              child: Text(
+                                "${stage.questions!.length} Question",
+                                style: josefRegular(),
+                              ),
                             ),
                           ],
                         ),
-                        SizedBox(height: 20,),
+                        SizedBox(
+                          height: 20,
+                        ),
                         Row(
                           children: [
                             SvgPicture.asset("assets/whiteWatch.svg"),
-                            SizedBox(width: 10,),
+                            SizedBox(
+                              width: 10,
+                            ),
                             Padding(
                               padding: const EdgeInsets.only(top: 2),
-                              child: Text("5 minutes", style: josefRegular(),),
+                              child: Text(
+                                "5 minutes",
+                                style: josefRegular(),
+                              ),
                             ),
-
                           ],
                         ),
                       ],
@@ -180,26 +205,32 @@ class QuizLessonData extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(height: 20,),
+                        SizedBox(
+                          height: 20,
+                        ),
                         Html(
                           data: stage.description,
-
                           style: {
-                            "p":Style(
+                            "p": Style(
                               // fontWeight: FontWeight.w400,
-                              fontSize:FontSize.medium,
+                              fontSize: FontSize.medium,
                               fontFamily: "josefRegular",
-                              color: DynamicColors.whiteColor, ),
+                              color: DynamicColors.whiteColor,
+                            ),
                           },
                         ),
-                        SizedBox(height: 20,),
+                        SizedBox(
+                          height: 20,
+                        ),
                         Image.asset("assets/gifs/rotation.gif"),
-                        SizedBox(height: 30,),
+                        SizedBox(
+                          height: 30,
+                        ),
                         CustomButton(
                           text: "Start",
                           isLong: true,
                           onTap: () {
-                            controller.indexed.value =1;
+                            controller.indexed.value = 1;
                             controller.update();
                           },
                           padding: EdgeInsets.symmetric(
@@ -210,15 +241,16 @@ class QuizLessonData extends StatelessWidget {
                               color: DynamicColors.buttonSecondaryColor,
                               fontSize: 15),
                         ),
-                        SizedBox(height: 30,),
+                        SizedBox(
+                          height: 30,
+                        ),
                       ],
                     ),
                   )
                 ],
               ),
             );
-          })
-      ),
+          })),
     );
   }
 }

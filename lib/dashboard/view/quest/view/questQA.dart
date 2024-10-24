@@ -16,10 +16,11 @@ import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/intro/model/topicsModel.dart';
 
 class QuestQA extends StatefulWidget {
-  QuestQA({super.key,
-  required this.id,
-  required this.stage,
-  required this.index,
+  QuestQA({
+    super.key,
+    required this.id,
+    required this.stage,
+    required this.index,
   });
 
   final int id;
@@ -36,7 +37,8 @@ class _QuestQAState extends State<QuestQA> {
 
   final RxInt _counter = 0.obs;
   Timer? _timer;
-  final CarouselSliderController carouselController = CarouselSliderController();
+  final CarouselSliderController carouselController =
+      CarouselSliderController();
 
   void startTimer() {
     _timer = Timer.periodic(Duration(seconds: 1), (timer) {
@@ -58,16 +60,18 @@ class _QuestQAState extends State<QuestQA> {
     // startTimer();
   }
 
-  showAlert(){
+  showAlert() {
     Alert(
       onWillPopActive: true,
       context: context,
-      title: "Your coins will be lost if you go back without answering question!! Do you still want to go back?",
+      title:
+          "Your coins will be lost if you go back without answering question!! Do you still want to go back?",
       closeIcon: SizedBox.shrink(),
-
       content: Column(
         children: [
-          SizedBox(height: 20,),
+          SizedBox(
+            height: 20,
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Row(
@@ -76,29 +80,29 @@ class _QuestQAState extends State<QuestQA> {
                   color: DynamicColors.accentColor,
                   buttonSecondaryColor: DynamicColors.accentColor,
                   buttonPrimaryColor: DynamicColors.accentColor,
-                  onTap: (){
+                  onTap: () {
                     Get.back();
                   },
                   padding: EdgeInsets.symmetric(vertical: 12, horizontal: 30),
                   borderColor: Colors.transparent,
                   borderRadius: BorderRadius.circular(10),
-                  child: Text("Cancel",style: skranjiBold(
-                      color: DynamicColors.black,
-                      fontSize: 15),),
-
-
+                  child: Text(
+                    "Cancel",
+                    style:
+                        skranjiBold(color: DynamicColors.black, fontSize: 15),
+                  ),
                 ),
-                SizedBox(width: 10,),
+                SizedBox(
+                  width: 10,
+                ),
                 CustomButton(
                   text: "Go Back",
                   isLong: true,
                   onTap: () {
                     Get.offNamedUntil(Routes.dashboard,
                         ModalRoute.withName(Routes.dashboard));
-                    controller.getAllStages(widget.id,widget.stage.oceanId!);
+                    controller.getAllStages(widget.id, widget.stage.oceanId!);
                     Get.back();
-
-
                   },
                   padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
                   borderColor: Colors.transparent,
@@ -111,19 +115,15 @@ class _QuestQAState extends State<QuestQA> {
           ),
         ],
       ),
-
       style: AlertStyle(
-          titleStyle: josefRegular( color: Colors.black, fontWeight: FontWeight.w200),
+          titleStyle:
+              josefRegular(color: Colors.black, fontWeight: FontWeight.w200),
           backgroundColor: DynamicColors.whiteColor,
-
           animationDuration: Duration(milliseconds: 400),
           animationType: AnimationType.fromTop,
           alertAlignment: Alignment.center,
           isButtonVisible: false,
-
-          isOverlayTapDismiss: false
-      ),
-
+          isOverlayTapDismiss: false),
     ).show();
   }
 
@@ -136,7 +136,7 @@ class _QuestQAState extends State<QuestQA> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (_,value){
+      onPopInvokedWithResult: (_, value) {
         showAlert();
       },
       child: Container(
@@ -153,12 +153,10 @@ class _QuestQAState extends State<QuestQA> {
           )),
           child: Scaffold(
             backgroundColor: Colors.transparent,
-            body: GetBuilder<DashboardController>(
-                initState: (a){
-                  controller.coinsDetect(controller.stagesModel!.data![0].stageId!,controller.stagesModel!.data![0].oceanId!);
-                },
-
-                builder: (controller) {
+            body: GetBuilder<DashboardController>(initState: (a) {
+              controller.coinsDetect(controller.stagesModel!.data![0].stageId!,
+                  controller.stagesModel!.data![0].oceanId!);
+            }, builder: (controller) {
               if (controller.stagesModel == null) {
                 return Center(
                   child: LoaderClass(),
@@ -190,7 +188,8 @@ class _QuestQAState extends State<QuestQA> {
                                 print(
                                     "page index is ${1 / (6 - (pageIndex.value + 1))}");
                                 return LinearProgressIndicator(
-                                  value: (pageIndex.value) * (1 / widget.stage.questions!.length),
+                                  value: (pageIndex.value) *
+                                      (1 / widget.stage.questions!.length),
                                   color: DynamicColors.buttonSecondaryColor,
                                   minHeight: 25,
                                   borderRadius: BorderRadius.circular(15),
@@ -202,21 +201,20 @@ class _QuestQAState extends State<QuestQA> {
                     SizedBox(height: 20),
                     CarouselSlider.builder(
                         carouselController: carouselController,
-                        itemCount:
-                            widget.stage.questions!.length,
-                        itemBuilder:
-                            (BuildContext context, int index, int pageViewIndex) {
-                          Question questions =
-                          widget.stage.questions![index];
+                        itemCount: widget.stage.questions!.length,
+                        itemBuilder: (BuildContext context, int index,
+                            int pageViewIndex) {
+                          Question questions = widget.stage.questions![index];
                           return Scaffold(
                             backgroundColor: Colors.transparent,
                             body: Column(
                               children: [
                                 Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(horizontal: 10),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Row(
                                         children: [
@@ -224,12 +222,10 @@ class _QuestQAState extends State<QuestQA> {
                                               flex: 7,
                                               child: Text(
                                                 questions.question!,
-                                                style:
-                                                    skranjiRegular(fontSize: 16),
+                                                style: skranjiRegular(
+                                                    fontSize: 16),
                                               )),
-                                          Expanded(
-                                              flex: 2,
-                                              child: Container()
+                                          Expanded(flex: 2, child: Container()
 
                                               // CustomContainer(
                                               //   child: Padding(
@@ -253,90 +249,116 @@ class _QuestQAState extends State<QuestQA> {
                                               //   ),
                                               // )
 
-                                          )
+                                              )
                                         ],
                                       ),
                                       SizedBox(
                                         height: 20,
                                       ),
                                       QuestionAnswerList(
-                                        questions: questions,
-                                        lessonId:widget.stage.id!,
-                                          onTap:(oId,aId,qId,lId){
+                                          questions: questions,
+                                          lessonId: widget.stage.id!,
+                                          onTap: (oId, aId, qId, lId) {
                                             oceanId = oId;
                                             answerId = aId;
                                             questionId = qId;
                                             lessonId = lId;
-                                          }
-
-                                      ),
+                                          }),
                                     ],
                                   ),
                                 ),
                                 Spacer(),
                                 Padding(
-                                  padding:
-                                  const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 10, horizontal: 20),
                                   child: CustomContainer(
                                     onTap: () {
                                       if (pageIndex.value >=
                                           widget.stage.questions!.length - 1) {
-
                                         ///TODO
                                         _timer?.cancel();
                                         int timeText = _counter.value;
 
-                                        if(widget.index >= controller.stagesModel!.data!.length -1 ){
+                                        if (widget.index >=
+                                            controller
+                                                    .stagesModel!.data!.length -
+                                                1) {
                                           controller.addQuestionAnswer(
-                                              oceanId!, answerId!, questionId!,lessonId!,widget.stage.stageId!);
+                                              oceanId!,
+                                              answerId!,
+                                              questionId!,
+                                              lessonId!,
+                                              widget.stage.stageId!);
                                           oceanId = null;
                                           answerId = null;
                                           questionId = null;
                                           lessonId = null;
-                                          controller.completeLesson(widget.stage.oceanId!,widget.stage.id!,widget.stage.stageId!).then((v){
-                                         controller.getUserDetails();
-                                            Get.offNamed(Routes.completeQuest, arguments: {
-                                              "id": widget.stage.id,
-                                              "timeText":timeText
-                                            });
+                                          controller
+                                              .completeLesson(
+                                                  widget.stage.oceanId!,
+                                                  widget.stage.id!,
+                                                  widget.stage.stageId!)
+                                              .then((v) {
+                                            controller.getUserDetails();
+                                            controller.getMiniQuiz(
+                                                widget.stage.stageId!,
+                                                widget.stage.oceanId!);
+                                            Get.offNamed(
+                                              Routes.miniQuizStart,
+                                              // arguments: {
+                                              //   "id": widget.stage.id,
+                                              //   "timeText": timeText
+                                              // }
+                                            );
+                                            // Get.offNamed(Routes.completeQuest,
+                                            //     arguments: {
+                                            //       "id": widget.stage.id,
+                                            //       "timeText": timeText
+                                            //     });
                                           });
-
-                                        }else{
+                                        } else {
                                           controller.pageController.nextPage(
-                                              duration: Duration(milliseconds: 10),
+                                              duration:
+                                                  Duration(milliseconds: 10),
                                               curve: Curves.linear);
                                           controller.addQuestionAnswer(
-                                              oceanId!, answerId!, questionId!,lessonId!,widget.stage.stageId!);
+                                              oceanId!,
+                                              answerId!,
+                                              questionId!,
+                                              lessonId!,
+                                              widget.stage.stageId!);
                                           oceanId = null;
                                           answerId = null;
                                           questionId = null;
                                           lessonId = null;
-                                          controller.completeLesson(widget.stage.oceanId!,widget.stage.id!,widget.stage.stageId!);
+                                          controller.completeLesson(
+                                              widget.stage.oceanId!,
+                                              widget.stage.id!,
+                                              widget.stage.stageId!);
 
                                           controller.indexed.value = 0;
+
                                           ///Todo
                                         }
-
-
-
-
-
-                                      }else{
-                                        if(answerId != null){
+                                      } else {
+                                        if (answerId != null) {
                                           controller.addQuestionAnswer(
-                                              oceanId!, answerId!, questionId!,lessonId!,widget.stage.stageId!);
+                                              oceanId!,
+                                              answerId!,
+                                              questionId!,
+                                              lessonId!,
+                                              widget.stage.stageId!);
                                           oceanId = null;
                                           answerId = null;
                                           questionId = null;
                                           lessonId = null;
                                           carouselIndex = carouselIndex + 1;
                                           carouselController.nextPage();
-                                        }else{
-                                          BotToast.showText(text: "Please select any answer");
+                                        } else {
+                                          BotToast.showText(
+                                              text: "Please select any answer");
                                         }
                                       }
-
-
                                     },
                                     width: Utils.width(context),
                                     child: Padding(
@@ -347,7 +369,8 @@ class _QuestQAState extends State<QuestQA> {
                                           "Continue",
                                           style: skranjiRegular(
                                               fontSize: 16,
-                                              color: DynamicColors.buttonSecondaryColor),
+                                              color: DynamicColors
+                                                  .buttonSecondaryColor),
                                         ),
                                       ),
                                     ),
@@ -367,7 +390,8 @@ class _QuestQAState extends State<QuestQA> {
                           reverse: false,
                           autoPlay: false,
                           autoPlayInterval: Duration(seconds: 3),
-                          autoPlayAnimationDuration: Duration(milliseconds: 800),
+                          autoPlayAnimationDuration:
+                              Duration(milliseconds: 800),
                           autoPlayCurve: Curves.fastOutSlowIn,
                           enlargeCenterPage: false,
                           scrollPhysics: NeverScrollableScrollPhysics(),
@@ -388,15 +412,19 @@ class _QuestQAState extends State<QuestQA> {
 }
 
 class QuestionAnswerList extends StatelessWidget {
-  QuestionAnswerList({super.key, required this.questions,required this.onTap, this.lessonId,});
+  QuestionAnswerList({
+    super.key,
+    required this.questions,
+    required this.onTap,
+    this.lessonId,
+  });
   final Question questions;
   final int? lessonId;
-  final Function(int a,int b,int c,int d) onTap;
+  final Function(int a, int b, int c, int d) onTap;
   DashboardController controller = Get.find();
   questionTextColor(value) {
     switch (value) {
       case "correct":
-
         return DynamicColors.buttonSecondaryColor;
 
       default:
@@ -407,7 +435,6 @@ class QuestionAnswerList extends StatelessWidget {
   questionPrimaryColor(value) {
     switch (value) {
       case "correct":
-
         return DynamicColors.buttonPrimaryColor;
 
       default:
@@ -418,7 +445,6 @@ class QuestionAnswerList extends StatelessWidget {
   questionSecondaryColor(value) {
     switch (value) {
       case "correct":
-
         return DynamicColors.buttonSecondaryColor;
 
       default:
@@ -429,7 +455,6 @@ class QuestionAnswerList extends StatelessWidget {
   questionColor(value) {
     switch (value) {
       case "correct":
-
         return DynamicColors.buttonColor;
 
       default:
@@ -452,25 +477,21 @@ class QuestionAnswerList extends StatelessWidget {
             child: Obx(() {
               return CustomContainer(
                 onTap: () {
-                  for(int i =0; i < questions.answers!.length;i++){
-
-                  questions.answers![i].isQuestionTrue!.value = "check";
+                  for (int i = 0; i < questions.answers!.length; i++) {
+                    questions.answers![i].isQuestionTrue!.value = "check";
                   }
 
                   answer.isQuestionTrue!.value = "correct";
-                  if(lessonId != null){
+                  if (lessonId != null) {
                     onTap.call(questions.oceanId!, answer.id!,
                         answer.questionId!, lessonId!);
-                  }else{
-
-                  }
+                  } else {}
                 },
-                buttonSecondaryColor: questionPrimaryColor(
-                    answer.isQuestionTrue!.value),
-                buttonPrimaryColor: questionSecondaryColor(
-                    answer.isQuestionTrue!.value),
-                color: questionColor(
-                    answer.isQuestionTrue!.value),
+                buttonSecondaryColor:
+                    questionPrimaryColor(answer.isQuestionTrue!.value),
+                buttonPrimaryColor:
+                    questionSecondaryColor(answer.isQuestionTrue!.value),
+                color: questionColor(answer.isQuestionTrue!.value),
                 child: Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
@@ -478,8 +499,7 @@ class QuestionAnswerList extends StatelessWidget {
                     answer.answer!,
                     style: skranjiRegular(
                       fontSize: 16,
-                      color: questionTextColor(
-                          answer.isQuestionTrue!.value),
+                      color: questionTextColor(answer.isQuestionTrue!.value),
                     ),
                   ),
                 ),

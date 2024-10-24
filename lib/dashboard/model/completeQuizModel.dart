@@ -4,13 +4,15 @@
 
 import 'dart:convert';
 
-CompleteQuizModel completeQuizModelFromJson(String str) => CompleteQuizModel.fromJson(json.decode(str));
+CompleteQuizModel completeQuizModelFromJson(String str) =>
+    CompleteQuizModel.fromJson(json.decode(str));
 
-String completeQuizModelToJson(CompleteQuizModel data) => json.encode(data.toJson());
+String completeQuizModelToJson(CompleteQuizModel data) =>
+    json.encode(data.toJson());
 
 class CompleteQuizModel {
   bool? status;
-  CompleteQuizData?   data;
+  CompleteQuizData? data;
   String? message;
 
   CompleteQuizModel({
@@ -19,17 +21,20 @@ class CompleteQuizModel {
     this.message,
   });
 
-  factory CompleteQuizModel.fromJson(Map<String, dynamic> json) => CompleteQuizModel(
-    status: json["status"],
-    data: json["data"] == null ? null : CompleteQuizData.fromJson(json["data"]),
-    message: json["message"],
-  );
+  factory CompleteQuizModel.fromJson(Map<String, dynamic> json) =>
+      CompleteQuizModel(
+        status: json["status"],
+        data: json["data"] == null
+            ? null
+            : CompleteQuizData.fromJson(json["data"]),
+        message: json["message"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "data": data?.toJson(),
-    "message": message,
-  };
+        "status": status,
+        "data": data?.toJson(),
+        "message": message,
+      };
 }
 
 class CompleteQuizData {
@@ -63,35 +68,44 @@ class CompleteQuizData {
     this.stage,
   });
 
-  factory CompleteQuizData.fromJson(Map<String, dynamic> json) => CompleteQuizData(
-    id: json["id"],
-    userId: json["user_id"],
-    startDateTime: json["start_date_time"] == null ? null : DateTime.parse(json["start_date_time"]),
-    endDateTime: json["end_date_time"] == null ? null : DateTime.parse(json["end_date_time"]),
-    stars: json["stars"]?.toString(),
-    accuracy: json["accuracy"]?.toString(),
-    time: json["time"]?.toString(),
-    spendCoins: json["spend_coins"],
-    oceanId: json["ocean_id"],
-    stageId: json["stage_id"],
-    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-    updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
-    stage: json["stage"],
-  );
+  factory CompleteQuizData.fromJson(Map<String, dynamic> json) =>
+      CompleteQuizData(
+        id: json["id"],
+        userId: json["user_id"],
+        startDateTime: json["start_date_time"] == null
+            ? null
+            : DateTime.parse(json["start_date_time"]),
+        endDateTime: json["end_date_time"] == null
+            ? null
+            : DateTime.parse(json["end_date_time"]),
+        stars: json["stars"]?.toString(),
+        accuracy: json["accuracy"] == null ? "0" : json["accuracy"]?.toString(),
+        time: json["time"]?.toString(),
+        spendCoins: json["spend_coins"],
+        oceanId: json["ocean_id"],
+        stageId: json["stage_id"],
+        createdAt: json["created_at"] == null
+            ? null
+            : DateTime.parse(json["created_at"]),
+        updatedAt: json["updated_at"] == null
+            ? null
+            : DateTime.parse(json["updated_at"]),
+        stage: json["stage"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "user_id": userId,
-    "start_date_time": startDateTime?.toIso8601String(),
-    "end_date_time": endDateTime?.toIso8601String(),
-    "stars": stars,
-    "accuracy": accuracy,
-    "time": time,
-    "spend_coins": spendCoins,
-    "ocean_id": oceanId,
-    "stage_id": stageId,
-    "created_at": createdAt?.toIso8601String(),
-    "updated_at": updatedAt?.toIso8601String(),
-    "stage": stage,
-  };
+        "id": id,
+        "user_id": userId,
+        "start_date_time": startDateTime?.toIso8601String(),
+        "end_date_time": endDateTime?.toIso8601String(),
+        "stars": stars,
+        "accuracy": accuracy,
+        "time": time,
+        "spend_coins": spendCoins,
+        "ocean_id": oceanId,
+        "stage_id": stageId,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "stage": stage,
+      };
 }

@@ -33,8 +33,10 @@ class _CompleteQuestState extends State<CompleteQuest> {
     // TODO: implement initState
     super.initState();
     if (type == null) {
-      controller.isCompleteQuiz(controller.stagesModel!.data![0].stageId!,
-          controller.stagesModel!.data![0].oceanId!,
+      controller.isCompleteMiniQuiz(
+          controller.miniQuizModel!.data!.stageId!,
+          controller.miniQuizModel!.data!.oceanId!,
+          controller.miniQuizModel!.data!.id!,
           time: timeText);
     } else {
       getModel();
@@ -148,7 +150,7 @@ class _CompleteQuestState extends State<CompleteQuest> {
               // double.parse(controller.oceanCompletedModel!.data!.accuracy!) < 80
               //     ? "Quest Failed"
               //     :
-              "${controller.stagesModel!.data![0].name} completed",
+              "${controller.miniQuizModel!.data!.name} completed",
               style: josefRegular(fontSize: 16),
             ),
             SizedBox(
