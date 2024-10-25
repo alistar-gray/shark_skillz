@@ -17,6 +17,8 @@ import 'package:sharkSkills/dashboard/model/badgesModel.dart';
 import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 import 'package:sharkSkills/intro/iconsModel.dart';
 
+import '../../Components/Network/API.dart';
+
 class Profile extends StatelessWidget {
   Profile({super.key});
 
@@ -92,6 +94,79 @@ class Profile extends StatelessWidget {
           style: skranjiRegular(color: DynamicColors.whiteColor),
         ),
         centerTitle: true,
+        leading:
+            //  Align(
+            //         alignment: Alignment.centerLeft,
+            //         child:
+            Padding(
+          padding: const EdgeInsets.only(left: 10, top: 10),
+          child: GestureDetector(
+              onTap: () {
+                alertButtonMethod(context,
+                    titleText: "Would you like to review the functional guide?",
+                    theme: Colors.black,
+                    childrenData: [
+                      SizedBox(
+                        height: 20,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Row(
+                          children: [
+                            CustomContainer(
+                              color: DynamicColors.accentColor,
+                              buttonSecondaryColor: DynamicColors.accentColor,
+                              buttonPrimaryColor: DynamicColors.accentColor,
+                              onTap: () {
+                                Get.back();
+                              },
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 12, horizontal: 30),
+                              borderColor: Colors.transparent,
+                              borderRadius: BorderRadius.circular(10),
+                              child: Text(
+                                "Back",
+                                style: skranjiBold(
+                                    color: DynamicColors.black, fontSize: 15),
+                              ),
+                            ),
+                            Spacer(),
+                            CustomButton(
+                              text: "Yes",
+                              isLong: true,
+                              onTap: () {
+                                Api.singleton.sp.write("isOceanDialog", false);
+                                Api.singleton.sp
+                                    .write("isChallengeDialog", false);
+                                Api.singleton.sp.write("isQuestDialog", false);
+                                Api.singleton.sp.write("isWalletDialog", false);
+
+                                Get.back();
+                              },
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 12, horizontal: 30),
+                              borderColor: Colors.transparent,
+                              borderRadius: BorderRadius.circular(10),
+                              style: skranjiBold(
+                                  color: DynamicColors.buttonSecondaryColor,
+                                  fontSize: 15),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ]);
+                // Get.toNamed(Routes.guideClass);
+              },
+              child: Container(
+                height: 0,
+                width: 0,
+                child: svg.SvgPicture.asset(
+                  "assets/book.svg",
+                  width: 0,
+                ),
+              )),
+          // )
+        ),
         actions: [
           GestureDetector(
               onTap: () {
@@ -244,14 +319,25 @@ class Profile extends StatelessWidget {
               SizedBox(
                 height: 10,
               ),
-                if(controller.userDetails != null)
+              if (controller.userDetails != null)
                 SizedBox(
                   width: Utils.width(context),
                   height: Utils.height(context) / 4.5,
                   child: Row(
                     children: [
-                      Expanded(child: streakWidget(context,"assets/achievement/ach2.svg",controller.userDetails!.totalCoins.toString(),"Coins")),
-                      Expanded(child: streakWidget(context,"assets/achievement/fireAch.svg",controller.userDetails!.dailyStreakCount.toString(),"Daily Streak")),
+                      Expanded(
+                          child: streakWidget(
+                              context,
+                              "assets/achievement/ach2.svg",
+                              controller.userDetails!.totalCoins.toString(),
+                              "Coins")),
+                      Expanded(
+                          child: streakWidget(
+                              context,
+                              "assets/achievement/fireAch.svg",
+                              controller.userDetails!.dailyStreakCount
+                                  .toString(),
+                              "Daily Streak")),
                     ],
                   ),
                 ),
@@ -483,7 +569,8 @@ class Profile extends StatelessWidget {
       ),
     );
   }
-  Widget streakWidget(context,image,value,title){
+
+  Widget streakWidget(context, image, value, title) {
     return Padding(
       padding: const EdgeInsets.only(right: 10),
       child: CustomContainer(
@@ -505,18 +592,15 @@ class Profile extends StatelessWidget {
               height: 10,
             ),
             Text(
-              value
-                  .toString(),
-              style: josefRegular(
-                  fontSize: 16, color: Colors.black),
+              value.toString(),
+              style: josefRegular(fontSize: 16, color: Colors.black),
             ),
             SizedBox(
               height: 5,
             ),
             Text(
               title,
-              style: josefRegular(
-                  fontSize: 16, color: Colors.black),
+              style: josefRegular(fontSize: 16, color: Colors.black),
             ),
           ],
         ),

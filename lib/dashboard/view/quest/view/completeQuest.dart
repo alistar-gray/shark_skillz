@@ -33,8 +33,10 @@ class _CompleteQuestState extends State<CompleteQuest> {
     // TODO: implement initState
     super.initState();
     if (type == null) {
-      controller.isCompleteQuiz(controller.stagesModel!.data![0].stageId!,
-          controller.stagesModel!.data![0].oceanId!,
+      controller.isCompleteMiniQuiz(
+          controller.miniQuizModel!.data!.stageId!,
+          controller.miniQuizModel!.data!.oceanId!,
+          controller.miniQuizModel!.data!.id!,
           time: timeText);
     } else {
       getModel();
@@ -145,18 +147,20 @@ class _CompleteQuestState extends State<CompleteQuest> {
               height: 10,
             ),
             Text(
-              double.parse(controller.oceanCompletedModel!.data!.accuracy!) < 80
-                  ? "Quest Failed"
-                  : "${controller.stagesModel!.data![0].name} completed",
+              // double.parse(controller.oceanCompletedModel!.data!.accuracy!) < 80
+              //     ? "Quest Failed"
+              //     :
+              "${controller.miniQuizModel!.data!.name} completed",
               style: josefRegular(fontSize: 16),
             ),
             SizedBox(
               height: 10,
             ),
             Text(
-              double.parse(controller.oceanCompletedModel!.data!.accuracy!) < 80
-                  ? "Please try again to move to the next level of quest"
-                  : "Nice job reaching your goal!",
+              // double.parse(controller.oceanCompletedModel!.data!.accuracy!) < 80
+              //     ? "Please try again to move to the next level of quest"
+              //     :
+              "Nice job reaching your goal!",
               style: josefRegular(fontSize: 15, fontWeight: FontWeight.w300),
             ),
             SizedBox(
@@ -282,11 +286,12 @@ class CompleteQuizWidget extends StatelessWidget {
               height: 10,
             ),
             Text(
-              double.parse(data.accuracy!) < 80
-                  ? type == "quest"
-                      ? "Quest Failed"
-                      : "Challenge Failed"
-                  : "${type.capitalizeFirst} completed",
+              // double.parse(data.accuracy!) < 80
+              //     ? type == "quest"
+              //         ? "Quest Failed"
+              //         : "Challenge Failed"
+              //     :
+              "${type.capitalizeFirst} completed",
               style: josefBold(fontSize: 16),
             ),
             SizedBox(
@@ -295,11 +300,12 @@ class CompleteQuizWidget extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Text(
-                double.parse(data.accuracy!) < 80
-                    ? type == "quest"
-                        ? "Please try again to move to the next level of quest"
-                        : "Please try again. A minimum of 80% accuracy is required to pass."
-                    : "Nice job reaching your goal!",
+                // double.parse(data.accuracy!) < 80
+                //     ? type == "quest"
+                //         ? "Please try again to move to the next level of quest"
+                //         : "Please try again. A minimum of 80% accuracy is required to pass."
+                //     :
+                "Nice job reaching your goal!",
                 textAlign: TextAlign.center,
                 style: josefBold(fontSize: 15, fontWeight: FontWeight.w300),
               ),
@@ -365,34 +371,35 @@ class CompleteQuizWidget extends StatelessWidget {
             SizedBox(
               height: 20,
             ),
-            double.parse(data.accuracy!) < 80
-                ? SizedBox.shrink()
-                : CustomContainer(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 10),
-                      child: Row(
-                        children: [
-                          SvgPicture.asset(
-                            "assets/badge.svg",
-                            height: 30,
-                          ),
-                          SizedBox(
-                            width: 10,
-                          ),
-                          Text(
-                            "Reward",
-                            style: josefRegular(fontSize: 16),
-                          ),
-                          Spacer(),
-                          Text(
-                            data.challenge!.rewardPrice.toString(),
-                            style: josefRegular(fontSize: 16),
-                          ),
-                        ],
-                      ),
+            // double.parse(data.accuracy!) < 80
+            //     ? SizedBox.shrink()
+            //     :
+            CustomContainer(
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                child: Row(
+                  children: [
+                    SvgPicture.asset(
+                      "assets/badge.svg",
+                      height: 30,
                     ),
-                  ),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      "Reward",
+                      style: josefRegular(fontSize: 16),
+                    ),
+                    Spacer(),
+                    Text(
+                      data.challenge!.rewardPrice.toString(),
+                      style: josefRegular(fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),

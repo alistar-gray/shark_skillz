@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
+import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/customPaint.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
@@ -147,9 +149,12 @@ class Quest extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(3),
                                 child: Padding(
                                   padding: const EdgeInsets.all(8),
-                                  child: Text(
-                                    data.description!,
-                                    style: skranjiRegular(fontSize: 14),
+                                  child: SingleChildScrollView(
+                                    scrollDirection: Axis.vertical,
+                                    child: HtmlWidget(
+                                      data.description!,
+                                      textStyle: skranjiRegular(fontSize: 14),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -226,20 +231,28 @@ class Quest extends StatelessWidget {
                         ),
                         CustomButton(
                           text: "Start",
-                          isLong: true,
                           onTap: () {
-                            if (data.isActive == true) {
-                              Get.toNamed(
-                                Routes.questQuiz,
-                                arguments: {
-                                  "id": data.id,
-                                  "oceanId": data.oceanId,
-                                  "level": data.level,
-                                  "time": data.time,
-                                  "type": "quest",
-                                },
-                              );
-                            }
+                            alertCustomMethod(context,
+                                titleText:
+                                    "It cost 10 shark coins to enter a quest but you do earn 20 shark coins if you get more than 8/10.Are you sure you want to proceed?",
+                                buttonText: "Yes",
+                                buttonText2: "No", click: () {
+                              Get.back();
+                              if (data.isActive == true) {
+                                Get.toNamed(
+                                  Routes.questQuiz,
+                                  arguments: {
+                                    "id": data.id,
+                                    "oceanId": data.oceanId,
+                                    "level": data.level,
+                                    "time": data.time,
+                                    "type": "quest",
+                                  },
+                                );
+                              }
+                            }, click2: () {
+                              Get.back();
+                            }, theme: DynamicColors.primaryColor);
                           },
                           padding: EdgeInsets.symmetric(
                               vertical: 12, horizontal: 40),
