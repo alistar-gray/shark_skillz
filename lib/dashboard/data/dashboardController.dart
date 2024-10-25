@@ -53,9 +53,11 @@ class DashboardController extends GetxController {
   OceanStagesModel? oceansStagesModel;
   StagesModel? stagesModel;
   MiniQuizModel? miniQuizModel;
+  List<ProductDetails> products = [];
   CompleteQuizModel? oceanCompletedModel;
   UserDetails? userDetails;
   Rx<XFile?> file = XFile(dummyProfile).obs;
+
   final ImagePicker _picker = ImagePicker();
 
   @override
@@ -86,19 +88,17 @@ class DashboardController extends GetxController {
   }
 
   ///InAppPurchase
-
   final InAppPurchase inAppPurchase = InAppPurchase.instance;
   late StreamSubscription<List<PurchaseDetails>> inApp;
-  List<ProductDetails> products = [];
   List<PurchaseDetails> purchases = [];
   final List<String> _kProductIds = [
     "50_coins",
-    "100_coins",
-    "150_coins",
-    "250_coins",
-    "400_coins",
+    // "100_coins",
+    // "150_coins",
+    "200_coins",
+    "500_coins",
     "1000_coins",
-    "1250_coins",
+    // "1250_coins",
   ];
 
   ///In APP Purchase

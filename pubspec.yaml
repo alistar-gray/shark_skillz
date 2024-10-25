@@ -47,18 +47,18 @@ dependencies:
   fluttericon: ^2.0.0
   socket_io_client: ^2.0.3+1
   image_picker: ^1.1.2
-  firebase_auth: ^5.3.0
+  firebase_auth: ^5.3.1
   date_time_picker: ^2.1.0
   mobile_device_identifier: ^0.0.2
   custom_pop_up_menu: ^1.2.4
   rflutter_alert: ^2.0.7
-  flutter_local_notifications: ^17.2.3
+  flutter_local_notifications: ^17.2.4
   connectivity_plus: ^6.0.5
   path_drawing: ^1.0.1
   connectivity_plus_platform_interface: ^2.0.1
-  firebase_core: ^3.5.0
+  firebase_core: ^3.6.0
   file_picker: ^8.1.2
-  firebase_messaging: ^15.1.2
+  firebase_messaging: ^15.1.3
   infinite_scroll_pagination: ^4.0.0
   super_tooltip: ^2.0.8
   sticky_grouped_list: ^3.1.0
@@ -81,11 +81,11 @@ dependencies:
   flutter_native_splash: ^2.4.1
   flutter_html: ^3.0.0-beta.2
   country_picker:
-    path: ../shark_skillz/plugins/flutter_country_picker
+    path: ../shark_skills/plugins/flutter_country_picker
   otp_text_field:
-    path: ../shark_skillz/plugins/OTPTextField
+    path: ../shark_skills/plugins/OTPTextField
   bottom_bar_matu:
-    path: ../shark_skillz/plugins/bottom_bar_matu
+    path: ../shark_skills/plugins/bottom_bar_matu
   flutter_widget_from_html: ^0.15.2
 
 dependency_overrides:
