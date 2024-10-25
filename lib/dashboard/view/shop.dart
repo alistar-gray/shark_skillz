@@ -119,7 +119,15 @@ class Shop extends StatelessWidget {
                                         height: 10,
                                       ),
                                       Text(
-                                        "${data.amount}",
+                                        "${controller
+                                            .products
+                                            .singleWhere((e) =>
+                                        e.id ==
+                                            "${data.coins}_coins").currencyCode} ${controller
+                                            .products
+                                            .singleWhere((e) =>
+                                        e.id ==
+                                            "${data.coins}_coins").rawPrice}",
                                         style: josefRegular(
                                             color: DynamicColors.black,
                                             fontSize: 14),

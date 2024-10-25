@@ -277,7 +277,7 @@ class Wallet extends StatelessWidget {
                                   ),
                                   Spacer(),
                                   Text(
-                                    "\$${data.amount}",
+                                    "${data.amount}",
                                     style: skranjiRegular(
                                         color: DynamicColors.buttonColor,
                                         fontSize: 14,
