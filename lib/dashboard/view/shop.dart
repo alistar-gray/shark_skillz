@@ -19,6 +19,7 @@ class Shop extends StatelessWidget {
   Shop({super.key});
 
   DashboardController controller = Get.find();
+  final bool _isRunning = false;
 
   @override
   Widget build(BuildContext context) {
@@ -119,15 +120,7 @@ class Shop extends StatelessWidget {
                                         height: 10,
                                       ),
                                       Text(
-                                        "${controller
-                                            .products
-                                            .singleWhere((e) =>
-                                        e.id ==
-                                            "${data.coins}_coins").currencyCode} ${controller
-                                            .products
-                                            .singleWhere((e) =>
-                                        e.id ==
-                                            "${data.coins}_coins").rawPrice}",
+                                        "${controller.products.singleWhere((e) => e.id == "${data.coins}_coins").currencyCode} ${controller.products.singleWhere((e) => e.id == "${data.coins}_coins").rawPrice}",
                                         style: josefRegular(
                                             color: DynamicColors.black,
                                             fontSize: 14),
@@ -138,9 +131,10 @@ class Shop extends StatelessWidget {
                                   CustomButton(
                                     text: "Buy",
                                     isLong: false,
-                                    onTap: () async{
-                                      final paymentWrapper = SKPaymentQueueWrapper();
-                                      try{
+                                    onTap: () async {
+                                      final paymentWrapper =
+                                          SKPaymentQueueWrapper();
+                                      try {
                                         final transactions =
                                             await paymentWrapper.transactions();
                                         transactions
@@ -148,14 +142,13 @@ class Shop extends StatelessWidget {
                                           await paymentWrapper
                                               .finishTransaction(transaction);
                                         });
-                                      }catch(e){
+                                      } catch (e) {
                                         print(e);
                                       }
                                       controller
                                           .getInAppPurchaseStatus(data.id);
                                       if (controller.products.isNotEmpty) {
                                         alertCustomMethod(context,
-
                                             titleText:
                                                 "Do you want to purchase ${data.coins} coins",
                                             buttonText: "Yes",
