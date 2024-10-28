@@ -31,7 +31,7 @@ class _QuestQuizState extends State<QuestQuiz> {
   final RxInt _counter = int.parse(Get.arguments["time"].toString()).obs;
   String level = Get.arguments["level"];
   String type = Get.arguments["type"];
-
+  var time = Get.arguments["time"];
   int count = 0;
   // final RxInt _counter = 0.obs;
   Timer? _timer;
@@ -54,6 +54,7 @@ class _QuestQuizState extends State<QuestQuiz> {
 
   @override
   void initState() {
+    print(_counter);
     controller.questionsModel = null;
     controller.questQA(oceanId, level, type, questId);
 
