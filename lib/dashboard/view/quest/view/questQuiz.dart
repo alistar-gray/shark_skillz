@@ -15,6 +15,8 @@ import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
 
+import '../../../../Components/audioPlayer.dart';
+
 class QuestQuiz extends StatefulWidget with WidgetsBindingObserver {
   QuestQuiz({
     super.key,
@@ -27,6 +29,8 @@ class QuestQuiz extends StatefulWidget with WidgetsBindingObserver {
 class _QuestQuizState extends State<QuestQuiz> {
   RxInt pageIndex = 0.obs;
   DashboardController controller = Get.find();
+  final AudioPlayerService audioService = Get.find<AudioPlayerService>();
+
   int questId = Get.arguments["id"];
   int oceanId = Get.arguments["oceanId"];
   // final RxInt _counter = int.parse(Get.arguments["time"].toString()).obs;
@@ -63,7 +67,7 @@ class _QuestQuizState extends State<QuestQuiz> {
       if (type == "challenge") {
         controller.startTimer(time);
       }
-      controller.initializePlayer();
+      // controller.initializePlayer();
 
       // Add observer to listen for app lifecycle changes
       WidgetsBinding.instance.addObserver(this as WidgetsBindingObserver);
@@ -77,25 +81,15 @@ class _QuestQuizState extends State<QuestQuiz> {
   @override
   void dispose() {
     controller.timer?.cancel();
-    controller.player?.dispose();
-    controller.player = null;
-
+    // controller.player?.dispose();
+    // controller.player = null;
+    audioService.stop();
     // Remove observer when controller is disposed
     WidgetsBinding.instance.removeObserver(this as WidgetsBindingObserver);
     // controller.player.dispose();
     super.dispose();
   }
 
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.inactive) {
-      // Stop playback if the app is not in the foreground
-      if (controller.playerState.value == PlayerState.playing) {
-        controller.pause();
-      }
-    }
-  }
   // showAlert() {
   //   Alert(
   //     onWillPopActive: true,
@@ -371,7 +365,7 @@ class _QuestQuizState extends State<QuestQuiz> {
                                                         vertical: 5),
                                                 child: GestureDetector(
                                                     onTap: () {
-                                                      controller.togglePlayPause(
+                                                      audioService.togglePlayPause(
                                                           questions
                                                               .questionAudio!);
                                                     },
@@ -379,7 +373,7 @@ class _QuestQuizState extends State<QuestQuiz> {
                                                       size: 17,
                                                       color: DynamicColors
                                                           .buttonSecondaryColor,
-                                                      controller.playerState
+                                                      audioService.playerState
                                                                   .value ==
                                                               PlayerState
                                                                   .playing
@@ -396,37 +390,37 @@ class _QuestQuizState extends State<QuestQuiz> {
                                                         .buttonSecondaryColor,
                                                     onChanged: (value) {
                                                       final durationValue =
-                                                          controller
+                                                          audioService
                                                               .duration.value;
                                                       if (durationValue ==
                                                           Duration.zero) return;
                                                       final newPosition = value *
                                                           durationValue
                                                               .inMilliseconds;
-                                                      controller.player!.seek(
+                                                      audioService.player!.seek(
                                                           Duration(
                                                               milliseconds:
                                                                   newPosition
                                                                       .round()));
                                                     },
-                                                    value: (controller
+                                                    value: (audioService
                                                                     .position
                                                                     .value
                                                                     .inMilliseconds >
                                                                 0 &&
-                                                            controller
+                                                            audioService
                                                                     .position
                                                                     .value
                                                                     .inMilliseconds <
-                                                                controller
+                                                                audioService
                                                                     .duration
                                                                     .value
                                                                     .inMilliseconds)
-                                                        ? controller
+                                                        ? audioService
                                                                 .position
                                                                 .value
                                                                 .inMilliseconds /
-                                                            controller
+                                                            audioService
                                                                 .duration
                                                                 .value
                                                                 .inMilliseconds
@@ -530,7 +524,7 @@ class _QuestQuizState extends State<QuestQuiz> {
                                           questionId = null;
                                           int totalSeconds =
                                               controller.stopTimer();
-
+                                          audioService.stop();
                                           Get.offNamed(Routes.completeQuest,
                                               arguments: {
                                                 "id": questId,
@@ -552,6 +546,7 @@ class _QuestQuizState extends State<QuestQuiz> {
                                           answerId = null;
                                           questionId = null;
                                           controller.indexed.value = 0;
+                                          audioService.stop();
 
                                           ///Todo
                                         }
@@ -569,12 +564,15 @@ class _QuestQuizState extends State<QuestQuiz> {
                                           lessonId = null;
                                           carouselIndex = carouselIndex + 1;
                                           controller.nextQuestion();
+                                          audioService.stop();
                                           carouselController.nextPage();
                                         } else {
+                                          audioService.stop();
                                           BotToast.showText(
                                               text: "Please select any answer");
                                         }
                                       }
+                                      audioService.stop();
                                     },
                                     width: Utils.width(context),
                                     child: Padding(

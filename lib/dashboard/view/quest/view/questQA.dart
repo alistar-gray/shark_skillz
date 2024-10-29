@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,8 @@ import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/intro/model/topicsModel.dart';
+
+import '../../../../Components/audioPlayer.dart';
 
 class QuestQA extends StatefulWidget {
   QuestQA({
@@ -34,6 +37,7 @@ class QuestQA extends StatefulWidget {
 class _QuestQAState extends State<QuestQA> {
   RxInt pageIndex = 0.obs;
   DashboardController controller = Get.find();
+  final AudioPlayerService audioService = Get.find<AudioPlayerService>();
 
   final RxInt _counter = 0.obs;
   Timer? _timer;
@@ -55,9 +59,20 @@ class _QuestQAState extends State<QuestQA> {
 
   @override
   void initState() {
-    // TODO: implement initState
+    Future.delayed(Duration(seconds: 2), () {
+      // audioService.initializePlayer();
+    });
     super.initState();
     // startTimer();
+  }
+
+  @override
+  void dispose() {
+    controller.timer?.cancel();
+
+    audioService.stop();
+
+    super.dispose();
   }
 
   showAlert() {
@@ -252,6 +267,116 @@ class _QuestQAState extends State<QuestQA> {
                                               )
                                         ],
                                       ),
+                                      Obx(() {
+                                        return Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            CustomContainer(
+                                              width: 50,
+                                              child: Center(
+                                                  child: Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 5,
+                                                        vertical: 5),
+                                                child: GestureDetector(
+                                                    onTap: () {
+                                                      audioService.togglePlayPause(
+                                                          questions
+                                                              .questionAudio!);
+                                                    },
+                                                    child: Icon(
+                                                      size: 17,
+                                                      color: DynamicColors
+                                                          .buttonSecondaryColor,
+                                                      audioService.playerState
+                                                                  .value ==
+                                                              PlayerState
+                                                                  .playing
+                                                          ? Icons.pause
+                                                          : Icons.play_arrow,
+                                                    )),
+                                              )),
+                                            ),
+                                            Expanded(
+                                              child: Column(
+                                                children: [
+                                                  Slider(
+                                                    activeColor: DynamicColors
+                                                        .buttonSecondaryColor,
+                                                    onChanged: (value) {
+                                                      final durationValue =
+                                                          audioService
+                                                              .duration.value;
+                                                      if (durationValue ==
+                                                          Duration.zero) return;
+                                                      final newPosition = value *
+                                                          durationValue
+                                                              .inMilliseconds;
+                                                      audioService.player!.seek(
+                                                          Duration(
+                                                              milliseconds:
+                                                                  newPosition
+                                                                      .round()));
+                                                    },
+                                                    value: (audioService
+                                                                    .position
+                                                                    .value
+                                                                    .inMilliseconds >
+                                                                0 &&
+                                                            audioService
+                                                                    .position
+                                                                    .value
+                                                                    .inMilliseconds <
+                                                                audioService
+                                                                    .duration
+                                                                    .value
+                                                                    .inMilliseconds)
+                                                        ? audioService
+                                                                .position
+                                                                .value
+                                                                .inMilliseconds /
+                                                            audioService
+                                                                .duration
+                                                                .value
+                                                                .inMilliseconds
+                                                        : 0.0,
+                                                  ),
+                                                  // Obx(() {
+                                                  //   final positionText =
+                                                  //       controller
+                                                  //           .position.value
+                                                  //           .toString()
+                                                  //           .split('.')
+                                                  //           .first;
+                                                  //   final durationText =
+                                                  //       controller
+                                                  //           .duration.value
+                                                  //           .toString()
+                                                  //           .split('.')
+                                                  //           .first;
+                                                  //   return Row(
+                                                  //     // mainAxisAlignment:
+                                                  //     //     MainAxisAlignment.end,
+                                                  //     children: [
+                                                  //       Text(
+                                                  //         controller.position
+                                                  //                     .value !=
+                                                  //                 Duration.zero
+                                                  //             ? '$positionText / $durationText'
+                                                  //             : durationText,
+                                                  //         style: skranjiRegular(
+                                                  //             fontSize: 16),
+                                                  //       ),
+                                                  //     ],
+                                                  //   );
+                                                  // }),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        );
+                                      }),
                                       SizedBox(
                                         height: 20,
                                       ),
@@ -273,6 +398,11 @@ class _QuestQAState extends State<QuestQA> {
                                       vertical: 10, horizontal: 20),
                                   child: CustomContainer(
                                     onTap: () {
+                                      if (answerId == null) {
+                                        BotToast.showText(
+                                            text: "Please select any answer");
+                                        return;
+                                      }
                                       if (pageIndex.value >=
                                           widget.stage.questions!.length - 1) {
                                         ///TODO
@@ -303,6 +433,7 @@ class _QuestQAState extends State<QuestQA> {
                                             controller.getMiniQuiz(
                                                 widget.stage.stageId!,
                                                 widget.stage.oceanId!);
+                                            audioService.stop();
                                             Get.offNamed(
                                               Routes.miniQuizStart,
                                               // arguments: {
@@ -335,7 +466,7 @@ class _QuestQAState extends State<QuestQA> {
                                               widget.stage.oceanId!,
                                               widget.stage.id!,
                                               widget.stage.stageId!);
-
+                                          audioService.stop();
                                           controller.indexed.value = 0;
 
                                           ///Todo
@@ -352,6 +483,7 @@ class _QuestQAState extends State<QuestQA> {
                                           answerId = null;
                                           questionId = null;
                                           lessonId = null;
+                                          audioService.stop();
                                           carouselIndex = carouselIndex + 1;
                                           carouselController.nextPage();
                                         } else {
@@ -359,6 +491,7 @@ class _QuestQAState extends State<QuestQA> {
                                               text: "Please select any answer");
                                         }
                                       }
+                                      audioService.stop();
                                     },
                                     width: Utils.width(context),
                                     child: Padding(

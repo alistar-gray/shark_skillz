@@ -19,8 +19,7 @@ class Shop extends StatelessWidget {
   Shop({super.key});
 
   DashboardController controller = Get.find();
-  final bool _isRunning = false;
-
+  RxBool isActive = false.obs;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -131,44 +130,56 @@ class Shop extends StatelessWidget {
                                   CustomButton(
                                     text: "Buy",
                                     isLong: false,
-                                    onTap: () async {
-                                      final paymentWrapper =
-                                          SKPaymentQueueWrapper();
-                                      try {
-                                        final transactions =
-                                            await paymentWrapper.transactions();
-                                        transactions
-                                            .forEach((transaction) async {
-                                          await paymentWrapper
-                                              .finishTransaction(transaction);
-                                        });
-                                      } catch (e) {
-                                        print(e);
-                                      }
-                                      controller
-                                          .getInAppPurchaseStatus(data.id);
-                                      if (controller.products.isNotEmpty) {
-                                        alertCustomMethod(context,
-                                            titleText:
-                                                "Do you want to purchase ${data.coins} coins",
-                                            buttonText: "Yes",
-                                            buttonText2: "No", click: () {
-                                          Get.back();
-                                          controller.inAppPurchase.buyConsumable(
-                                              purchaseParam: PurchaseParam(
-                                                  productDetails: controller
-                                                      .products
-                                                      .singleWhere((e) =>
-                                                          e.id ==
-                                                          "${data.coins}_coins")));
-                                        }, click2: () {
-                                          Get.back();
-                                        }, theme: DynamicColors.primaryColor);
-                                      } else {
-                                        BotToast.showText(
-                                            text: "Error buying an item");
-                                      }
-                                    },
+                                    onTap: isActive.value
+                                        ? null
+                                        : () async {
+                                            isActive.value = true;
+                                            final paymentWrapper =
+                                                SKPaymentQueueWrapper();
+                                            try {
+                                              final transactions =
+                                                  await paymentWrapper
+                                                      .transactions();
+                                              transactions
+                                                  .forEach((transaction) async {
+                                                await paymentWrapper
+                                                    .finishTransaction(
+                                                        transaction);
+                                              });
+                                            } catch (e) {
+                                              isActive.value = false;
+                                              print(e);
+                                            }
+                                            controller.getInAppPurchaseStatus(
+                                                data.id);
+                                            if (controller
+                                                .products.isNotEmpty) {
+                                              alertCustomMethod(context,
+                                                  titleText:
+                                                      "Do you want to purchase ${data.coins} coins",
+                                                  buttonText: "Yes",
+                                                  buttonText2: "No", click: () {
+                                                Get.back();
+                                                controller.inAppPurchase.buyConsumable(
+                                                    purchaseParam: PurchaseParam(
+                                                        productDetails: controller
+                                                            .products
+                                                            .singleWhere((e) =>
+                                                                e.id ==
+                                                                "${data.coins}_coins")));
+                                                isActive.value = false;
+                                              }, click2: () {
+                                                isActive.value = false;
+                                                Get.back();
+                                              },
+                                                  theme: DynamicColors
+                                                      .primaryColor);
+                                            } else {
+                                              isActive.value = false;
+                                              BotToast.showText(
+                                                  text: "Error buying an item");
+                                            }
+                                          },
                                     padding: EdgeInsets.symmetric(
                                         vertical: 6, horizontal: 40),
                                     borderColor: Colors.transparent,

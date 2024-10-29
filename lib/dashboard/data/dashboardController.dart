@@ -35,10 +35,10 @@ import '../../Components/Network/Url.dart';
 import '../model/miniQuestModel.dart';
 
 class DashboardController extends GetxController with WidgetsBindingObserver {
-  AudioPlayer? player;
-  var playerState = PlayerState.stopped.obs;
-  var duration = Duration.zero.obs;
-  var position = Duration.zero.obs;
+  // AudioPlayer? player;
+  // var playerState = PlayerState.stopped.obs;
+  // var duration = Duration.zero.obs;
+  // var position = Duration.zero.obs;
 
   // final AudioPlayer audioPlayer = AudioPlayer();
   int totalQuestions = 0;
@@ -115,57 +115,56 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   //   WidgetsBinding.instance.addObserver(this);
   // }
 
-  Future<void> loadAudio(String url) async {
-    final String audioUrl = Environment().config.audioUrl;
+  // Future<void> loadAudio(String url) async {
+  //   final String audioUrl = Environment().config.audioUrl;
 
-    String finalUrl = audioUrl + url;
-    await player!.setSource(UrlSource(
-        "https://sharkskillz-backend.gologonow.app/storage/audio/questions/zhn6kycksArGFK5EW6NBRBb6hJQV6yyL8oDirO9j.mp3"));
-  }
+  //   String finalUrl = audioUrl + url;
+  //   await player!.setSource(UrlSource(finalUrl));
+  // }
 
-  void _initStreams() {
-    player!.onDurationChanged.listen((newDuration) {
-      duration.value = newDuration;
-    });
+  // void _initStreams() {
+  //   player!.onDurationChanged.listen((newDuration) {
+  //     duration.value = newDuration;
+  //   });
 
-    player!.onPositionChanged.listen((newPosition) {
-      position.value = newPosition;
-    });
+  //   player!.onPositionChanged.listen((newPosition) {
+  //     position.value = newPosition;
+  //   });
 
-    player!.onPlayerComplete.listen((_) {
-      playerState.value = PlayerState.stopped;
-      position.value = Duration.zero;
-    });
+  //   player!.onPlayerComplete.listen((_) {
+  //     playerState.value = PlayerState.stopped;
+  //     position.value = Duration.zero;
+  //   });
 
-    player!.onPlayerStateChanged.listen((newState) {
-      playerState.value = newState;
-    });
-  }
+  //   player!.onPlayerStateChanged.listen((newState) {
+  //     playerState.value = newState;
+  //   });
+  // }
 
-  Future<void> play(String url) async {
-    loadAudio(url);
-    await player!.resume();
-    playerState.value = PlayerState.playing;
-  }
+  // Future<void> play(String url) async {
+  //   loadAudio(url);
+  //   await player!.resume();
+  //   playerState.value = PlayerState.playing;
+  // }
 
-  Future<void> pause() async {
-    await player!.pause();
-    playerState.value = PlayerState.paused;
-  }
+  // Future<void> pause() async {
+  //   await player!.pause();
+  //   playerState.value = PlayerState.paused;
+  // }
 
-  Future<void> togglePlayPause(String url) async {
-    if (playerState.value == PlayerState.playing) {
-      await pause();
-    } else {
-      await play(url);
-    }
-  }
+  // Future<void> togglePlayPause(String url) async {
+  //   if (playerState.value == PlayerState.playing) {
+  //     await pause();
+  //   } else {
+  //     await play(url);
+  //   }
+  // }
 
-  void initializePlayer() {
-    player = AudioPlayer();
-    player!.setReleaseMode(ReleaseMode.stop);
-    _initStreams();
-  }
+  // void initializePlayer() {
+  //   player = AudioPlayer();
+  //   player!.setReleaseMode(ReleaseMode.stop);
+  //   _initStreams();
+  // }
 
   void startTimer(int initialMinutes) {
     minutes.value = initialMinutes;
