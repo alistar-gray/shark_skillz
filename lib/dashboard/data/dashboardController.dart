@@ -198,11 +198,22 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   final InAppPurchase inAppPurchase = InAppPurchase.instance;
   late StreamSubscription<List<PurchaseDetails>> inApp;
   List<PurchaseDetails> purchases = [];
-  final List<String> _kProductIds = [
+  final List<String> _kProductIdsAndroid = [
+    "50_coins",
+    // "100_coins",
+    // "150_coins",
+    // "200_coins",
+    "200_coins_1",
+    "500_coins",
+    "1000_coins",
+    // "1250_coins",
+  ];
+  final List<String> _kProductIdsIos = [
     "50_coins",
     // "100_coins",
     // "150_coins",
     "200_coins",
+
     "500_coins",
     "1000_coins",
     // "1250_coins",
@@ -225,7 +236,9 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
     }
 
     final ProductDetailsResponse productDetailResponse =
-        await inAppPurchase.queryProductDetails(_kProductIds.toSet());
+        await inAppPurchase.queryProductDetails(Platform.isIOS
+            ? _kProductIdsIos.toSet()
+            : _kProductIdsAndroid.toSet());
     if (productDetailResponse.error != null) {
       products = productDetailResponse.productDetails;
       purchases = <PurchaseDetails>[];

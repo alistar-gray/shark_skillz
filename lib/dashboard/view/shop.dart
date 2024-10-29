@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -118,12 +120,19 @@ class Shop extends StatelessWidget {
                                       SizedBox(
                                         height: 10,
                                       ),
-                                      Text(
-                                        "${controller.products.singleWhere((e) => e.id == "${data.coins}_coins").currencyCode} ${controller.products.singleWhere((e) => e.id == "${data.coins}_coins").rawPrice}",
-                                        style: josefRegular(
-                                            color: DynamicColors.black,
-                                            fontSize: 14),
-                                      ),
+                                      data.coins == 200 && Platform.isAndroid
+                                          ? Text(
+                                              "${controller.products.singleWhere((e) => e.id == "${data.coins}_coins_1").currencyCode} ${controller.products.singleWhere((e) => e.id == "${data.coins}_coins").rawPrice}",
+                                              style: josefRegular(
+                                                  color: DynamicColors.black,
+                                                  fontSize: 14),
+                                            )
+                                          : Text(
+                                              "${controller.products.singleWhere((e) => e.id == "${data.coins}_coins").currencyCode} ${controller.products.singleWhere((e) => e.id == "${data.coins}_coins").rawPrice}",
+                                              style: josefRegular(
+                                                  color: DynamicColors.black,
+                                                  fontSize: 14),
+                                            ),
                                     ],
                                   ),
                                   Spacer(),
