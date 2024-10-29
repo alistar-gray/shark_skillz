@@ -148,6 +148,7 @@ class Question {
   int? id;
   int? qstNo;
   String? question;
+  String? questionAudio;
   int? stageId;
   int? oceanId;
   int? wrongs;
@@ -161,6 +162,7 @@ class Question {
     this.id,
     this.qstNo,
     this.question,
+    this.questionAudio,
     this.wrongs,
     this.stageId,
     this.oceanId,
@@ -179,6 +181,7 @@ class Question {
         stageId: json["stage_id"],
         oceanId: json["ocean_id"],
         lessonId: json["lesson_id"],
+        questionAudio: json["question_audio"],
         type: json["type"],
         createdAt: json["created_at"] == null
             ? null
@@ -196,6 +199,7 @@ class Question {
         "id": id,
         "qst_no": qstNo,
         "question": question,
+        "question_audio": questionAudio,
         "stage_id": stageId,
         "ocean_id": oceanId,
         "lesson_id": lessonId,

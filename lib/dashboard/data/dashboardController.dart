@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -30,13 +31,29 @@ import 'package:dio/dio.dart' as form;
 import 'package:http_parser/http_parser.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 
+import '../../Components/Network/Url.dart';
 import '../model/miniQuestModel.dart';
 
-class DashboardController extends GetxController {
+class DashboardController extends GetxController with WidgetsBindingObserver {
+  AudioPlayer? player;
+  var playerState = PlayerState.stopped.obs;
+  var duration = Duration.zero.obs;
+  var position = Duration.zero.obs;
+
+  // final AudioPlayer audioPlayer = AudioPlayer();
   int totalQuestions = 0;
   int remainingQuestions = 0;
+  // bool isPlaying = false;
+  // Duration currentPosition = Duration.zero;
+  // Duration totalDuration = Duration.zero;
+//for quest
+  var minutes = 0.obs;
+  var seconds = 0.obs;
+  Timer? timer;
+/////
 
   RxInt indexed = 0.obs;
+
   DashboardData dashboardData = DashboardData();
   PageController pageController = PageController();
   final signUpEmailController = TextEditingController();
@@ -87,6 +104,97 @@ class DashboardController extends GetxController {
     }
   }
 
+  // For quest screen
+  // questQuizOninit() {
+  //   player = AudioPlayer();
+
+  //   player!.setReleaseMode(ReleaseMode.stop);
+
+  //   _initStreams();
+
+  //   WidgetsBinding.instance.addObserver(this);
+  // }
+
+  Future<void> loadAudio(String url) async {
+    final String audioUrl = Environment().config.audioUrl;
+
+    String finalUrl = audioUrl + url;
+    await player!.setSource(UrlSource(
+        "https://sharkskillz-backend.gologonow.app/storage/audio/questions/zhn6kycksArGFK5EW6NBRBb6hJQV6yyL8oDirO9j.mp3"));
+  }
+
+  void _initStreams() {
+    player!.onDurationChanged.listen((newDuration) {
+      duration.value = newDuration;
+    });
+
+    player!.onPositionChanged.listen((newPosition) {
+      position.value = newPosition;
+    });
+
+    player!.onPlayerComplete.listen((_) {
+      playerState.value = PlayerState.stopped;
+      position.value = Duration.zero;
+    });
+
+    player!.onPlayerStateChanged.listen((newState) {
+      playerState.value = newState;
+    });
+  }
+
+  Future<void> play(String url) async {
+    loadAudio(url);
+    await player!.resume();
+    playerState.value = PlayerState.playing;
+  }
+
+  Future<void> pause() async {
+    await player!.pause();
+    playerState.value = PlayerState.paused;
+  }
+
+  Future<void> togglePlayPause(String url) async {
+    if (playerState.value == PlayerState.playing) {
+      await pause();
+    } else {
+      await play(url);
+    }
+  }
+
+  void initializePlayer() {
+    player = AudioPlayer();
+    player!.setReleaseMode(ReleaseMode.stop);
+    _initStreams();
+  }
+
+  void startTimer(int initialMinutes) {
+    minutes.value = initialMinutes;
+    seconds.value = 0;
+
+    timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      if (seconds.value == 0) {
+        if (minutes.value == 0) {
+          timer.cancel();
+        } else {
+          minutes.value -= 1;
+          seconds.value = 59;
+        }
+      } else {
+        seconds.value -= 1;
+      }
+    });
+  }
+
+  int stopTimer() {
+    timer?.cancel();
+    var time = (minutes.value * 60) + seconds.value;
+
+    print(time);
+    return time;
+    // return "${minutes.value.toString().padLeft(2, '0')}:${seconds.value.toString().padLeft(2, '0')}";
+  }
+
+  /////////////
   ///InAppPurchase
   final InAppPurchase inAppPurchase = InAppPurchase.instance;
   late StreamSubscription<List<PurchaseDetails>> inApp;

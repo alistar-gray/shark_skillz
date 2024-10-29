@@ -3,6 +3,7 @@ abstract class BaseConfig {
   String get imageUrl;
   String get baseUrl;
   String get socketUrl;
+  String get audioUrl;
 }
 
 class DevConfig implements BaseConfig {
@@ -10,13 +11,18 @@ class DevConfig implements BaseConfig {
   String get baseUrl => "https://sharkskillz-backend.gologonow.app/api/";
 
   @override
-  String get imageUrl => "https://sharkskillz-backend.gologonow.app/hero-self/public/";
+  String get imageUrl =>
+      "https://sharkskillz-backend.gologonow.app/hero-self/public/";
 
   @override
-  String get apiUrl => "https://sharkskillz-backend.gologonow.app/hero-self/api/";
+  String get apiUrl =>
+      "https://sharkskillz-backend.gologonow.app/hero-self/api/";
 
   @override
   String get socketUrl => "ws://192.168.5.251:8092/normal";
+
+  @override
+  String get audioUrl => "https://sharkskillz-backend.gologonow.app/storage/";
 }
 
 class ProductionConfig implements BaseConfig {
@@ -31,7 +37,8 @@ class ProductionConfig implements BaseConfig {
 
   @override
   String get socketUrl => "ws://hero-self.gologonow.tech:8092/normal";
-
+  @override
+  String get audioUrl => "https://sharkskillz-backend.gologonow.app/storage/";
 }
 //flutter run --dart-define=ENVIRONMENT=dev
 

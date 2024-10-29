@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +15,7 @@ import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
 
-class QuestQuiz extends StatefulWidget {
+class QuestQuiz extends StatefulWidget with WidgetsBindingObserver {
   QuestQuiz({
     super.key,
   });
@@ -28,43 +29,73 @@ class _QuestQuizState extends State<QuestQuiz> {
   DashboardController controller = Get.find();
   int questId = Get.arguments["id"];
   int oceanId = Get.arguments["oceanId"];
-  final RxInt _counter = int.parse(Get.arguments["time"].toString()).obs;
+  // final RxInt _counter = int.parse(Get.arguments["time"].toString()).obs;
+  final time = int.parse(Get.arguments["time"].toString());
   String level = Get.arguments["level"];
   String type = Get.arguments["type"];
-  var time = Get.arguments["time"];
-  int count = 0;
+  // var time = Get.arguments["time"];
+  // int count = 0;
   // final RxInt _counter = 0.obs;
-  Timer? _timer;
+  // Timer? _timer;
   final CarouselSliderController carouselController =
       CarouselSliderController();
 
-  void startTimer() {
-    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      _counter.value--;
-      count++;
-      timerText(); // Call timerText function after decrementing counter
-    });
-  }
+  // void startTimer() {
+  //   _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+  //     _counter.value--;
+  //     count++;
+  //     timerText(); // Call timerText function after decrementing counter
+  //   });
+  // }
 
-  String timerText() {
-    int minutes = _counter.value ~/ 60;
-    int seconds = _counter.value % 60;
-    return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
-  }
+  // String timerText() {
+  //   int minutes = _counter.value ~/ 60;
+  //   int seconds = _counter.value % 60;
+  //   return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+  // }
 
   @override
   void initState() {
-    print(_counter);
     controller.questionsModel = null;
     controller.questQA(oceanId, level, type, questId);
 
     Future.delayed(Duration(seconds: 2), () {
-      startTimer();
+      if (type == "challenge") {
+        controller.startTimer(time);
+      }
+      controller.initializePlayer();
+
+      // Add observer to listen for app lifecycle changes
+      WidgetsBinding.instance.addObserver(this as WidgetsBindingObserver);
+      ();
     });
+
     super.initState();
     // startTimer();
   }
 
+  @override
+  void dispose() {
+    controller.timer?.cancel();
+    controller.player?.dispose();
+    controller.player = null;
+
+    // Remove observer when controller is disposed
+    WidgetsBinding.instance.removeObserver(this as WidgetsBindingObserver);
+    // controller.player.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive) {
+      // Stop playback if the app is not in the foreground
+      if (controller.playerState.value == PlayerState.playing) {
+        controller.pause();
+      }
+    }
+  }
   // showAlert() {
   //   Alert(
   //     onWillPopActive: true,
@@ -260,6 +291,8 @@ class _QuestQuizState extends State<QuestQuiz> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 10, vertical: 10),
                                   child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
                                       // Obx(() {
                                       //   return
@@ -279,6 +312,7 @@ class _QuestQuizState extends State<QuestQuiz> {
                                           ),
                                         ),
                                       ),
+
                                       // })
                                     ],
                                   ),
@@ -311,7 +345,7 @@ class _QuestQuizState extends State<QuestQuiz> {
                                                     child: Center(
                                                       child: Obx(() {
                                                         return Text(
-                                                          timerText(),
+                                                          '${controller.minutes.value.toString().padLeft(2, '0')}:${controller.seconds.value.toString().padLeft(2, '0')}',
                                                           style: skranjiRegular(
                                                               fontSize: 16,
                                                               color: DynamicColors
@@ -323,6 +357,137 @@ class _QuestQuizState extends State<QuestQuiz> {
                                                 ))
                                         ],
                                       ),
+                                      Obx(() {
+                                        return Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            CustomContainer(
+                                              width: 50,
+                                              child: Center(
+                                                  child: Padding(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 5,
+                                                        vertical: 5),
+                                                child: GestureDetector(
+                                                    onTap: () {
+                                                      controller.togglePlayPause(
+                                                          questions
+                                                              .questionAudio!);
+                                                    },
+                                                    child: Icon(
+                                                      size: 17,
+                                                      color: DynamicColors
+                                                          .buttonSecondaryColor,
+                                                      controller.playerState
+                                                                  .value ==
+                                                              PlayerState
+                                                                  .playing
+                                                          ? Icons.pause
+                                                          : Icons.play_arrow,
+                                                    )),
+                                              )),
+                                            ),
+                                            Expanded(
+                                              child: Column(
+                                                children: [
+                                                  Slider(
+                                                    activeColor: DynamicColors
+                                                        .buttonSecondaryColor,
+                                                    onChanged: (value) {
+                                                      final durationValue =
+                                                          controller
+                                                              .duration.value;
+                                                      if (durationValue ==
+                                                          Duration.zero) return;
+                                                      final newPosition = value *
+                                                          durationValue
+                                                              .inMilliseconds;
+                                                      controller.player!.seek(
+                                                          Duration(
+                                                              milliseconds:
+                                                                  newPosition
+                                                                      .round()));
+                                                    },
+                                                    value: (controller
+                                                                    .position
+                                                                    .value
+                                                                    .inMilliseconds >
+                                                                0 &&
+                                                            controller
+                                                                    .position
+                                                                    .value
+                                                                    .inMilliseconds <
+                                                                controller
+                                                                    .duration
+                                                                    .value
+                                                                    .inMilliseconds)
+                                                        ? controller
+                                                                .position
+                                                                .value
+                                                                .inMilliseconds /
+                                                            controller
+                                                                .duration
+                                                                .value
+                                                                .inMilliseconds
+                                                        : 0.0,
+                                                  ),
+                                                  // Obx(() {
+                                                  //   final positionText =
+                                                  //       controller
+                                                  //           .position.value
+                                                  //           .toString()
+                                                  //           .split('.')
+                                                  //           .first;
+                                                  //   final durationText =
+                                                  //       controller
+                                                  //           .duration.value
+                                                  //           .toString()
+                                                  //           .split('.')
+                                                  //           .first;
+                                                  //   return Row(
+                                                  //     // mainAxisAlignment:
+                                                  //     //     MainAxisAlignment.end,
+                                                  //     children: [
+                                                  //       Text(
+                                                  //         controller.position
+                                                  //                     .value !=
+                                                  //                 Duration.zero
+                                                  //             ? '$positionText / $durationText'
+                                                  //             : durationText,
+                                                  //         style: skranjiRegular(
+                                                  //             fontSize: 16),
+                                                  //       ),
+                                                  //     ],
+                                                  //   );
+                                                  // }),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        );
+                                      }),
+                                      // Obx(() {
+                                      //   return ;
+                                      // }),
+
+                                      // Slider(
+                                      //   value: controller
+                                      //       .currentPosition.inMilliseconds
+                                      //       .toDouble(),
+                                      //   min: 0.0,
+                                      //   max: controller
+                                      //       .totalDuration.inMilliseconds
+                                      //       .toDouble(),
+                                      //   onChanged: (value) {
+                                      //     controller.seekAudio(value);
+                                      //   },
+                                      //   activeColor: Colors.blue,
+                                      //   inactiveColor: Colors.grey,
+                                      // ),
+                                      // Text(
+                                      //   "${controller.currentPosition.inMinutes}:${(controller.currentPosition.inSeconds % 60).toString().padLeft(2, '0')} / ${controller.totalDuration.inMinutes}:${(controller.totalDuration.inSeconds % 60).toString().padLeft(2, '0')}",
+                                      // ),
                                       SizedBox(
                                         height: 20,
                                       ),
@@ -347,9 +512,9 @@ class _QuestQuizState extends State<QuestQuiz> {
                                           controller.questionsModel!.questions!
                                                   .length -
                                               1) {
-                                        ///TODO
-                                        _timer?.cancel();
-                                        int timeText = count;
+                                        // _timer?.cancel();
+                                        controller.timer!.cancel();
+                                        // int timeText = count;
 
                                         if (index >=
                                             controller.questionsModel!
@@ -363,11 +528,14 @@ class _QuestQuizState extends State<QuestQuiz> {
                                               questId);
                                           answerId = null;
                                           questionId = null;
+                                          int totalSeconds =
+                                              controller.stopTimer();
+
                                           Get.offNamed(Routes.completeQuest,
                                               arguments: {
                                                 "id": questId,
                                                 "oceanId": oceanId,
-                                                "timeText": timeText,
+                                                "timeText": totalSeconds,
                                                 "type": type,
                                               });
                                         } else {

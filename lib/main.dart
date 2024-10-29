@@ -35,9 +35,8 @@ void main() async {
         'high_importance_channel', // id
         'High Importance Notifications', // title
         description:
-        'This channel is used for important notifications.', // description
+            'This channel is used for important notifications.', // description
         importance: Importance.max,
-
         enableVibration: true);
 
     flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
@@ -48,7 +47,7 @@ void main() async {
     /// default FCM channel to enable heads up notifications.
     await flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>()
+            AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
 
     /// Update the iOS foreground notification presentation options to allow
@@ -61,12 +60,12 @@ void main() async {
     );
     await flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
-        IOSFlutterLocalNotificationsPlugin>()
+            IOSFlutterLocalNotificationsPlugin>()
         ?.requestPermissions(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
+          alert: true,
+          badge: true,
+          sound: true,
+        );
     await FirebaseMessaging.instance.requestPermission(
       alert: true,
       announcement: false,
@@ -106,7 +105,8 @@ class MyApp extends StatelessWidget {
         ///
         /// This works for code too, not just values: Most code changes can be
         /// tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: DynamicColors.primaryColor),
+        colorScheme:
+            ColorScheme.fromSeed(seedColor: DynamicColors.primaryColor),
         useMaterial3: true,
       ),
       navigatorObservers: [BotToastNavigatorObserver()],
@@ -119,7 +119,7 @@ class MyApp extends StatelessWidget {
         return child;
       },
       // initialRoute: AppPages.initial,
-       initialRoute: Routes.splashScreen,
+      initialRoute: Routes.splashScreen,
       // initialRoute: Routes.dashboard,
       getPages: AppPages.routes,
     );
