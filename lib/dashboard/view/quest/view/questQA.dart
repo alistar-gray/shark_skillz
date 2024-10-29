@@ -267,116 +267,123 @@ class _QuestQAState extends State<QuestQA> {
                                               )
                                         ],
                                       ),
-                                      Obx(() {
-                                        return Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            CustomContainer(
-                                              width: 50,
-                                              child: Center(
-                                                  child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 5,
-                                                        vertical: 5),
-                                                child: GestureDetector(
-                                                    onTap: () {
-                                                      audioService.togglePlayPause(
-                                                          questions
-                                                              .questionAudio!);
-                                                    },
-                                                    child: Icon(
-                                                      size: 17,
-                                                      color: DynamicColors
-                                                          .buttonSecondaryColor,
-                                                      audioService.playerState
-                                                                  .value ==
-                                                              PlayerState
-                                                                  .playing
-                                                          ? Icons.pause
-                                                          : Icons.play_arrow,
-                                                    )),
-                                              )),
-                                            ),
-                                            Expanded(
-                                              child: Column(
+                                      questions.questionAudio == null
+                                          ? SizedBox()
+                                          : Obx(() {
+                                              return Row(
+                                                mainAxisSize: MainAxisSize.min,
                                                 children: [
-                                                  Slider(
-                                                    activeColor: DynamicColors
-                                                        .buttonSecondaryColor,
-                                                    onChanged: (value) {
-                                                      final durationValue =
-                                                          audioService
-                                                              .duration.value;
-                                                      if (durationValue ==
-                                                          Duration.zero) return;
-                                                      final newPosition = value *
-                                                          durationValue
-                                                              .inMilliseconds;
-                                                      audioService.player!.seek(
-                                                          Duration(
-                                                              milliseconds:
-                                                                  newPosition
-                                                                      .round()));
-                                                    },
-                                                    value: (audioService
-                                                                    .position
-                                                                    .value
-                                                                    .inMilliseconds >
-                                                                0 &&
+                                                  CustomContainer(
+                                                    width: 50,
+                                                    child: Center(
+                                                        child: Padding(
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: 5,
+                                                          vertical: 5),
+                                                      child: GestureDetector(
+                                                          onTap: () {
                                                             audioService
-                                                                    .position
-                                                                    .value
-                                                                    .inMilliseconds <
+                                                                .togglePlayPause(
+                                                                    questions
+                                                                        .questionAudio!);
+                                                          },
+                                                          child: Icon(
+                                                            size: 17,
+                                                            color: DynamicColors
+                                                                .buttonSecondaryColor,
+                                                            audioService.playerState
+                                                                        .value ==
+                                                                    PlayerState
+                                                                        .playing
+                                                                ? Icons.pause
+                                                                : Icons
+                                                                    .play_arrow,
+                                                          )),
+                                                    )),
+                                                  ),
+                                                  Expanded(
+                                                    child: Column(
+                                                      children: [
+                                                        Slider(
+                                                          activeColor: DynamicColors
+                                                              .buttonSecondaryColor,
+                                                          onChanged: (value) {
+                                                            final durationValue =
                                                                 audioService
                                                                     .duration
-                                                                    .value
-                                                                    .inMilliseconds)
-                                                        ? audioService
-                                                                .position
-                                                                .value
-                                                                .inMilliseconds /
-                                                            audioService
-                                                                .duration
-                                                                .value
-                                                                .inMilliseconds
-                                                        : 0.0,
+                                                                    .value;
+                                                            if (durationValue ==
+                                                                Duration.zero)
+                                                              return;
+                                                            final newPosition =
+                                                                value *
+                                                                    durationValue
+                                                                        .inMilliseconds;
+                                                            audioService.player!
+                                                                .seek(Duration(
+                                                                    milliseconds:
+                                                                        newPosition
+                                                                            .round()));
+                                                          },
+                                                          value: (audioService
+                                                                          .position
+                                                                          .value
+                                                                          .inMilliseconds >
+                                                                      0 &&
+                                                                  audioService
+                                                                          .position
+                                                                          .value
+                                                                          .inMilliseconds <
+                                                                      audioService
+                                                                          .duration
+                                                                          .value
+                                                                          .inMilliseconds)
+                                                              ? audioService
+                                                                      .position
+                                                                      .value
+                                                                      .inMilliseconds /
+                                                                  audioService
+                                                                      .duration
+                                                                      .value
+                                                                      .inMilliseconds
+                                                              : 0.0,
+                                                        ),
+                                                        // Obx(() {
+                                                        //   final positionText =
+                                                        //       controller
+                                                        //           .position.value
+                                                        //           .toString()
+                                                        //           .split('.')
+                                                        //           .first;
+                                                        //   final durationText =
+                                                        //       controller
+                                                        //           .duration.value
+                                                        //           .toString()
+                                                        //           .split('.')
+                                                        //           .first;
+                                                        //   return Row(
+                                                        //     // mainAxisAlignment:
+                                                        //     //     MainAxisAlignment.end,
+                                                        //     children: [
+                                                        //       Text(
+                                                        //         controller.position
+                                                        //                     .value !=
+                                                        //                 Duration.zero
+                                                        //             ? '$positionText / $durationText'
+                                                        //             : durationText,
+                                                        //         style: skranjiRegular(
+                                                        //             fontSize: 16),
+                                                        //       ),
+                                                        //     ],
+                                                        //   );
+                                                        // }),
+                                                      ],
+                                                    ),
                                                   ),
-                                                  // Obx(() {
-                                                  //   final positionText =
-                                                  //       controller
-                                                  //           .position.value
-                                                  //           .toString()
-                                                  //           .split('.')
-                                                  //           .first;
-                                                  //   final durationText =
-                                                  //       controller
-                                                  //           .duration.value
-                                                  //           .toString()
-                                                  //           .split('.')
-                                                  //           .first;
-                                                  //   return Row(
-                                                  //     // mainAxisAlignment:
-                                                  //     //     MainAxisAlignment.end,
-                                                  //     children: [
-                                                  //       Text(
-                                                  //         controller.position
-                                                  //                     .value !=
-                                                  //                 Duration.zero
-                                                  //             ? '$positionText / $durationText'
-                                                  //             : durationText,
-                                                  //         style: skranjiRegular(
-                                                  //             fontSize: 16),
-                                                  //       ),
-                                                  //     ],
-                                                  //   );
-                                                  // }),
                                                 ],
-                                              ),
-                                            ),
-                                          ],
-                                        );
-                                      }),
+                                              );
+                                            }),
                                       SizedBox(
                                         height: 20,
                                       ),
