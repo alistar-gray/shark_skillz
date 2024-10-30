@@ -220,6 +220,7 @@ class _QuestQAState extends State<QuestQA> {
                         itemBuilder: (BuildContext context, int index,
                             int pageViewIndex) {
                           Question questions = widget.stage.questions![index];
+
                           return Scaffold(
                             backgroundColor: Colors.transparent,
                             body: Column(

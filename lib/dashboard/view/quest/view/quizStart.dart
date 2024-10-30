@@ -1,3 +1,4 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -13,10 +14,13 @@ import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/view/ocean.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
 
+import '../../../../Components/audioPlayer.dart';
+
 class QuizStart extends StatelessWidget {
   QuizStart({super.key});
 
   // DashboardController controller = Get.find();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -83,6 +87,8 @@ class QuizLessonData extends StatelessWidget {
   final StagesModelData stage;
 
   DashboardController controller = Get.find();
+  final AudioPlayerService audioService = Get.find<AudioPlayerService>();
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -208,6 +214,73 @@ class QuizLessonData extends StatelessWidget {
                         SizedBox(
                           height: 20,
                         ),
+                        stage.lessonAudio == null
+                            ? SizedBox()
+                            : Obx(() {
+                                return Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    CustomContainer(
+                                      width: 50,
+                                      child: Center(
+                                          child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 5, vertical: 5),
+                                        child: GestureDetector(
+                                            onTap: () {
+                                              audioService.togglePlayPause(
+                                                  stage.lessonAudio!);
+                                            },
+                                            child: Icon(
+                                              size: 17,
+                                              color: DynamicColors
+                                                  .buttonSecondaryColor,
+                                              audioService.playerState.value ==
+                                                      PlayerState.playing
+                                                  ? Icons.pause
+                                                  : Icons.play_arrow,
+                                            )),
+                                      )),
+                                    ),
+                                    Expanded(
+                                      child: Column(
+                                        children: [
+                                          Slider(
+                                            activeColor: DynamicColors
+                                                .buttonSecondaryColor,
+                                            onChanged: (value) {
+                                              final durationValue =
+                                                  audioService.duration.value;
+                                              if (durationValue ==
+                                                  Duration.zero) return;
+                                              final newPosition = value *
+                                                  durationValue.inMilliseconds;
+                                              audioService.player!.seek(
+                                                  Duration(
+                                                      milliseconds:
+                                                          newPosition.round()));
+                                            },
+                                            value: (audioService.position.value
+                                                            .inMilliseconds >
+                                                        0 &&
+                                                    audioService.position.value
+                                                            .inMilliseconds <
+                                                        audioService
+                                                            .duration
+                                                            .value
+                                                            .inMilliseconds)
+                                                ? audioService.position.value
+                                                        .inMilliseconds /
+                                                    audioService.duration.value
+                                                        .inMilliseconds
+                                                : 0.0,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              }),
                         Html(
                           data: stage.description,
                           style: {
@@ -230,6 +303,7 @@ class QuizLessonData extends StatelessWidget {
                           text: "Start",
                           isLong: true,
                           onTap: () {
+                            audioService.stop();
                             controller.indexed.value = 1;
                             controller.update();
                           },

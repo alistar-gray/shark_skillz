@@ -29,6 +29,7 @@ class MiniQuizDataModel {
   int? stageId;
   String? name;
   dynamic image;
+  String? miniQuizAudio;
   String? description;
   int? totalQuestions;
   int? isPublished;
@@ -45,6 +46,7 @@ class MiniQuizDataModel {
       this.oceanId,
       this.stageId,
       this.name,
+      this.miniQuizAudio,
       this.image,
       this.description,
       this.totalQuestions,
@@ -65,6 +67,7 @@ class MiniQuizDataModel {
         name: json["name"],
         image: json["image"],
         description: json["description"],
+        miniQuizAudio: json["mini_quiz_audio"],
         isPublished: json["is_published"],
         questions: json["questions"] == null
             ? []
@@ -85,6 +88,7 @@ class MiniQuizDataModel {
         "id": id,
         "ocean_id": oceanId,
         "stage_id": stageId,
+        "mini_quiz_audio": miniQuizAudio,
         "name": name,
         "image": image,
         "description": description,
