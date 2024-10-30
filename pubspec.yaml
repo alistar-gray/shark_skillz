@@ -16,7 +16,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+2
+version: 1.0.0+18
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -81,11 +81,11 @@ dependencies:
   flutter_native_splash: ^2.4.1
   flutter_html: ^3.0.0-beta.2
   country_picker:
-    path: ../SHARK_SKILLZ/plugins/flutter_country_picker
+    path: ../SHARK_SKILLS/plugins/flutter_country_picker
   otp_text_field:
-    path: ../SHARK_SKILLZ/plugins/OTPTextField
+    path: ../SHARK_SKILLS/plugins/OTPTextField
   bottom_bar_matu:
-    path: ../SHARK_SKILLZ/plugins/bottom_bar_matu
+    path: ../SHARK_SKILLS/plugins/bottom_bar_matu
   flutter_widget_from_html: ^0.15.2
   audioplayers: ^6.1.0
 
