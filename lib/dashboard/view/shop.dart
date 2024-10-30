@@ -122,7 +122,7 @@ class Shop extends StatelessWidget {
                                       ),
                                       data.coins == 200 && Platform.isAndroid
                                           ? Text(
-                                              "${controller.products.singleWhere((e) => e.id == "${data.coins}_coins_1").currencyCode} ${controller.products.singleWhere((e) => e.id == "${data.coins}_coins").rawPrice}",
+                                              "${controller.products.singleWhere((e) => e.id == "${data.coins}_coins_1").currencyCode} ${controller.products.singleWhere((e) => e.id == "${data.coins}_coins_1").rawPrice}",
                                               style: josefRegular(
                                                   color: DynamicColors.black,
                                                   fontSize: 14),

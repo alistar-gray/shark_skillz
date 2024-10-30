@@ -78,6 +78,7 @@ class StagesModelData {
   int? oceanId;
   int? stageId;
   String? name;
+  String? lessonAudio;
   dynamic image;
   String? description;
   int? isPublished;
@@ -91,6 +92,7 @@ class StagesModelData {
     this.id,
     this.oceanId,
     this.stageId,
+    this.lessonAudio,
     this.name,
     this.image,
     this.description,
@@ -109,6 +111,7 @@ class StagesModelData {
         stageId: json["stage_id"],
         name: json["name"],
         image: json["image"],
+        lessonAudio: json["lesson_audio"],
         description: json["description"],
         isPublished: json["is_published"],
         createdAt: json["created_at"] == null
@@ -130,6 +133,7 @@ class StagesModelData {
         "id": id,
         "ocean_id": oceanId,
         "stage_id": stageId,
+        "lesson_audio": lessonAudio,
         "name": name,
         "image": image,
         "description": description,
