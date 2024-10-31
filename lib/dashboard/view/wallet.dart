@@ -54,7 +54,7 @@ class _WalletState extends State<Wallet> {
     controller.scrollController.addListener(() {
       if (controller.scrollController.position.pixels ==
           controller.scrollController.position.maxScrollExtent) {
-        controller.fetchPage();
+        controller.getTransactionHistoryWithPagination();
       }
     });
     super.initState();

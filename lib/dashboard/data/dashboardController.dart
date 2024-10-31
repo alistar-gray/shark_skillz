@@ -81,7 +81,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
     getPackagesList();
     initStoreInfo();
     getUserDetails();
-    fetchPage();
+    getTransactionHistoryWithPagination();
     getBadges();
     // pagingController.addPageRequestListener((pageKey) {
     //   fetchPage(pageKey);
@@ -341,7 +341,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   buyPackage(productId) async {
     final response = await dashboardData.buyPackage(productId);
     if (response.statusCode == 200) {
-      getTransactionHistory(1);
+      getTransactionHistory();
       getUserDetails();
       BotToast.showText(text: "Coins Purchased Successfully");
     }
@@ -454,13 +454,13 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   }
 
   var transactionHistoryModel = TransactionHistoryModel().obs;
-  getTransactionHistory(int page) async {
+  getTransactionHistory() async {
     transactionHistoryModel.value =
-        await dashboardData.getTransactionHistory(page);
+        await dashboardData.getTransactionHistory(1);
     update();
   }
 
-  fetchPage() async {
+  getTransactionHistoryWithPagination() async {
     try {
       if (!hasMoreItems.value) {
         BotToast.showText(

@@ -177,7 +177,7 @@ class _DashboardState extends State<Dashboard> {
                     }
                     if (i == 3) {
                       controller.getCoinsData();
-                      controller.getTransactionHistory(1);
+                      controller.getTransactionHistory();
                     }
                     index.value = i;
                   },
