@@ -170,12 +170,21 @@ class Shop extends StatelessWidget {
                                                   buttonText2: "No", click: () {
                                                 Get.back();
                                                 controller.inAppPurchase.buyConsumable(
-                                                    purchaseParam: PurchaseParam(
-                                                        productDetails: controller
-                                                            .products
-                                                            .singleWhere((e) =>
-                                                                e.id ==
-                                                                "${data.coins}_coins")));
+                                                    purchaseParam: data.coins ==
+                                                                200 &&
+                                                            Platform.isAndroid
+                                                        ? PurchaseParam(
+                                                            productDetails: controller
+                                                                .products
+                                                                .singleWhere((e) =>
+                                                                    e.id ==
+                                                                    "${data.coins}_coins_1"))
+                                                        : PurchaseParam(
+                                                            productDetails: controller
+                                                                .products
+                                                                .singleWhere((e) =>
+                                                                    e.id ==
+                                                                    "${data.coins}_coins")));
                                                 isActive.value = false;
                                               }, click2: () {
                                                 isActive.value = false;

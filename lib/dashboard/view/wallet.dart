@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
@@ -8,12 +9,20 @@ import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/transactionHistoryModel.dart';
 
-class Wallet extends StatelessWidget {
+class Wallet extends StatefulWidget {
   Wallet({super.key});
+
+  @override
+  State<Wallet> createState() => _WalletState();
+}
+
+class _WalletState extends State<Wallet> {
   DashboardController controller = Get.find();
 
   String get totalBalance => balance();
+
   String get purchaseCoins => purchase();
+
   String get spendCoins => spend();
 
   String balance() {
@@ -41,6 +50,17 @@ class Wallet extends StatelessWidget {
   }
 
   @override
+  void initState() {
+    controller.scrollController.addListener(() {
+      if (controller.scrollController.position.pixels ==
+          controller.scrollController.position.maxScrollExtent) {
+        controller.fetchPage();
+      }
+    });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: DynamicColors.secondaryColor.withOpacity(0.8),
@@ -55,275 +75,367 @@ class Wallet extends StatelessWidget {
         centerTitle: true,
       ),
       body: GetBuilder<DashboardController>(builder: (controller) {
-        if (controller.transactionHistoryModel == null) {
+        if (controller.transactionHistoryModel.value.data == null) {
           return Center(
             child: LoaderClass(),
           );
         }
         return SingleChildScrollView(
+            controller: controller.scrollController,
             child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                height: 20,
-              ),
-              Text(
-                "My Account",
-                style: skranjiRegular(),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              CustomContainer(
-                width: double.infinity,
-                buttonPrimaryColor: DynamicColors.buttonColor,
-                buttonSecondaryColor: DynamicColors.buttonColor,
-                color: DynamicColors.whiteColor,
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Total balance of coins",
-                        style: skranjiRegular(
-                            color: DynamicColors.buttonColor,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w100),
-                      ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                        "$totalBalance coins",
-                        style: skranjiRegular(
-                            color: DynamicColors.buttonColor,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w100),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              Row(
+              padding: const EdgeInsets.symmetric(horizontal: 15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Total coins spent",
-                          style: skranjiRegular(fontSize: 13),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        CustomContainer(
-                          width: double.infinity,
-                          buttonPrimaryColor: DynamicColors.buttonColor,
-                          buttonSecondaryColor: DynamicColors.buttonColor,
-                          color: DynamicColors.whiteColor,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 15, horizontal: 10),
-                            child: Text(
-                              "$spendCoins coins",
-                              style: skranjiRegular(
-                                  color: DynamicColors.buttonColor,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w100),
-                            ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Text(
+                    "My Account",
+                    style: skranjiRegular(),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  CustomContainer(
+                    width: double.infinity,
+                    buttonPrimaryColor: DynamicColors.buttonColor,
+                    buttonSecondaryColor: DynamicColors.buttonColor,
+                    color: DynamicColors.whiteColor,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 15, horizontal: 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Total balance of coins",
+                            style: skranjiRegular(
+                                color: DynamicColors.buttonColor,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w100),
                           ),
-                        ),
-                      ],
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Text(
+                            "$totalBalance coins",
+                            style: skranjiRegular(
+                                color: DynamicColors.buttonColor,
+                                fontSize: 22,
+                                fontWeight: FontWeight.w100),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   SizedBox(
-                    width: 20,
+                    height: 20,
                   ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Total coins purchased",
-                          style: skranjiRegular(fontSize: 13),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        CustomContainer(
-                          width: double.infinity,
-                          buttonPrimaryColor: DynamicColors.buttonColor,
-                          buttonSecondaryColor: DynamicColors.buttonColor,
-                          color: DynamicColors.whiteColor,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 15, horizontal: 10),
-                            child: Text(
-                              "$purchaseCoins coins",
-                              style: skranjiRegular(
-                                  color: DynamicColors.buttonColor,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w100),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Total coins spent",
+                              style: skranjiRegular(fontSize: 13),
                             ),
-                          ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            CustomContainer(
+                              width: double.infinity,
+                              buttonPrimaryColor: DynamicColors.buttonColor,
+                              buttonSecondaryColor: DynamicColors.buttonColor,
+                              color: DynamicColors.whiteColor,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 15, horizontal: 10),
+                                child: Text(
+                                  "$spendCoins coins",
+                                  style: skranjiRegular(
+                                      color: DynamicColors.buttonColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w100),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
+                      SizedBox(
+                        width: 20,
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Total coins purchased",
+                              style: skranjiRegular(fontSize: 13),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            CustomContainer(
+                              width: double.infinity,
+                              buttonPrimaryColor: DynamicColors.buttonColor,
+                              buttonSecondaryColor: DynamicColors.buttonColor,
+                              color: DynamicColors.whiteColor,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 15, horizontal: 10),
+                                child: Text(
+                                  "$purchaseCoins coins",
+                                  style: skranjiRegular(
+                                      color: DynamicColors.buttonColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w100),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  // SizedBox(
+                  //   height: 20,
+                  // ),
+                  // Column(
+                  //   crossAxisAlignment: CrossAxisAlignment.start,
+                  //   children: [
+                  //     Text(
+                  //       "Total coins purchased",
+                  //       style: skranjiRegular(fontSize: 13),
+                  //     ),
+                  //     SizedBox(
+                  //       height: 10,
+                  //     ),
+                  //     CustomContainer(
+                  //       buttonPrimaryColor: DynamicColors.buttonColor,
+                  //       buttonSecondaryColor: DynamicColors.buttonColor,
+                  //       color: DynamicColors.whiteColor,
+                  //       child: Padding(
+                  //         padding: const EdgeInsets.only(
+                  //             top: 15,bottom: 15, left: 10,right: 80),
+                  //         child: Text(
+                  //           "6k coins",
+                  //           style: skranjiRegular(
+                  //               color: DynamicColors.buttonColor,
+                  //               fontSize: 16,
+                  //               fontWeight: FontWeight.w100),
+                  //         ),
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Text(
+                    "Transaction History",
+                    style: skranjiRegular(),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  // PagedListView<int, dynamic>(
+                  //   physics: NeverScrollableScrollPhysics(),
+                  //   shrinkWrap: true,
+                  //   pagingController: controller.pagingController,
+                  //   builderDelegate: PagedChildBuilderDelegate<dynamic>(
+                  //     itemBuilder: (context, item, index) {
+                  //       TransactionHistoryData data =
+                  //           controller.transactionHistoryModel!.data!.data![index];
+                  //       return TransitionHistoryItemWidget(data);
+                  //     },
+                  //   ),
+                  // ),
+                  // NotificationListener<ScrollNotification>(
+                  //   onNotification: (scrollInfo) {
+                  //     // Adding a buffer (200.0 pixels) for loading before reaching the end
+                  //     if (!controller.isLoading.value &&
+                  //         controller.hasMoreItems.value &&
+                  //         scrollInfo.metrics.pixels >=
+                  //             scrollInfo.metrics.maxScrollExtent - 200.0) {
+                  //       print("Reached end of list, loading more items...");
+                  //       controller.fetchPage();
+                  //     }
+                  //     return false;
+                  //   },
+                  //   child: Obx(
+                  //     () => ListView.builder(
+                  //       physics: NeverScrollableScrollPhysics(),
+                  //       shrinkWrap: true,
+                  //       itemCount: controller.transactionHistoryModel.value.data
+                  //               ?.data?.length ??
+                  //           0 +
+                  //               (controller.hasMoreItems.value
+                  //                   ? 1
+                  //                   : 0), // 1 extra for loader
+                  //       itemBuilder: (context, index) {
+                  //         if (index ==
+                  //             controller.transactionHistoryModel.value.data?.data
+                  //                 ?.length) {
+                  //           // Show loading indicator at the bottom if more items are to load
+                  //           return Center(child: CircularProgressIndicator());
+                  //         }
+
+                  //         final TransactionHistoryData data = controller
+                  //             .transactionHistoryModel.value.data!.data![index];
+                  //         return TransitionHistoryItemWidget(data);
+                  //       },
+                  //     ),
+                  //   ),
+                  // ),
+                  Obx(
+                    () => ListView.builder(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      // controller: controller
+                      //     .scrollController, // Attach the scroll controller here
+                      itemCount: controller.transactionHistoryModel.value.data
+                              ?.data?.length ??
+                          0 + (controller.hasMoreItems.value ? 1 : 0),
+                      itemBuilder: (context, index) {
+                        print(controller
+                            .transactionHistoryModel.value.data?.data?.length);
+                        if (index ==
+                            controller.transactionHistoryModel.value.data?.data
+                                ?.length) {
+                          return Center(child: CircularProgressIndicator());
+                        }
+
+                        final TransactionHistoryData data = controller
+                            .transactionHistoryModel.value.data!.data![index];
+                        return TransitionHistoryItemWidget(data);
+                      },
                     ),
+                  ),
+                  // ListView.builder(
+                  //     controller: controller.scrollController,
+                  //     shrinkWrap: true,
+                  //     padding: EdgeInsets.zero,
+                  //     itemCount:
+                  //         controller.transactionHistoryModel!.data!.data!.length,
+                  //     physics: NeverScrollableScrollPhysics(),
+                  //     itemBuilder: (context, index) {
+                  //       TransactionHistoryData data =
+                  //           controller.transactionHistoryModel!.data!.data![index];
+                  //       if (index <
+                  //           controller
+                  //               .transactionHistoryModel!.data!.data!.length) {
+                  //         return TransitionHistoryItemWidget(data);
+                  //       } else if (controller.isLoading.value) {
+                  //         Center(
+                  //           child: CircularProgressIndicator(),
+                  //         );
+                  //       } else {
+                  //         return controller.fetchPage();
+                  //       }
+                  //     }),
+                  SizedBox(
+                    height: 20,
                   ),
                 ],
               ),
-              // SizedBox(
-              //   height: 20,
-              // ),
-              // Column(
-              //   crossAxisAlignment: CrossAxisAlignment.start,
-              //   children: [
-              //     Text(
-              //       "Total coins purchased",
-              //       style: skranjiRegular(fontSize: 13),
-              //     ),
-              //     SizedBox(
-              //       height: 10,
-              //     ),
-              //     CustomContainer(
-              //       buttonPrimaryColor: DynamicColors.buttonColor,
-              //       buttonSecondaryColor: DynamicColors.buttonColor,
-              //       color: DynamicColors.whiteColor,
-              //       child: Padding(
-              //         padding: const EdgeInsets.only(
-              //             top: 15,bottom: 15, left: 10,right: 80),
-              //         child: Text(
-              //           "6k coins",
-              //           style: skranjiRegular(
-              //               color: DynamicColors.buttonColor,
-              //               fontSize: 16,
-              //               fontWeight: FontWeight.w100),
-              //         ),
-              //       ),
-              //     ),
-              //   ],
-              // ),
-              SizedBox(
-                height: 20,
-              ),
-              Text(
-                "Transaction History",
-                style: skranjiRegular(),
+            ));
+      }),
+    );
+  }
+}
+
+class TransitionHistoryItemWidget extends StatelessWidget {
+  TransactionHistoryData data;
+  TransitionHistoryItemWidget(this.data, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: CustomContainer(
+        width: double.infinity,
+        buttonPrimaryColor: DynamicColors.buttonColor,
+        buttonSecondaryColor: DynamicColors.buttonColor,
+        color: DynamicColors.whiteColor,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    "Transaction Type",
+                    style: skranjiRegular(
+                        color: DynamicColors.buttonColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w100),
+                  ),
+                  Spacer(),
+                  Text(
+                    data.transactionTypeLabel!.capitalizeFirst!,
+                    style: skranjiRegular(
+                        color: DynamicColors.buttonColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w100),
+                  ),
+                ],
               ),
               SizedBox(
                 height: 10,
               ),
-
-              ListView.builder(
-                  shrinkWrap: true,
-                  padding: EdgeInsets.zero,
-                  itemCount:
-                      controller.transactionHistoryModel!.data!.data!.length,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    TransactionHistoryData data =
-                        controller.transactionHistoryModel!.data!.data![index];
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: CustomContainer(
-                        width: double.infinity,
-                        buttonPrimaryColor: DynamicColors.buttonColor,
-                        buttonSecondaryColor: DynamicColors.buttonColor,
-                        color: DynamicColors.whiteColor,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 15, horizontal: 10),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    "Transaction Type",
-                                    style: skranjiRegular(
-                                        color: DynamicColors.buttonColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w100),
-                                  ),
-                                  Spacer(),
-                                  Text(
-                                    data.transactionTypeLabel!.capitalizeFirst!,
-                                    style: skranjiRegular(
-                                        color: DynamicColors.buttonColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w100),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              Row(
-                                children: [
-                                  Text(
-                                    "Coins:",
-                                    style: skranjiRegular(
-                                        color: DynamicColors.buttonColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w100),
-                                  ),
-                                  Spacer(),
-                                  Text(
-                                    "${data.amount}",
-                                    style: skranjiRegular(
-                                        color: DynamicColors.buttonColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w100),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              Row(
-                                children: [
-                                  Text(
-                                    "Date & Time:",
-                                    style: skranjiRegular(
-                                        color: DynamicColors.buttonColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w100),
-                                  ),
-                                  Spacer(),
-                                  Text(
-                                    DateFormat("MMM dd, yyyy, hh:mm a")
-                                        .format(data.createdAt!),
-                                    style: skranjiRegular(
-                                        color: DynamicColors.buttonColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w100),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  }),
+              Row(
+                children: [
+                  Text(
+                    "Coins:",
+                    style: skranjiRegular(
+                        color: DynamicColors.buttonColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w100),
+                  ),
+                  Spacer(),
+                  Text(
+                    "${data.amount}",
+                    style: skranjiRegular(
+                        color: DynamicColors.buttonColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w100),
+                  ),
+                ],
+              ),
               SizedBox(
-                height: 20,
+                height: 10,
+              ),
+              Row(
+                children: [
+                  Text(
+                    "Date & Time:",
+                    style: skranjiRegular(
+                        color: DynamicColors.buttonColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w100),
+                  ),
+                  Spacer(),
+                  Text(
+                    DateFormat("MMM dd, yyyy, hh:mm a").format(data.createdAt!),
+                    style: skranjiRegular(
+                        color: DynamicColors.buttonColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w100),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 10,
               ),
             ],
           ),
-        ));
-      }),
+        ),
+      ),
     );
   }
 }

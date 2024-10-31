@@ -68,12 +68,9 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
   @override
   void dispose() {
     controller.timer?.cancel();
-    // controller.player?.dispose();
-    // controller.player = null;
+
     audioService.stop();
-    // Remove observer when controller is disposed
-    WidgetsBinding.instance.removeObserver(this as WidgetsBindingObserver);
-    // controller.player.dispose();
+
     super.dispose();
   }
 
@@ -116,6 +113,8 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
                   text: "Go Back",
                   isLong: true,
                   onTap: () {
+                    Get.put(AudioPlayerService(), permanent: true);
+
                     Get.offNamedUntil(Routes.dashboard,
                         ModalRoute.withName(Routes.dashboard));
                     controller.getAllStages(widget.id, widget.stage.oceanId!);
@@ -527,6 +526,8 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
                           viewportFraction: 1,
                           onPageChanged: (value, reason) {
                             pageIndex.value = value;
+                            Question questions = widget.stage.questions![value];
+                            audioService.play(questions.questionAudio!);
                           },
                           scrollDirection: Axis.horizontal,
                         )),

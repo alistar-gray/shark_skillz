@@ -60,14 +60,30 @@ class QuizLesson extends StatelessWidget {
   final int index;
 
   DashboardController controller = Get.find();
+  final AudioPlayerService audioService = Get.find<AudioPlayerService>();
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<DashboardController>(initState: (crtl) {
+    return GetBuilder<DashboardController>(initState: (crtl) async {
       controller.indexed.value = 0;
+
       // controller.stagesModel!.data![0].isLessonComplete == null ? 0 :
       // 1;
     }, builder: (controller) {
+      //for auto play the "0th" question  audio
+      if (controller.indexed.value == 0) {
+        var audio = stage.lessonAudio;
+        if (audio != null) {
+          audioService.play(audio);
+        }
+      } else if (controller.indexed.value == 1) {
+        audioService.stop();
+        var audio = stage.questions![0].questionAudio;
+        if (audio != null) {
+          audioService.play(audio);
+          audioService.playerState.value == PlayerState.playing;
+        }
+      }
       return IndexedStack(
         index: controller.indexed.value,
         children: [
@@ -81,16 +97,33 @@ class QuizLesson extends StatelessWidget {
   }
 }
 
-class QuizLessonData extends StatelessWidget {
+class QuizLessonData extends StatefulWidget {
   QuizLessonData({super.key, required this.stage});
 
   final StagesModelData stage;
 
+  @override
+  State<QuizLessonData> createState() => _QuizLessonDataState();
+}
+
+class _QuizLessonDataState extends State<QuizLessonData> {
   DashboardController controller = Get.find();
+
   final AudioPlayerService audioService = Get.find<AudioPlayerService>();
+  @override
+  void initState() {
+    loadAudio();
+    super.initState();
+  }
+
+  loadAudio() {
+    audioService.play(widget.stage.lessonAudio!);
+    print(audioService.playerState);
+  }
 
   @override
   Widget build(BuildContext context) {
+    print(audioService.playerState);
     return Container(
       height: Utils.height(context),
       width: Utils.width(context),
@@ -141,14 +174,14 @@ class QuizLessonData extends StatelessWidget {
                           height: 20,
                         ),
                         Text(
-                          stage.name!,
+                          widget.stage.name!,
                           style: josefRegular(),
                         ),
                         SizedBox(
                           height: 10,
                         ),
                         Text(
-                          stage.ocean!.name!,
+                          widget.stage.ocean!.name!,
                           style: josefRegular(),
                         ),
                         SizedBox(
@@ -178,7 +211,7 @@ class QuizLessonData extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.only(top: 2),
                               child: Text(
-                                "${stage.questions!.length} Question",
+                                "${widget.stage.questions!.length} Question",
                                 style: josefRegular(),
                               ),
                             ),
@@ -214,7 +247,18 @@ class QuizLessonData extends StatelessWidget {
                         SizedBox(
                           height: 20,
                         ),
-                        stage.lessonAudio == null
+                        Html(
+                          data: widget.stage.description,
+                          style: {
+                            "p": Style(
+                              // fontWeight: FontWeight.w400,
+                              fontSize: FontSize.medium,
+                              fontFamily: "josefRegular",
+                              color: DynamicColors.whiteColor,
+                            ),
+                          },
+                        ),
+                        widget.stage.lessonAudio == null
                             ? SizedBox()
                             : Obx(() {
                                 return Row(
@@ -229,7 +273,7 @@ class QuizLessonData extends StatelessWidget {
                                         child: GestureDetector(
                                             onTap: () {
                                               audioService.togglePlayPause(
-                                                  stage.lessonAudio!);
+                                                  widget.stage.lessonAudio!);
                                             },
                                             child: Icon(
                                               size: 17,
@@ -281,17 +325,6 @@ class QuizLessonData extends StatelessWidget {
                                   ],
                                 );
                               }),
-                        Html(
-                          data: stage.description,
-                          style: {
-                            "p": Style(
-                              // fontWeight: FontWeight.w400,
-                              fontSize: FontSize.medium,
-                              fontFamily: "josefRegular",
-                              color: DynamicColors.whiteColor,
-                            ),
-                          },
-                        ),
                         SizedBox(
                           height: 20,
                         ),
@@ -303,7 +336,6 @@ class QuizLessonData extends StatelessWidget {
                           text: "Start",
                           isLong: true,
                           onTap: () {
-                            audioService.stop();
                             controller.indexed.value = 1;
                             controller.update();
                           },

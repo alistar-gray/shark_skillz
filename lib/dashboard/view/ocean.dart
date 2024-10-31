@@ -1,3 +1,4 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
@@ -12,6 +13,8 @@ import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
+
+import '../../Components/audioPlayer.dart';
 
 class OceanScreen extends StatelessWidget {
   OceanScreen({super.key});
@@ -695,6 +698,12 @@ class CoinWidget extends StatelessWidget {
               });
             }
             Get.toNamed(Routes.shop);
+            final AudioPlayerService audioService =
+                Get.find<AudioPlayerService>();
+
+            if (audioService.playerState.value == PlayerState.playing) {
+              audioService.stop();
+            }
           }
         },
         child: Container(
