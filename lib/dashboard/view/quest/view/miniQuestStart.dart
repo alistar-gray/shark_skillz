@@ -53,7 +53,7 @@ class QuizLesson extends StatelessWidget {
   final int index;
 
   DashboardController controller = Get.find();
-
+  final AudioPlayerService audioService = Get.find<AudioPlayerService>();
   @override
   Widget build(BuildContext context) {
     return GetBuilder<DashboardController>(initState: (crtl) {
@@ -63,6 +63,18 @@ class QuizLesson extends StatelessWidget {
           //   :
           0;
     }, builder: (controller) {
+      if (controller.indexed.value == 0) {
+        var audio = stage.miniQuizAudio;
+        if (audio != null) {
+          audioService.play(audio);
+        }
+      } else if (controller.indexed.value == 1) {
+        audioService.stop();
+        var audio = stage.questions![0].questionAudio;
+        if (audio != null) {
+          audioService.play(audio);
+        }
+      }
       return IndexedStack(
         index: controller.indexed.value,
         children: [
@@ -76,12 +88,18 @@ class QuizLesson extends StatelessWidget {
   }
 }
 
-class QuizLessonData extends StatelessWidget {
+class QuizLessonData extends StatefulWidget {
   QuizLessonData({super.key, required this.stage});
 
   final MiniQuizDataModel stage;
 
+  @override
+  State<QuizLessonData> createState() => _QuizLessonDataState();
+}
+
+class _QuizLessonDataState extends State<QuizLessonData> {
   DashboardController controller = Get.find();
+
   final AudioPlayerService audioService = Get.find<AudioPlayerService>();
 
   @override
@@ -136,14 +154,14 @@ class QuizLessonData extends StatelessWidget {
                           height: 20,
                         ),
                         Text(
-                          stage.name!,
+                          widget.stage.name!,
                           style: josefRegular(),
                         ),
                         SizedBox(
                           height: 10,
                         ),
                         Text(
-                          stage.ocean!.name!,
+                          widget.stage.ocean!.name!,
                           style: josefRegular(),
                         ),
                         SizedBox(
@@ -173,7 +191,7 @@ class QuizLessonData extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.only(top: 2),
                               child: Text(
-                                "${stage.questions!.length} Question",
+                                "${widget.stage.questions!.length} Question",
                                 style: josefRegular(),
                               ),
                             ),
@@ -209,7 +227,7 @@ class QuizLessonData extends StatelessWidget {
                         SizedBox(
                           height: 20,
                         ),
-                        stage.miniQuizAudio == null
+                        widget.stage.miniQuizAudio == null
                             ? SizedBox()
                             : Obx(() {
                                 return Row(
@@ -224,7 +242,7 @@ class QuizLessonData extends StatelessWidget {
                                         child: GestureDetector(
                                             onTap: () {
                                               audioService.togglePlayPause(
-                                                  stage.miniQuizAudio!);
+                                                  widget.stage.miniQuizAudio!);
                                             },
                                             child: Icon(
                                               size: 17,
@@ -277,7 +295,7 @@ class QuizLessonData extends StatelessWidget {
                                 );
                               }),
                         Html(
-                          data: stage.description,
+                          data: widget.stage.description,
                           style: {
                             "p": Style(
                               // fontWeight: FontWeight.w400,
@@ -298,7 +316,6 @@ class QuizLessonData extends StatelessWidget {
                           text: "Start",
                           isLong: true,
                           onTap: () async {
-                            audioService.stop();
                             controller.indexed.value = 1;
                             // await controller.miniQuestQA(
                             //     controller.miniQuizModel!.data!.oceanId!,

@@ -38,6 +38,13 @@ class _QuestQAState extends State<QuestQA> {
   RxInt pageIndex = 0.obs;
   DashboardController controller = Get.find();
   final AudioPlayerService audioService = Get.find<AudioPlayerService>();
+  @override
+  void initState() {
+    // print(widget.index);
+    // Question questions = widget.stage.questions![0];
+    // audioService.togglePlayPause(questions.questionAudio!);
+    super.initState();
+  }
 
   final RxInt _counter = 0.obs;
   Timer? _timer;
@@ -55,15 +62,6 @@ class _QuestQAState extends State<QuestQA> {
     int minutes = _counter.value ~/ 60;
     int seconds = _counter.value % 60;
     return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
-  }
-
-  @override
-  void initState() {
-    Future.delayed(Duration(seconds: 2), () {
-      // audioService.initializePlayer();
-    });
-    super.initState();
-    // startTimer();
   }
 
   @override
@@ -475,6 +473,7 @@ class _QuestQAState extends State<QuestQA> {
                                               widget.stage.id!,
                                               widget.stage.stageId!);
                                           audioService.stop();
+
                                           controller.indexed.value = 0;
 
                                           ///Todo
@@ -540,6 +539,13 @@ class _QuestQAState extends State<QuestQA> {
                           viewportFraction: 1,
                           onPageChanged: (value, reason) {
                             pageIndex.value = value;
+                            //for auto play next question audio
+
+                            Question questions = widget.stage.questions![value];
+                            var audio = questions.questionAudio;
+                            if (audio != null) {
+                              audioService.play(questions.questionAudio!);
+                            }
                           },
                           scrollDirection: Axis.horizontal,
                         )),

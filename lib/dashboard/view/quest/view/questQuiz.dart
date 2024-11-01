@@ -60,22 +60,26 @@ class _QuestQuizState extends State<QuestQuiz> {
 
   @override
   void initState() {
-    controller.questionsModel = null;
-    controller.questQA(oceanId, level, type, questId);
-
+    autoPlayAudio();
     Future.delayed(Duration(seconds: 2), () {
       if (type == "challenge") {
         controller.startTimer(time);
       }
-      // controller.initializePlayer();
-
-      // Add observer to listen for app lifecycle changes
-      WidgetsBinding.instance.addObserver(this as WidgetsBindingObserver);
-      ();
     });
 
     super.initState();
     // startTimer();
+  }
+
+  autoPlayAudio() async {
+    controller.questionsModel = null;
+    await controller.questQA(oceanId, level, type, questId);
+
+    Question question = controller.questionsModel!.questions![0];
+    var audio = question.questionAudio;
+    if (audio != null) {
+      audioService.play(audio);
+    }
   }
 
   @override
@@ -465,27 +469,6 @@ class _QuestQuizState extends State<QuestQuiz> {
                                                 ],
                                               );
                                             }),
-                                      // Obx(() {
-                                      //   return ;
-                                      // }),
-
-                                      // Slider(
-                                      //   value: controller
-                                      //       .currentPosition.inMilliseconds
-                                      //       .toDouble(),
-                                      //   min: 0.0,
-                                      //   max: controller
-                                      //       .totalDuration.inMilliseconds
-                                      //       .toDouble(),
-                                      //   onChanged: (value) {
-                                      //     controller.seekAudio(value);
-                                      //   },
-                                      //   activeColor: Colors.blue,
-                                      //   inactiveColor: Colors.grey,
-                                      // ),
-                                      // Text(
-                                      //   "${controller.currentPosition.inMinutes}:${(controller.currentPosition.inSeconds % 60).toString().padLeft(2, '0')} / ${controller.totalDuration.inMinutes}:${(controller.totalDuration.inSeconds % 60).toString().padLeft(2, '0')}",
-                                      // ),
                                       SizedBox(
                                         height: 20,
                                       ),
@@ -617,6 +600,12 @@ class _QuestQuizState extends State<QuestQuiz> {
                           viewportFraction: 1,
                           onPageChanged: (value, reason) {
                             pageIndex.value = value;
+                            Question questions =
+                                controller.questionsModel!.questions![value];
+                            var audio = questions.questionAudio;
+                            if (audio != null) {
+                              audioService.play(questions.questionAudio!);
+                            }
                           },
                           scrollDirection: Axis.horizontal,
                         )),

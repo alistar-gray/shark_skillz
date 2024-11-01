@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/Dummy.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
@@ -31,21 +32,15 @@ import 'package:dio/dio.dart' as form;
 import 'package:http_parser/http_parser.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 
-import '../../Components/Network/Url.dart';
 import '../model/miniQuestModel.dart';
 
 class DashboardController extends GetxController with WidgetsBindingObserver {
-  // AudioPlayer? player;
-  // var playerState = PlayerState.stopped.obs;
-  // var duration = Duration.zero.obs;
-  // var position = Duration.zero.obs;
-
-  // final AudioPlayer audioPlayer = AudioPlayer();
+  RxInt currentPage = 1.obs;
+  RxBool isLoading = false.obs;
+  RxBool hasMoreItems = true.obs;
   int totalQuestions = 0;
   int remainingQuestions = 0;
-  // bool isPlaying = false;
-  // Duration currentPosition = Duration.zero;
-  // Duration totalDuration = Duration.zero;
+
 //for quest
   var minutes = 0.obs;
   var seconds = 0.obs;
@@ -56,6 +51,8 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
 
   DashboardData dashboardData = DashboardData();
   PageController pageController = PageController();
+  final ScrollController scrollController = ScrollController();
+
   final signUpEmailController = TextEditingController();
   final signUpNameController = TextEditingController();
   final signUpPasswordController = TextEditingController();
@@ -84,9 +81,13 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
     getPackagesList();
     initStoreInfo();
     getUserDetails();
-
+    getTransactionHistoryWithPagination();
     getBadges();
-    getTransactionHistory();
+    // pagingController.addPageRequestListener((pageKey) {
+    //   fetchPage(pageKey);
+    // });
+
+    // getTransactionHistory(1);
     dashboardData.dailyLogin();
     super.onInit();
   }
@@ -452,10 +453,46 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
     update();
   }
 
-  TransactionHistoryModel? transactionHistoryModel;
+  var transactionHistoryModel = TransactionHistoryModel().obs;
   getTransactionHistory() async {
-    transactionHistoryModel = await dashboardData.getTransactionHistory();
+    transactionHistoryModel.value =
+        await dashboardData.getTransactionHistory(1);
     update();
+  }
+
+  getTransactionHistoryWithPagination() async {
+    try {
+      if (!hasMoreItems.value) {
+        BotToast.showText(
+          text: "No more data",
+        );
+        return;
+      }
+
+      isLoading.value = true;
+      print("Loading page: ${currentPage.value}");
+
+      var result = await dashboardData.getTransactionHistory(currentPage.value);
+
+      currentPage.value++;
+
+      isLoading.value = false;
+
+      if (result.data?.data?.isNotEmpty == true) {
+        transactionHistoryModel.update((model) {
+          model?.data?.data?.addAll(result.data!.data!);
+        });
+      } else {
+        hasMoreItems.value = false;
+        BotToast.showText(
+          text: "No more data",
+        );
+      }
+    } catch (error) {
+      isLoading.value = false;
+      print("Error fetching page: $error");
+      // Optional: Handle error (e.g., show a snackbar)
+    }
   }
 
   getQuest(oceanId) async {

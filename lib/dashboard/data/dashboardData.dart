@@ -52,9 +52,9 @@ class DashboardData {
     }
   }
 
-  Future<TransactionHistoryModel> getTransactionHistory() async {
+  Future<TransactionHistoryModel> getTransactionHistory(int page) async {
     final response = await Api.singleton.get(
-      'transaction-history',
+      'transaction-history?page=$page',
     );
     if (response.statusCode == 200) {
       return TransactionHistoryModel.fromJson(response.data);

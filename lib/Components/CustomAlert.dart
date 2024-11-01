@@ -60,13 +60,14 @@ void alertCustomMethod(context,
     closeClick,
     buttonText,
     buttonText2,
+    onWillPopActive = false,
     double fontSize = 20,
     String? titleText,
     theme}) {
   Alert(
       context: context,
       title: titleText,
-      onWillPopActive: false,
+      onWillPopActive: onWillPopActive,
       // type: AlertType.warning,
       closeIcon: GestureDetector(
           onTap: closeClick,

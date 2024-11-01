@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:bot_toast/bot_toast.dart';
@@ -19,9 +20,8 @@ import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
 
 class Shop extends StatelessWidget {
   Shop({super.key});
-
+  RxBool isStartPurchse = false.obs;
   DashboardController controller = Get.find();
-  RxBool isActive = false.obs;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -92,6 +92,7 @@ class Shop extends StatelessWidget {
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 15),
                           child: CustomContainer(
+                            onTap: null,
                             color: DynamicColors.whiteColor,
                             buttonPrimaryColor: DynamicColors.buttonColor,
                             buttonSecondaryColor: DynamicColors.buttonColor,
@@ -139,56 +140,151 @@ class Shop extends StatelessWidget {
                                   CustomButton(
                                     text: "Buy",
                                     isLong: false,
-                                    onTap: isActive.value
-                                        ? null
-                                        : () async {
-                                            isActive.value = true;
-                                            final paymentWrapper =
-                                                SKPaymentQueueWrapper();
-                                            try {
-                                              final transactions =
-                                                  await paymentWrapper
-                                                      .transactions();
-                                              transactions
-                                                  .forEach((transaction) async {
-                                                await paymentWrapper
-                                                    .finishTransaction(
-                                                        transaction);
-                                              });
-                                            } catch (e) {
-                                              isActive.value = false;
-                                              print(e);
-                                            }
-                                            controller.getInAppPurchaseStatus(
-                                                data.id);
-                                            if (controller
-                                                .products.isNotEmpty) {
-                                              alertCustomMethod(context,
-                                                  titleText:
-                                                      "Do you want to purchase ${data.coins} coins",
-                                                  buttonText: "Yes",
-                                                  buttonText2: "No", click: () {
-                                                Get.back();
-                                                controller.inAppPurchase.buyConsumable(
-                                                    purchaseParam: PurchaseParam(
-                                                        productDetails: controller
-                                                            .products
-                                                            .singleWhere((e) =>
-                                                                e.id ==
-                                                                "${data.coins}_coins")));
-                                                isActive.value = false;
-                                              }, click2: () {
-                                                isActive.value = false;
-                                                Get.back();
-                                              },
-                                                  theme: DynamicColors
-                                                      .primaryColor);
-                                            } else {
-                                              isActive.value = false;
-                                              BotToast.showText(
-                                                  text: "Error buying an item");
-                                            }
+                                    onTap: () async {
+                                      if (isStartPurchse.value) {
+                                        return;
+                                      } // Prevent further taps if processing
+
+                                      // Set isProcessing to true before starting the purchase process
+                                      isStartPurchse.value = true;
+                                      final Completer<void> purchaseCompleter =
+                                          Completer();
+
+                                      final paymentWrapper =
+                                          SKPaymentQueueWrapper();
+                                      try {
+                                        final transactions =
+                                            await paymentWrapper.transactions();
+                                        for (var transaction in transactions) {
+                                          await paymentWrapper
+                                              .finishTransaction(transaction);
+                                        }
+                                      } catch (e) {
+                                        print(e);
+                                      }
+
+                                      controller
+                                          .getInAppPurchaseStatus(data.id);
+                                      if (controller.products.isNotEmpty) {
+                                        alertCustomMethod(
+                                          onWillPopActive: true,
+                                          context,
+                                          titleText:
+                                              "Do you want to purchase ${data.coins} coins",
+                                          buttonText: "Yes",
+                                          buttonText2: "No",
+                                          click: () {
+                                            Get.back();
+
+                                            // Start the actual purchase and complete the Completer when done
+                                            controller.inAppPurchase
+                                                .buyConsumable(
+                                              purchaseParam: data.coins ==
+                                                          200 &&
+                                                      Platform.isAndroid
+                                                  ? PurchaseParam(
+                                                      productDetails: controller
+                                                          .products
+                                                          .singleWhere(
+                                                        (e) =>
+                                                            e.id ==
+                                                            "${data.coins}_coins_1",
+                                                      ),
+                                                    )
+                                                  : PurchaseParam(
+                                                      productDetails: controller
+                                                          .products
+                                                          .singleWhere(
+                                                        (e) =>
+                                                            e.id ==
+                                                            "${data.coins}_coins",
+                                                      ),
+                                                    ),
+                                            )
+                                                .then((_) {
+                                              purchaseCompleter.complete();
+                                            });
                                           },
+                                          closeClick: () {
+                                            Get.back();
+                                            purchaseCompleter.complete();
+                                          },
+                                          click2: () {
+                                            Get.back();
+                                            purchaseCompleter
+                                                .complete(); // Complete the completer if "No" is clicked
+                                          },
+                                          theme: DynamicColors.primaryColor,
+                                        );
+                                      } else {
+                                        BotToast.showText(
+                                            text: "Error buying an item");
+                                        purchaseCompleter
+                                            .complete(); // Complete if no products available
+                                      }
+
+                                      await purchaseCompleter
+                                          .future; // Wait until purchase completes
+                                      isStartPurchse.value =
+                                          false; // Reset the flag after the process completes
+                                    },
+                                    // print(isStartPurchse.value);
+                                    // if (isStartPurchse.value) return;
+                                    // isStartPurchse.value = true;
+                                    // final paymentWrapper =
+                                    //     SKPaymentQueueWrapper();
+                                    // try {
+                                    //   final transactions =
+                                    //       await paymentWrapper.transactions();
+                                    //   transactions
+                                    //       .forEach((transaction) async {
+                                    //     await paymentWrapper
+                                    //         .finishTransaction(transaction);
+                                    //   });
+                                    // } catch (e) {
+                                    //   isStartPurchse.value = false;
+                                    //   print(e);
+                                    // }
+                                    // controller
+                                    //     .getInAppPurchaseStatus(data.id);
+                                    // if (controller.products.isNotEmpty) {
+                                    //   alertCustomMethod(context,
+                                    //       onWillPopActive: true,
+                                    //       titleText:
+                                    //           "Do you want to purchase ${data.coins} coins",
+                                    //       buttonText: "Yes",
+                                    //       buttonText2: "No", click: () {
+                                    //     isStartPurchse.value = false;
+                                    //     Get.back();
+                                    //     controller.inAppPurchase.buyConsumable(
+                                    //         purchaseParam: data.coins ==
+                                    //                     200 &&
+                                    //                 Platform.isAndroid
+                                    //             ? PurchaseParam(
+                                    //                 productDetails: controller
+                                    //                     .products
+                                    //                     .singleWhere((e) =>
+                                    //                         e.id ==
+                                    //                         "${data.coins}_coins_1"))
+                                    //             : PurchaseParam(
+                                    //                 productDetails: controller
+                                    //                     .products
+                                    //                     .singleWhere((e) =>
+                                    //                         e.id ==
+                                    //                         "${data.coins}_coins")));
+                                    //   }, closeClick: () {
+                                    //     isStartPurchse.value = false;
+                                    //     Get.back();
+                                    //   }, click2: () {
+                                    //     isStartPurchse.value = false;
+                                    //     Get.back();
+                                    //   }, theme: DynamicColors.primaryColor);
+                                    // } else {
+                                    //   isStartPurchse.value = false;
+                                    //   BotToast.showText(
+                                    //       text: "Error buying an item");
+                                    // }
+
                                     padding: EdgeInsets.symmetric(
                                         vertical: 6, horizontal: 40),
                                     borderColor: Colors.transparent,
