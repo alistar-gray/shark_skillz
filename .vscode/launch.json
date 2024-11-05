@@ -1,0 +1,85 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "shark_skillz",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "shark_skillz (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "shark_skillz (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "OTPTextField",
+            "cwd": "plugins/OTPTextField",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "OTPTextField (profile mode)",
+            "cwd": "plugins/OTPTextField",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "OTPTextField (release mode)",
+            "cwd": "plugins/OTPTextField",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "bottom_bar_matu",
+            "cwd": "plugins/bottom_bar_matu",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "bottom_bar_matu (profile mode)",
+            "cwd": "plugins/bottom_bar_matu",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "bottom_bar_matu (release mode)",
+            "cwd": "plugins/bottom_bar_matu",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "flutter_country_picker",
+            "cwd": "plugins/flutter_country_picker",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "flutter_country_picker (profile mode)",
+            "cwd": "plugins/flutter_country_picker",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "flutter_country_picker (release mode)",
+            "cwd": "plugins/flutter_country_picker",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        }
+    ]
+}

@@ -6,8 +6,11 @@ import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/loader.dart';
+import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/transactionHistoryModel.dart';
+
+import '../../Routes/app_pages.dart';
 
 class Wallet extends StatefulWidget {
   Wallet({super.key});
@@ -87,6 +90,48 @@ class _WalletState extends State<Wallet> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  SizedBox(
+                    height: 20,
+                  ),
+                  CustomContainer(
+                    width: Utils.width(context),
+                    buttonPrimaryColor: DynamicColors.buttonColor,
+                    buttonSecondaryColor: DynamicColors.buttonColor,
+                    isGradient: true,
+                    buttonGradientColor1: DynamicColors.buttonPrimaryColor,
+                    buttonGradientColor2: DynamicColors.buttonSecondaryColor,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 20, horizontal: 20),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Purchase Coins",
+                            style: josefRegular(
+                                color: DynamicColors.buttonColor, fontSize: 25),
+                            textAlign: TextAlign.center,
+                          ),
+                          SizedBox(
+                            width: 150,
+                            child: CustomButton(
+                              text: "Buy",
+                              isLong: true,
+                              onTap: () {
+                                Get.toNamed(Routes.shop);
+                              },
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 12, horizontal: 20),
+                              borderColor: Colors.transparent,
+                              borderRadius: BorderRadius.circular(10),
+                              style: skranjiBold(
+                                  color: Colors.white, fontSize: 17),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                   SizedBox(
                     height: 20,
                   ),

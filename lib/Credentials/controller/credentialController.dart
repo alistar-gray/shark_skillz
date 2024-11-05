@@ -108,8 +108,8 @@ class CredentialController extends GetxController {
       signUpPasswordController.clear();
       file.value = XFile(dummyProfile);
       BotToast.showText(text: "Register Successfully");
-      Get.offAllNamed(Routes.otpScreen,arguments: {
-        "toDashboard":model.data!.userDetails!.isTopic == 0?false:true
+      Get.offAllNamed(Routes.otpScreen, arguments: {
+        "toDashboard": model.data!.userDetails!.isTopic == 0 ? false : true
       });
     }
   }
@@ -169,10 +169,11 @@ class CredentialController extends GetxController {
       Api.singleton.sp
           .write('email', response.data['data']['user_details']['email']);
       Api.singleton.sp.write('id', response.data['data']['user_details']['id']);
+      Api.singleton.sp.write("guest", false);
       if (model.data!.userDetails!.emailVerifiedAt == null) {
         resendOtp("email_otp");
-        Get.offAllNamed(Routes.otpScreen,arguments: {
-          "toDashboard":model.data!.userDetails!.isTopic == 0?false:true
+        Get.offAllNamed(Routes.otpScreen, arguments: {
+          "toDashboard": model.data!.userDetails!.isTopic == 0 ? false : true
         });
       } else if (model.data!.userDetails!.isTopic == 0) {
         Get.offAllNamed(Routes.welcome);
@@ -212,7 +213,8 @@ class CredentialController extends GetxController {
     }
   }
 
-  resendOtp(type, {email, token, fromReset = false,toDashboard = false}) async {
+  resendOtp(type,
+      {email, token, fromReset = false, toDashboard = false}) async {
     form.FormData formData = form.FormData.fromMap({
       "email": email ?? Api.singleton.sp.read("email"),
       "type": type,
@@ -225,9 +227,8 @@ class CredentialController extends GetxController {
       if (fromReset == true) {
         Get.toNamed(Routes.resetPassword);
       } else {
-        Get.offAllNamed(Routes.otpScreen,arguments: {
-          "toDashboard":toDashboard
-        });
+        Get.offAllNamed(Routes.otpScreen,
+            arguments: {"toDashboard": toDashboard});
       }
     }
   }

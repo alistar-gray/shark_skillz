@@ -142,6 +142,8 @@ class Profile extends StatelessWidget {
                                 Api.singleton.sp.write("isWalletDialog", false);
 
                                 Get.back();
+
+                                controller.dashboardIndex.value = 0;
                               },
                               padding: EdgeInsets.symmetric(
                                   vertical: 12, horizontal: 30),

@@ -344,7 +344,7 @@ class OceansList extends StatelessWidget {
                                         : Center(
                                             child: Text(
                                               controller.oceansStagesModel!
-                                                  .data![index].stage
+                                                  .data![index].stageNumber
                                                   .toString(),
                                               style: skranjiRegular(
                                                   color: DynamicColors
@@ -403,10 +403,8 @@ class OceansList extends StatelessWidget {
                                       alignment: Alignment(-2.2, -10),
                                       child: CustomPaint(
                                         size: Size(33, 77),
-                                        painter: controller
-                                                    .oceansStagesModel!
-                                                    .data![index]
-                                                    .isStageComplete ==
+                                        painter: controller.oceansStagesModel!
+                                                    .data![index].userStars ==
                                                 null
                                             ? ThirdStar(
                                                 firstStar: null,
@@ -417,8 +415,9 @@ class OceansList extends StatelessWidget {
                                                 firstStar: int.parse(controller
                                                             .oceansStagesModel!
                                                             .data![index]
-                                                            .isStageComplete!
-                                                            .stars!) >=
+                                                            .userStars!
+                                                            .stars!
+                                                            .toString()) >=
                                                         1
                                                     ? DynamicColors
                                                         .buttonSecondaryColor
@@ -426,8 +425,9 @@ class OceansList extends StatelessWidget {
                                                 secondStar: int.parse(controller
                                                             .oceansStagesModel!
                                                             .data![index]
-                                                            .isStageComplete!
-                                                            .stars!) >=
+                                                            .userStars!
+                                                            .stars!
+                                                            .toString()) >=
                                                         2
                                                     ? DynamicColors
                                                         .buttonSecondaryColor
@@ -435,8 +435,9 @@ class OceansList extends StatelessWidget {
                                                 thirdStar: int.parse(controller
                                                             .oceansStagesModel!
                                                             .data![index]
-                                                            .isStageComplete!
-                                                            .stars!) >=
+                                                            .userStars!
+                                                            .stars!
+                                                            .toString()) >=
                                                         3
                                                     ? DynamicColors
                                                         .buttonSecondaryColor

@@ -91,7 +91,8 @@ class _AchievementProgressState extends State<AchievementProgress> {
                   : Column(
                       children: [
                         Text(
-                          "Finish ${singleBadgeModel!.data!.badge!.goalName!} challenge to unlock this achievement",
+                          singleBadgeModel!.data!.badge!.description!,
+                          // "Finish ${singleBadgeModel!.data!.badge!.goalName!} challenge to unlock this achievement",
                           textAlign: TextAlign.center,
                           style: josefRegular(color: Colors.white),
                         ),

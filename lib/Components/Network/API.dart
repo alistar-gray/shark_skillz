@@ -162,7 +162,7 @@ class Api {
       bool firstTime = false,
       int? rand,
       fullUrl}) async {
-    if (isProgressShow == false) {
+    if (isProgressShow == true) {
       showLoading();
     }
     // if(fullUrl != null){

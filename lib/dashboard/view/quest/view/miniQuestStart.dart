@@ -200,21 +200,21 @@ class _QuizLessonDataState extends State<QuizLessonData> {
                         SizedBox(
                           height: 20,
                         ),
-                        Row(
-                          children: [
-                            SvgPicture.asset("assets/whiteWatch.svg"),
-                            SizedBox(
-                              width: 10,
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(top: 2),
-                              child: Text(
-                                "5 minutes",
-                                style: josefRegular(),
-                              ),
-                            ),
-                          ],
-                        ),
+                        // Row(
+                        //   children: [
+                        //     SvgPicture.asset("assets/whiteWatch.svg"),
+                        //     SizedBox(
+                        //       width: 10,
+                        //     ),
+                        //     Padding(
+                        //       padding: const EdgeInsets.only(top: 2),
+                        //       child: Text(
+                        //         "5 minutes",
+                        //         style: josefRegular(),
+                        //       ),
+                        //     ),
+                        //   ],
+                        // ),
                       ],
                     ),
                   ),

@@ -310,7 +310,7 @@ class Leaderboard extends StatelessWidget {
                                       const EdgeInsets.symmetric(vertical: 10),
                                   child: Center(
                                     child: Text(
-                                      "${data.correctAnswer! > data.questionsCount! ? data.questionsCount : data.correctAnswer}/${data.questionsCount}",
+                                      "${data.correctAnswer! > data.questionsCount! ? data.questionsCount : data.correctAnswer}/${data.totalQuestions}",
                                       style: skranjiRegular(
                                           color: DynamicColors
                                               .buttonSecondaryColor),

@@ -40,7 +40,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   RxBool hasMoreItems = true.obs;
   int totalQuestions = 0;
   int remainingQuestions = 0;
-
+  RxInt dashboardIndex = 0.obs;
 //for quest
   var minutes = 0.obs;
   var seconds = 0.obs;
@@ -351,7 +351,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
 
   ///InAppPurchase
 
-  getAllOceans({bool noUpdate = false}) async {
+  getAllOceans({bool noUpdate = false, bool fromCourses = false}) async {
     oceansModel = await dashboardData.getTopicOceans();
     oceansModel!.data!.sort((a, b) => a.updatedAt!.compareTo(b.updatedAt!));
     if (noUpdate == false) {
@@ -370,6 +370,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
             noUpdate: true);
       }
     }
+    update();
   }
 
   getOceansStages(oceanId) async {
@@ -407,6 +408,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
     int oceanId, {
     bool noUpdate = false,
     isProgressShow = true,
+    bool fromCourses = false,
   }) async {
     getChallenges(oceanId);
     getQuest(oceanId);
@@ -414,7 +416,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
     final response = await dashboardData.selectOceanStage(oceanId,
         isProgressShow: isProgressShow);
     if (response.statusCode == 200) {
-      getAllOceans(noUpdate: true);
+      getAllOceans(noUpdate: true, fromCourses: fromCourses);
       // if (noUpdate == false) {
       //   String name = response.data["data"]["ocean"]["name"];
       //   for (var e in oceansModel!.data!) {
@@ -474,14 +476,19 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
 
       var result = await dashboardData.getTransactionHistory(currentPage.value);
 
-      currentPage.value++;
-
       isLoading.value = false;
 
       if (result.data?.data?.isNotEmpty == true) {
-        transactionHistoryModel.update((model) {
-          model?.data?.data?.addAll(result.data!.data!);
-        });
+        if (currentPage.value == 1) {
+          transactionHistoryModel.value = result;
+        } else {
+          transactionHistoryModel.update((model) {
+            model!.data!.data!.addAll(result.data!.data!);
+            // model?.data?.addAll(result.data!.data!);
+            print(transactionHistoryModel);
+          });
+        }
+        currentPage.value++;
       } else {
         hasMoreItems.value = false;
         BotToast.showText(

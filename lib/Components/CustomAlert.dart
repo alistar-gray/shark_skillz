@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
+import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:flutter/material.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
@@ -174,6 +175,7 @@ notAvailableFeature(context, {VoidCallback? onTap}) {
                 text: "Sign Up",
                 isLong: true,
                 onTap: () {
+                  // Api.singleton.sp.write("guest", false);
                   Get.offAllNamed(Routes.signUpScreen);
                 },
                 padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
@@ -403,10 +405,10 @@ dashboardAlert(context, {VoidCallback? onTap, bool isOcean = false}) {
 }
 
 const String oceanString =
-    "Here, you'll find a vast sea of knowledge waiting for you. Dive into different Oceans to learn the skills that truly matter. Each Ocean offers at least 15 stages, and you can start exploring any stage for just 10 SharkCoins. If you answer 4 or more questions correct throughout the stage you earn 20 coin as a reward. Ready to make a splash? Let's get started!";
+    "Here you'll find a vast sea of knowledge waiting for you.If you answer 4 or more questions correct throughout the stage you earn 20 shark coins as a reward as well as unlocking the next stage.";
 
 const String dashboardString =
-    "Dive deep into the ocean of knowledge with skillz that will transform you into a real-world shark! From mastering business and finance to navigating the seas of crypto and A.I., our app equips you with the tools to succeed. Ready to become the next Elon Musk? Your journey starts here!";
+    "Dive deep into the ocean of knowledge with skillz that will transform you into a real-world shark! From mastering business and finance to navigating the seas of crypto and AI, our app equips you with the tools to succeed. Ready to become the next Elon Musk? Your journey starts here!";
 
 const String challengeStringTitle =
     "The Challenge section is where you can test your skills against other users!";

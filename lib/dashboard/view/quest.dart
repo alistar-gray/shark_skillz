@@ -219,7 +219,7 @@ class Quest extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(vertical: 10),
                             child: Center(
                               child: Text(
-                                "${data.correctAnswer! > data.questionsCount! ? data.questionsCount : data.correctAnswer}/${data.questionsCount}",
+                                "${data.correctAnswer! > data.questionsCount! ? data.questionsCount : data.correctAnswer}/${data.totalQuestions}",
                                 style: skranjiRegular(
                                     color: DynamicColors.buttonSecondaryColor),
                               ),
@@ -234,7 +234,7 @@ class Quest extends StatelessWidget {
                           onTap: () {
                             alertCustomMethod(context,
                                 titleText:
-                                    "It cost 10 shark coins to enter a quest but you do earn 20 shark coins if you get more than 8/10.Are you sure you want to proceed?",
+                                    "It cost 10 shark coins to enter a quest but you do earn 20 shark coins if you get more than 8/10. Are you sure you want to proceed?",
                                 buttonText: "Yes",
                                 buttonText2: "No", click: () {
                               Get.back();

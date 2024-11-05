@@ -494,7 +494,9 @@ class _QuestQuizState extends State<QuestQuiz> {
                                                   .length -
                                               1) {
                                         // _timer?.cancel();
-                                        controller.timer!.cancel();
+                                        if (type == "challenge") {
+                                          controller.timer!.cancel();
+                                        }
                                         // int timeText = count;
 
                                         if (index >=
