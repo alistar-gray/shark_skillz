@@ -97,10 +97,27 @@ class QuizLessonData extends StatefulWidget {
   State<QuizLessonData> createState() => _QuizLessonDataState();
 }
 
-class _QuizLessonDataState extends State<QuizLessonData> {
+class _QuizLessonDataState extends State<QuizLessonData>
+    with WidgetsBindingObserver {
   DashboardController controller = Get.find();
 
   final AudioPlayerService audioService = Get.find<AudioPlayerService>();
+  @override
+  void initState() {
+    WidgetsBinding.instance.addObserver(this);
+    super.initState();
+  }
+
+  // loadAudio() {
+  //   audioService.play(widget.stage.lessonAudio!);
+  //   print(audioService.playerState);
+  // }
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      audioService.pause(); // Stop or pause audio when app goes to background
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

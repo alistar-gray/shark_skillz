@@ -23,7 +23,6 @@ class OceanScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print("width is ${Utils.width(context)}");
     return GetBuilder<DashboardController>(builder: (controller) {
       if (controller.oceansStagesModel == null) {
         return Center(
@@ -359,10 +358,8 @@ class OceansList extends StatelessWidget {
                                       alignment: Alignment(1, -10),
                                       child: CustomPaint(
                                         size: Size(33, 77),
-                                        painter: controller
-                                                    .oceansStagesModel!
-                                                    .data![index]
-                                                    .isStageComplete ==
+                                        painter: controller.oceansStagesModel!
+                                                    .data![index].userStars ==
                                                 null
                                             ? TopStar(
                                                 firstStar: null,
@@ -373,8 +370,9 @@ class OceansList extends StatelessWidget {
                                                 firstStar: int.parse(controller
                                                             .oceansStagesModel!
                                                             .data![index]
-                                                            .isStageComplete!
-                                                            .stars!) >=
+                                                            .userStars!
+                                                            .stars!
+                                                            .toString()) >=
                                                         3
                                                     ? DynamicColors
                                                         .buttonSecondaryColor
@@ -382,8 +380,9 @@ class OceansList extends StatelessWidget {
                                                 secondStar: int.parse(controller
                                                             .oceansStagesModel!
                                                             .data![index]
-                                                            .isStageComplete!
-                                                            .stars!) >=
+                                                            .userStars!
+                                                            .stars!
+                                                            .toString()) >=
                                                         2
                                                     ? DynamicColors
                                                         .buttonSecondaryColor
@@ -391,8 +390,9 @@ class OceansList extends StatelessWidget {
                                                 thirdStar: int.parse(controller
                                                             .oceansStagesModel!
                                                             .data![index]
-                                                            .isStageComplete!
-                                                            .stars!) >=
+                                                            .userStars!
+                                                            .stars!
+                                                            .toString()) >=
                                                         1
                                                     ? DynamicColors
                                                         .buttonSecondaryColor
@@ -412,12 +412,11 @@ class OceansList extends StatelessWidget {
                                                 thirdStar: null,
                                               )
                                             : ThirdStar(
-                                                firstStar: int.parse(controller
+                                                firstStar: controller
                                                             .oceansStagesModel!
                                                             .data![index]
                                                             .userStars!
-                                                            .stars!
-                                                            .toString()) >=
+                                                            .stars! >=
                                                         1
                                                     ? DynamicColors
                                                         .buttonSecondaryColor
