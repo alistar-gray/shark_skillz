@@ -55,6 +55,7 @@ class Welcome extends StatelessWidget {
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(10),
                                   color: DynamicColors.buttonColor),
+                              //changes$
                               child: Text(
                                 "My name is Z! Welcome to SharkSkillz, the place to learn Business, Finance, Crypto, AI and Life skillz. Dive into our Oceans, Challenges and Quests and learn the skillz that matter.",
                                 textAlign: TextAlign.center,
