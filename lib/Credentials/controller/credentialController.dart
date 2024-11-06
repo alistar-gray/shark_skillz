@@ -207,6 +207,7 @@ class CredentialController extends GetxController {
         if (toDashboard == false) {
           Get.offAllNamed(Routes.welcome);
         } else {
+          Api.singleton.sp.write("guest", false);
           Get.offAllNamed(Routes.dashboard);
         }
       }
