@@ -69,8 +69,6 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
 
   @override
   void dispose() {
-    controller.timer?.cancel();
-
     audioService.stop();
 
     super.dispose();
@@ -416,7 +414,7 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
                                           horizontal: 10, vertical: 15),
                                       child: Center(
                                         child: Text(
-                                          "Continue",
+                                          "Submit",
                                           style: skranjiRegular(
                                               fontSize: 16,
                                               color: DynamicColors
@@ -467,7 +465,7 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
 
   onButtonTab() {
     animationsAlert(
-        stageId: widget.stage.id,
+        stageId: widget.stage.stageId,
         fromStage: true,
         answerId: answerId,
         context: context,

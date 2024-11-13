@@ -32,6 +32,7 @@ import 'package:dio/dio.dart' as form;
 import 'package:http_parser/http_parser.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 
+import '../../Components/CustomAlert.dart';
 import '../model/miniQuestModel.dart';
 
 class DashboardController extends GetxController with WidgetsBindingObserver {
@@ -41,11 +42,6 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   int totalQuestions = 0;
   int remainingQuestions = 0;
   RxInt dashboardIndex = 0.obs;
-//for quest
-  var minutes = 0.obs;
-  var seconds = 0.obs;
-  Timer? timer;
-/////
 
   RxInt indexed = 0.obs;
 
@@ -166,33 +162,6 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   //   player!.setReleaseMode(ReleaseMode.stop);
   //   _initStreams();
   // }
-
-  void startTimer(int initialMinutes) {
-    minutes.value = initialMinutes;
-    seconds.value = 0;
-
-    timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      if (seconds.value == 0) {
-        if (minutes.value == 0) {
-          timer.cancel();
-        } else {
-          minutes.value -= 1;
-          seconds.value = 59;
-        }
-      } else {
-        seconds.value -= 1;
-      }
-    });
-  }
-
-  int stopTimer() {
-    timer?.cancel();
-    var time = (minutes.value * 60) + seconds.value;
-
-    print(time);
-    return time;
-    // return "${minutes.value.toString().padLeft(2, '0')}:${seconds.value.toString().padLeft(2, '0')}";
-  }
 
   /////////////
   ///InAppPurchase

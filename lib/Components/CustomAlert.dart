@@ -2,12 +2,10 @@ import 'package:bot_toast/bot_toast.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
-import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:flutter/material.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:sharkSkills/Components/utils.dart';
-import 'package:sharkSkills/Components/videoComponent.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 
 void alertMethod(
@@ -414,9 +412,9 @@ void animationsAlert(
     bool fromChallenge = false,
     bool isCorrect = false,
     String? level,
-    required int? answerId,
+    int? answerId,
     int? stageId}) {
-  if (answerId == null) {
+  if (answerId == null && !fromChallenge) {
     BotToast.showText(text: "Please select any answer");
     return;
   }
@@ -507,25 +505,43 @@ void animationsAlert(
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              isCorrect
-                  ? "Great job! That's the correct answer!"
-                  : "Oops, that's not the correct answer.",
-              style: TextStyle(
-                fontSize: 25,
-                color: Colors.white,
-                fontWeight: FontWeight.w100,
-                fontFamily: 'josefRegular',
-                shadows: [
-                  Shadow(
-                    offset: Offset(2.0, 2.0),
-                    blurRadius: 4.0,
-                    color: Colors.black54,
+            fromChallenge
+                ? Text(
+                    "Oops, time up!",
+                    style: TextStyle(
+                      fontSize: 25,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w100,
+                      fontFamily: 'josefRegular',
+                      shadows: [
+                        Shadow(
+                          offset: Offset(2.0, 2.0),
+                          blurRadius: 4.0,
+                          color: Colors.black54,
+                        ),
+                      ],
+                    ),
+                    textAlign: TextAlign.center,
+                  )
+                : Text(
+                    isCorrect
+                        ? "Great job! That's the correct answer!"
+                        : "Oops, that's not the correct answer.",
+                    style: TextStyle(
+                      fontSize: 25,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w100,
+                      fontFamily: 'josefRegular',
+                      shadows: [
+                        Shadow(
+                          offset: Offset(2.0, 2.0),
+                          blurRadius: 4.0,
+                          color: Colors.black54,
+                        ),
+                      ],
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                ],
-              ),
-              textAlign: TextAlign.center,
-            ),
             Image.asset(gifPath!),
             SizedBox(height: 20),
             SizedBox(
@@ -541,7 +557,7 @@ void animationsAlert(
                   onPressed?.call();
                 },
                 child: Text(
-                  "Yes",
+                  "Continue",
                   style:
                       TextStyle(color: DynamicColors.whiteColor, fontSize: 20),
                 ),
@@ -563,52 +579,38 @@ String? determineGifPath({
   required int? stageId,
 }) {
   if (fromStage) {
-    if (stageId == null) return "assets/gifs/rotation.gif";
-    if (stageId >= 1 && stageId <= 3) {
-      return isCorrect
-          ? "assets/gifs/rotation1.gif"
-          : "assets/gifs/rotation2.gif";
+    // if (stageId == null) return "assets/gifs/rotation.gif";
+    if (stageId! >= 1 && stageId <= 3) {
+      return isCorrect ? Gifs.dancingLilz : Gifs.despondentSighLilz;
     } else if (stageId >= 4 && stageId <= 5) {
       return isCorrect
-          ? "assets/gifs/rotation3.gif"
-          : "assets/gifs/rotation4.gif";
+          ? Gifs.dancingLilz
+
+          ///ye change krna hay
+          : Gifs.tearfuleyesLilz;
     } else if (stageId >= 6 && stageId <= 8) {
-      return isCorrect
-          ? "assets/gifs/rotation5.gif"
-          : "assets/gifs/rotation6.gif";
+      return isCorrect ? Gifs.moonMrsz : Gifs.sadMrsz;
     } else if (stageId >= 9 && stageId <= 10) {
-      return isCorrect
-          ? "assets/gifs/rotation7.gif"
-          : "assets/gifs/rotation8.gif";
+      return isCorrect ? Gifs.wineMrsz : Gifs.cryingMrsz;
     } else if (stageId >= 11 && stageId <= 13) {
-      return isCorrect
-          ? "assets/gifs/rotation9.gif"
-          : "assets/gifs/rotation10.gif";
+      return isCorrect ? Gifs.victoryFinsZ : Gifs.tearfulEyesZ;
     } else if (stageId >= 14 && stageId <= 15) {
-      return isCorrect
-          ? "assets/gifs/rotation11.gif"
-          : "assets/gifs/rotation12.gif";
+      return isCorrect ? Gifs.starShowerZ : Gifs.slumpedShoulderZ;
     } else {
       return "assets/gifs/rotation.gif";
     }
   } else if (fromQuest) {
     if (level == "easy") {
-      return isCorrect
-          ? "assets/gifs/rotation13.gif"
-          : "assets/gifs/rotation14.gif";
+      return isCorrect ? Gifs.jumpingLilz : Gifs.despondentSighLilz;
     } else if (level == "medium") {
-      return isCorrect
-          ? "assets/gifs/rotation15.gif"
-          : "assets/gifs/rotation16.gif";
+      return isCorrect ? Gifs.sexyDancingMrsz : Gifs.sadMrsz;
     } else if (level == "hard") {
-      return isCorrect
-          ? "assets/gifs/rotation17.gif"
-          : "assets/gifs/rotation18.gif";
+      return isCorrect ? Gifs.dancingZ : Gifs.tearfulEyesZ;
     } else {
       return "assets/gifs/rotation.gif";
     }
   } else if (fromChallenge) {
-    return "assets/gifs/rotation19.gif";
+    return Gifs.starShowerZ;
   } else {
     return "assets/gifs/rotation.gif";
   }
@@ -636,3 +638,34 @@ const String loremIpsumString =
     "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, \n\nLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,\n\nLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,";
 const String loremIpsumString2 =
     "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,\n\nLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,";
+
+class Gifs {
+  static String despondentSighLilz = "assets/gifs/lilZ/despondentSigh.gif";
+  static String excirciseLilz = "assets/gifs/lilZ/excircise.gif";
+  static String hoppingHighLilz = "assets/gifs/lilZ/hoppingHigh.gif";
+  static String jumpingLilz = "assets/gifs/lilZ/jumping.gif";
+  static String dancingLilz = "assets/gifs/lilZ/dancing.gif";
+  static String moonWalkLilz = "assets/gifs/lilZ/moonWalk.gif";
+  static String spinningJumpingLilz = "assets/gifs/lilZ/spinningJumping.gif";
+  static String tearfuleyesLilz = "assets/gifs/lilZ/tearfuleyes.gif";
+
+  static String hoppingHighFiveMrsz = "assets/gifs/mrsZ/hoppingHighFive.gif";
+  static String moonMrsz = "assets/gifs/mrsZ/moon.gif";
+  static String cryingMrsz = "assets/gifs/mrsZ/crying.gif";
+  static String jumpingMrsz = "assets/gifs/mrsZ/jumping.gif";
+  static String sadMrsz = "assets/gifs/mrsZ/sad.gif";
+  static String sexyDancingMrsz = "assets/gifs/mrsZ/sexyDancing.gif";
+  static String vivtoryWinsMrsz = "assets/gifs/mrsZ/vivtoryWins.gif";
+  static String wineMrsz = "assets/gifs/mrsZ/wine.gif";
+
+  static String dancingZ = "assets/gifs/z/dancing.gif";
+  static String hoppingHighFiveZ = "assets/gifs/z/hoppingHighFive.gif";
+  static String jumpingZ = "assets/gifs/z/jumping.gif";
+  static String jumpingJacksZ = "assets/gifs/z/jumpingJacks.gif";
+  static String rotation2Z = "assets/gifs/z/rotation2.gif";
+  static String slumpedShoulderZ = "assets/gifs/z/slumpedShoulder.gif";
+  static String starShowerZ = "assets/gifs/z/starShower.gif";
+  static String tearfulEyesZ = "assets/gifs/z/tearfulEyes.gif";
+  static String victoryFinsZ = "assets/gifs/z/victoryFins.gif";
+  static String wavingHandsZ = "assets/gifs/z/wavingHands.gif";
+}

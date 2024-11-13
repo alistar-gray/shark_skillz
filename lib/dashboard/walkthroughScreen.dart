@@ -245,6 +245,7 @@ class _WalkthroughscreenState extends State<Walkthroughscreen> {
                         controller.dashboardIndex.value++;
                         if (controller.dashboardIndex.value == 4) {
                           Api.singleton.sp.write("isOceanDialog", true);
+                          Api.singleton.sp.write("fromSignup", false);
                         }
                       },
                       padding:
