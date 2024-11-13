@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/autoSizeText.dart';
@@ -87,7 +86,6 @@ josefLight(
       letterSpacing: latterSpacing ?? 0,
       overflow: textOverflow);
 }
-
 
 autoSizeTextWidget(
     {String? text, double? fontSize, double? maxFontSize, otherStyling}) {

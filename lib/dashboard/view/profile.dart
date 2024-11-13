@@ -140,6 +140,7 @@ class Profile extends StatelessWidget {
                                     .write("isChallengeDialog", false);
                                 Api.singleton.sp.write("isQuestDialog", false);
                                 Api.singleton.sp.write("isWalletDialog", false);
+                                Api.singleton.sp.write("fromSignup", true);
 
                                 Get.back();
 

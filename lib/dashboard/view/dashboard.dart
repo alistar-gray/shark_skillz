@@ -147,12 +147,12 @@ class _DashboardState extends State<Dashboard> {
                                 ? DynamicColors.buttonSecondaryColor
                                 : DynamicColors.whiteColor)),
                   ],
-                  onSelect: Api.singleton.sp.read("guest") == false &&
-                          (Api.singleton.sp.read("isOceanDialog") == false ||
-                              Api.singleton.sp.read("isOceanDialog") == null)
+                  onSelect: ((Api.singleton.sp.read("guest") == false &&
+                              Api.singleton.sp.read("fromSignup") == true) &&
+                          (Api.singleton.sp.read("isOceanDialog") == null ||
+                              Api.singleton.sp.read("isOceanDialog") == false))
                       ? null
                       : (i) {
-                          print(Api.singleton.sp.read("isOceanDialog"));
                           // if (i == 0) {
                           //   if (Api.singleton.sp.read("guest") == false &&
                           //           Api.singleton.sp.read("isOceanDialog") ==
@@ -234,11 +234,13 @@ class _DashboardState extends State<Dashboard> {
             );
           }),
           body: Obx(() {
+            //
             return IndexedStack(
                 index: controller.dashboardIndex.value,
-                children: (Api.singleton.sp.read("guest") == false &&
-                            Api.singleton.sp.read("isOceanDialog") == null ||
-                        Api.singleton.sp.read("isOceanDialog") == false)
+                children: ((Api.singleton.sp.read("guest") == false &&
+                            Api.singleton.sp.read("fromSignup") == true) &&
+                        (Api.singleton.sp.read("isOceanDialog") == null ||
+                            Api.singleton.sp.read("isOceanDialog") == false))
                     ? walkthroughScreen
                     : dashBoardScreens
                 // [

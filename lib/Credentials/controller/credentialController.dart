@@ -170,6 +170,7 @@ class CredentialController extends GetxController {
           .write('email', response.data['data']['user_details']['email']);
       Api.singleton.sp.write('id', response.data['data']['user_details']['id']);
       Api.singleton.sp.write("guest", false);
+      Api.singleton.sp.write("fromSignup", false);
       if (model.data!.userDetails!.emailVerifiedAt == null) {
         resendOtp("email_otp");
         Get.offAllNamed(Routes.otpScreen, arguments: {
@@ -205,6 +206,7 @@ class CredentialController extends GetxController {
         Get.offAllNamed(Routes.loginScreen);
       } else {
         if (toDashboard == false) {
+          Api.singleton.sp.write("fromSignup", true);
           Get.offAllNamed(Routes.welcome);
         } else {
           Api.singleton.sp.write("guest", false);

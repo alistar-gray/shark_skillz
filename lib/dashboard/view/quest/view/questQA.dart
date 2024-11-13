@@ -67,8 +67,6 @@ class _QuestQAState extends State<QuestQA> {
 
   @override
   void dispose() {
-    controller.timer?.cancel();
-
     audioService.stop();
 
     super.dispose();
@@ -413,7 +411,7 @@ class _QuestQAState extends State<QuestQA> {
                                           horizontal: 10, vertical: 15),
                                       child: Center(
                                         child: Text(
-                                          "Continue",
+                                          "Submit",
                                           style: skranjiRegular(
                                               fontSize: 16,
                                               color: DynamicColors
@@ -465,107 +463,80 @@ class _QuestQAState extends State<QuestQA> {
   }
 
   onButtonTab() {
-    if (answerId == null) {
-      BotToast.showText(text: "Please select any answer");
-      return;
-    }
+    animationsAlert(
+        stageId: widget.stage.stageId,
+        fromStage: true,
+        answerId: answerId,
+        context: context,
+        isCorrect: isCorrect == 1 ? true : false,
+        onPressed: () {
+          if (pageIndex.value >= widget.stage.questions!.length - 1) {
+            _timer?.cancel();
+            // int timeText = _counter.value;
 
-    alertButtonMethod(context,
-        titleText: isCorrect == 1 ? "Asnwer is correct" : "Asnwer is wrong",
-        theme: Colors.black,
-        childrenData: [
-          SizedBox(
-            height: 20,
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CustomButton(
-                  text: "OK",
-                  isLong: true,
-                  onTap: () {
-                    if (pageIndex.value >= widget.stage.questions!.length - 1) {
-                      ///TODO
-                      _timer?.cancel();
-                      int timeText = _counter.value;
+            if (widget.index >= controller.stagesModel!.data!.length - 1) {
+              controller.addQuestionAnswer(oceanId!, answerId!, questionId!,
+                  lessonId!, widget.stage.stageId!);
+              oceanId = null;
+              answerId = null;
+              questionId = null;
+              lessonId = null;
+              controller
+                  .completeLesson(widget.stage.oceanId!, widget.stage.id!,
+                      widget.stage.stageId!)
+                  .then((v) {
+                controller.getUserDetails();
+                controller.getMiniQuiz(
+                    widget.stage.stageId!, widget.stage.oceanId!);
+                audioService.stop();
+                Get.offNamed(
+                  Routes.miniQuizStart,
+                  // arguments: {
+                  //   "id": widget.stage.id,
+                  //   "timeText": timeText
+                  // }
+                );
+                // Get.offNamed(Routes.completeQuest,
+                //     arguments: {
+                //       "id": widget.stage.id,
+                //       "timeText": timeText
+                //     });
+              });
+            } else {
+              controller.pageController.nextPage(
+                  duration: Duration(milliseconds: 10), curve: Curves.linear);
+              controller.addQuestionAnswer(oceanId!, answerId!, questionId!,
+                  lessonId!, widget.stage.stageId!);
+              oceanId = null;
+              answerId = null;
+              questionId = null;
+              lessonId = null;
+              controller.completeLesson(widget.stage.oceanId!, widget.stage.id!,
+                  widget.stage.stageId!);
+              audioService.stop();
 
-                      if (widget.index >=
-                          controller.stagesModel!.data!.length - 1) {
-                        controller.addQuestionAnswer(oceanId!, answerId!,
-                            questionId!, lessonId!, widget.stage.stageId!);
-                        oceanId = null;
-                        answerId = null;
-                        questionId = null;
-                        lessonId = null;
-                        controller
-                            .completeLesson(widget.stage.oceanId!,
-                                widget.stage.id!, widget.stage.stageId!)
-                            .then((v) {
-                          controller.getUserDetails();
-                          controller.getMiniQuiz(
-                              widget.stage.stageId!, widget.stage.oceanId!);
-                          audioService.stop();
-                          Get.offNamed(
-                            Routes.miniQuizStart,
-                            // arguments: {
-                            //   "id": widget.stage.id,
-                            //   "timeText": timeText
-                            // }
-                          );
-                          // Get.offNamed(Routes.completeQuest,
-                          //     arguments: {
-                          //       "id": widget.stage.id,
-                          //       "timeText": timeText
-                          //     });
-                        });
-                      } else {
-                        controller.pageController.nextPage(
-                            duration: Duration(milliseconds: 10),
-                            curve: Curves.linear);
-                        controller.addQuestionAnswer(oceanId!, answerId!,
-                            questionId!, lessonId!, widget.stage.stageId!);
-                        oceanId = null;
-                        answerId = null;
-                        questionId = null;
-                        lessonId = null;
-                        controller.completeLesson(widget.stage.oceanId!,
-                            widget.stage.id!, widget.stage.stageId!);
-                        audioService.stop();
+              controller.indexed.value = 0;
 
-                        controller.indexed.value = 0;
-
-                        ///Todo
-                      }
-                    } else {
-                      if (answerId != null) {
-                        controller.addQuestionAnswer(oceanId!, answerId!,
-                            questionId!, lessonId!, widget.stage.stageId!);
-                        oceanId = null;
-                        answerId = null;
-                        questionId = null;
-                        lessonId = null;
-                        audioService.stop();
-                        carouselIndex = carouselIndex + 1;
-                        carouselController.nextPage();
-                      } else {
-                        BotToast.showText(text: "Please select any answer");
-                      }
-                    }
-                    audioService.stop();
-                    Get.back();
-                  },
-                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 30),
-                  borderColor: Colors.transparent,
-                  borderRadius: BorderRadius.circular(10),
-                  style: skranjiBold(
-                      color: DynamicColors.buttonSecondaryColor, fontSize: 15),
-                ),
-              ],
-            ),
-          ),
-        ]);
+              ///Todo
+            }
+          } else {
+            if (answerId != null) {
+              controller.addQuestionAnswer(oceanId!, answerId!, questionId!,
+                  lessonId!, widget.stage.stageId!);
+              oceanId = null;
+              answerId = null;
+              questionId = null;
+              lessonId = null;
+              audioService.stop();
+              carouselIndex = carouselIndex + 1;
+              carouselController.nextPage();
+            } else {
+              BotToast.showText(text: "Please select any answer");
+            }
+          }
+          audioService.stop();
+          Get.back();
+        });
   }
 }
 
