@@ -493,147 +493,238 @@ class _QuestQuizState extends State<QuestQuiz> {
                                       vertical: 10, horizontal: 20),
                                   child: CustomContainer(
                                     onTap: () {
-                                      if (answerId == null) {
-                                        BotToast.showText(
-                                            text: "Please select any answer");
-                                        return;
-                                      }
-                                      alertButtonMethod(context,
-                                          titleText: isCorrect == 1
-                                              ? "Asnwer is correct"
-                                              : "Asnwer is wrong",
-                                          theme: Colors.black,
-                                          childrenData: [
-                                            SizedBox(
-                                              height: 20,
-                                            ),
-                                            Padding(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 20),
-                                              child: Row(
-                                                children: [
-                                                  CustomButton(
-                                                    text: "Yes",
-                                                    isLong: true,
-                                                    onTap: () {
-                                                      if (pageIndex.value >=
-                                                          controller
-                                                                  .questionsModel!
-                                                                  .questions!
-                                                                  .length -
-                                                              1) {
-                                                        // _timer?.cancel();
-                                                        if (type ==
-                                                            "challenge") {
-                                                          controller.timer!
-                                                              .cancel();
-                                                        }
-                                                        // int timeText = count;
+                                      animationsAlert(
+                                          answerId: answerId,
+                                          context: context,
+                                          isCorrect:
+                                              isCorrect == 1 ? true : false,
+                                          level: level,
+                                          fromQuest: type != "challenge"
+                                              ? true
+                                              : false,
+                                          fromChallenge: type == "challenge"
+                                              ? true
+                                              : false,
+                                          onPressed: () {
+                                            if (pageIndex.value >=
+                                                controller.questionsModel!
+                                                        .questions!.length -
+                                                    1) {
+                                              // _timer?.cancel();
+                                              if (type == "challenge") {
+                                                controller.timer!.cancel();
+                                              }
+                                              // int timeText = count;
 
-                                                        if (index >=
-                                                            controller
-                                                                    .questionsModel!
-                                                                    .questions!
-                                                                    .length -
-                                                                1) {
-                                                          controller
-                                                              .questAddQuestionAnswer(
-                                                                  oceanId,
-                                                                  answerId!,
-                                                                  questionId!,
-                                                                  type,
-                                                                  questId);
-                                                          answerId = null;
-                                                          questionId = null;
-                                                          int totalSeconds =
-                                                              controller
-                                                                  .stopTimer();
-                                                          audioService.stop();
-                                                          Get.offNamed(
-                                                              Routes
-                                                                  .completeQuest,
-                                                              arguments: {
-                                                                "id": questId,
-                                                                "oceanId":
-                                                                    oceanId,
-                                                                "timeText":
-                                                                    totalSeconds,
-                                                                "type": type,
-                                                              });
-                                                        } else {
-                                                          controller
-                                                              .pageController
-                                                              .nextPage(
-                                                                  duration: Duration(
-                                                                      milliseconds:
-                                                                          10),
-                                                                  curve: Curves
-                                                                      .linear);
-                                                          controller
-                                                              .questAddQuestionAnswer(
-                                                                  oceanId,
-                                                                  answerId!,
-                                                                  questionId!,
-                                                                  type,
-                                                                  questId);
-                                                          answerId = null;
-                                                          questionId = null;
-                                                          controller.indexed
-                                                              .value = 0;
-                                                          audioService.stop();
+                                              if (index >=
+                                                  controller.questionsModel!
+                                                          .questions!.length -
+                                                      1) {
+                                                controller
+                                                    .questAddQuestionAnswer(
+                                                        oceanId,
+                                                        answerId!,
+                                                        questionId!,
+                                                        type,
+                                                        questId);
+                                                answerId = null;
+                                                questionId = null;
+                                                int totalSeconds =
+                                                    controller.stopTimer();
+                                                audioService.stop();
+                                                Get.offNamed(
+                                                    Routes.completeQuest,
+                                                    arguments: {
+                                                      "id": questId,
+                                                      "oceanId": oceanId,
+                                                      "timeText": totalSeconds,
+                                                      "type": type,
+                                                    });
+                                              } else {
+                                                controller.pageController
+                                                    .nextPage(
+                                                        duration: Duration(
+                                                            milliseconds: 10),
+                                                        curve: Curves.linear);
+                                                controller
+                                                    .questAddQuestionAnswer(
+                                                        oceanId,
+                                                        answerId!,
+                                                        questionId!,
+                                                        type,
+                                                        questId);
+                                                answerId = null;
+                                                questionId = null;
+                                                controller.indexed.value = 0;
+                                                audioService.stop();
 
-                                                          ///Todo
-                                                        }
-                                                      } else {
-                                                        if (answerId != null) {
-                                                          controller
-                                                              .questAddQuestionAnswer(
-                                                                  oceanId,
-                                                                  answerId!,
-                                                                  questionId!,
-                                                                  type,
-                                                                  questId);
+                                                ///Todo
+                                              }
+                                            } else {
+                                              if (answerId != null) {
+                                                controller
+                                                    .questAddQuestionAnswer(
+                                                        oceanId,
+                                                        answerId!,
+                                                        questionId!,
+                                                        type,
+                                                        questId);
 
-                                                          answerId = null;
-                                                          questionId = null;
-                                                          lessonId = null;
-                                                          carouselIndex =
-                                                              carouselIndex + 1;
-                                                          controller
-                                                              .nextQuestion();
-                                                          audioService.stop();
-                                                          Get.back();
-                                                          carouselController
-                                                              .nextPage();
-                                                        } else {
-                                                          Get.back();
-                                                          audioService.stop();
-                                                          BotToast.showText(
-                                                              text:
-                                                                  "Please select any answer");
-                                                        }
-                                                      }
-                                                      audioService.stop();
-                                                    },
-                                                    padding:
-                                                        EdgeInsets.symmetric(
-                                                            vertical: 12,
-                                                            horizontal: 30),
-                                                    borderColor:
-                                                        Colors.transparent,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            10),
-                                                    style: skranjiBold(
-                                                        color: DynamicColors
-                                                            .buttonSecondaryColor,
-                                                        fontSize: 15),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ]);
+                                                answerId = null;
+                                                questionId = null;
+                                                lessonId = null;
+                                                carouselIndex =
+                                                    carouselIndex + 1;
+                                                controller.nextQuestion();
+                                                audioService.stop();
+                                                Get.back();
+                                                carouselController.nextPage();
+                                              } else {
+                                                Get.back();
+                                                audioService.stop();
+                                                BotToast.showText(
+                                                    text:
+                                                        "Please select any answer");
+                                              }
+                                            }
+                                            audioService.stop();
+                                          });
+                                      // alertButtonMethod(context,
+                                      //     titleText: isCorrect == 1
+                                      //         ? "Asnwer is correct"
+                                      //         : "Asnwer is wrong",
+                                      //     theme: Colors.black,
+                                      //     childrenData: [
+                                      //       SizedBox(
+                                      //         height: 20,
+                                      //       ),
+                                      //       Padding(
+                                      //         padding:
+                                      //             const EdgeInsets.symmetric(
+                                      //                 horizontal: 20),
+                                      //         child: Row(
+                                      //           children: [
+                                      //             CustomButton(
+                                      //               text: "Yes",
+                                      //               isLong: true,
+                                      //               onTap: () {
+                                      //                 if (pageIndex.value >=
+                                      //                     controller
+                                      //                             .questionsModel!
+                                      //                             .questions!
+                                      //                             .length -
+                                      //                         1) {
+                                      //                   // _timer?.cancel();
+                                      //                   if (type ==
+                                      //                       "challenge") {
+                                      //                     controller.timer!
+                                      //                         .cancel();
+                                      //                   }
+                                      //                   // int timeText = count;
+
+                                      //                   if (index >=
+                                      //                       controller
+                                      //                               .questionsModel!
+                                      //                               .questions!
+                                      //                               .length -
+                                      //                           1) {
+                                      //                     controller
+                                      //                         .questAddQuestionAnswer(
+                                      //                             oceanId,
+                                      //                             answerId!,
+                                      //                             questionId!,
+                                      //                             type,
+                                      //                             questId);
+                                      //                     answerId = null;
+                                      //                     questionId = null;
+                                      //                     int totalSeconds =
+                                      //                         controller
+                                      //                             .stopTimer();
+                                      //                     audioService.stop();
+                                      //                     Get.offNamed(
+                                      //                         Routes
+                                      //                             .completeQuest,
+                                      //                         arguments: {
+                                      //                           "id": questId,
+                                      //                           "oceanId":
+                                      //                               oceanId,
+                                      //                           "timeText":
+                                      //                               totalSeconds,
+                                      //                           "type": type,
+                                      //                         });
+                                      //                   } else {
+                                      //                     controller
+                                      //                         .pageController
+                                      //                         .nextPage(
+                                      //                             duration: Duration(
+                                      //                                 milliseconds:
+                                      //                                     10),
+                                      //                             curve: Curves
+                                      //                                 .linear);
+                                      //                     controller
+                                      //                         .questAddQuestionAnswer(
+                                      //                             oceanId,
+                                      //                             answerId!,
+                                      //                             questionId!,
+                                      //                             type,
+                                      //                             questId);
+                                      //                     answerId = null;
+                                      //                     questionId = null;
+                                      //                     controller.indexed
+                                      //                         .value = 0;
+                                      //                     audioService.stop();
+
+                                      //                     ///Todo
+                                      //                   }
+                                      //                 } else {
+                                      //                   if (answerId != null) {
+                                      //                     controller
+                                      //                         .questAddQuestionAnswer(
+                                      //                             oceanId,
+                                      //                             answerId!,
+                                      //                             questionId!,
+                                      //                             type,
+                                      //                             questId);
+
+                                      //                     answerId = null;
+                                      //                     questionId = null;
+                                      //                     lessonId = null;
+                                      //                     carouselIndex =
+                                      //                         carouselIndex + 1;
+                                      //                     controller
+                                      //                         .nextQuestion();
+                                      //                     audioService.stop();
+                                      //                     Get.back();
+                                      //                     carouselController
+                                      //                         .nextPage();
+                                      //                   } else {
+                                      //                     Get.back();
+                                      //                     audioService.stop();
+                                      //                     BotToast.showText(
+                                      //                         text:
+                                      //                             "Please select any answer");
+                                      //                   }
+                                      //                 }
+                                      //                 audioService.stop();
+                                      //               },
+                                      //               padding:
+                                      //                   EdgeInsets.symmetric(
+                                      //                       vertical: 12,
+                                      //                       horizontal: 30),
+                                      //               borderColor:
+                                      //                   Colors.transparent,
+                                      //               borderRadius:
+                                      //                   BorderRadius.circular(
+                                      //                       10),
+                                      //               style: skranjiBold(
+                                      //                   color: DynamicColors
+                                      //                       .buttonSecondaryColor,
+                                      //                   fontSize: 15),
+                                      //             ),
+                                      //           ],
+                                      //         ),
+                                      //       ),
+                                      //     ]);
                                     },
                                     width: Utils.width(context),
                                     child: Padding(

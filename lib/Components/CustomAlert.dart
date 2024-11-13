@@ -1,3 +1,4 @@
+import 'package:bot_toast/bot_toast.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
@@ -6,6 +7,7 @@ import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:flutter/material.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:sharkSkills/Components/utils.dart';
+import 'package:sharkSkills/Components/videoComponent.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 
 void alertMethod(
@@ -402,6 +404,214 @@ dashboardAlert(context, {VoidCallback? onTap, bool isOcean = false}) {
         isButtonVisible: false,
         isOverlayTapDismiss: false),
   ).show();
+}
+
+void animationsAlert(
+    {required BuildContext context,
+    required Function()? onPressed,
+    bool fromStage = false,
+    bool fromQuest = false,
+    bool fromChallenge = false,
+    bool isCorrect = false,
+    String? level,
+    required int? answerId,
+    int? stageId}) {
+  if (answerId == null) {
+    BotToast.showText(text: "Please select any answer");
+    return;
+  }
+
+  String? gifPath = determineGifPath(
+    fromStage: fromStage,
+    fromQuest: fromQuest,
+    fromChallenge: fromChallenge,
+    isCorrect: isCorrect,
+    level: level,
+    stageId: stageId,
+  );
+
+  // if (fromStage) {
+  //   if (id >= 1 && id <= 3) {
+  //     if (isCorrect) {
+  //       gifPath = "assets/gifs/rotation1.gif";
+  //     } else {
+  //       gifPath = "assets/gifs/rotation2.gif";
+  //     }
+  //   } else if (id >= 4 && id <= 5) {
+  //     if (isCorrect) {
+  //       gifPath = "assets/gifs/rotation3.gif";
+  //     } else {
+  //       gifPath = "assets/gifs/rotation4.gif";
+  //     }
+  //   } else if (id >= 6 && id <= 8) {
+  //     if (isCorrect) {
+  //       gifPath = "assets/gifs/rotation5.gif";
+  //     } else {
+  //       gifPath = "assets/gifs/rotation6.gif";
+  //     }
+  //   } else if (id >= 9 && id <= 10) {
+  //     if (isCorrect) {
+  //       gifPath = "assets/gifs/rotation7.gif";
+  //     } else {
+  //       gifPath = "assets/gifs/rotation8.gif";
+  //     }
+  //   } else if (id >= 11 && id <= 13) {
+  //     if (isCorrect) {
+  //       gifPath = "assets/gifs/rotation9.gif";
+  //     } else {
+  //       gifPath = "assets/gifs/rotation10.gif";
+  //     }
+  //   } else if (id >= 14 && id <= 15) {
+  //     if (isCorrect) {
+  //       gifPath = "assets/gifs/rotation11.gif";
+  //     } else {
+  //       gifPath = "assets/gifs/rotation12.gif";
+  //     }
+  //   } else {
+  //     gifPath = "assets/gifs/rotation.gif";
+  //   }
+  // } else if (fromQuest) {
+  //   if (isEasy) {
+  //     if (isCorrect) {
+  //       gifPath = "assets/gifs/rotation13.gif";
+  //     } else {
+  //       gifPath = "assets/gifs/rotation14.gif";
+  //     }
+  //   } else if (isMedium) {
+  //     if (isCorrect) {
+  //       gifPath = "assets/gifs/rotation15.gif";
+  //     } else {
+  //       gifPath = "assets/gifs/rotation16.gif";
+  //     }
+  //   } else if (isHard) {
+  //     if (isCorrect) {
+  //       gifPath = "assets/gifs/rotation17.gif";
+  //     } else {
+  //       gifPath = "assets/gifs/rotation18.gif";
+  //     }
+  //   } else {
+  //     gifPath = "assets/gifs/rotation.gif";
+  //   }
+  // } else if (fromChallenge) {
+  //   gifPath = "assets/gifs/rotation19.gif";
+  // } else {
+  //   gifPath = "assets/gifs/rotation.gif";
+  // }
+
+  showDialog(
+    barrierDismissible: false,
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        backgroundColor: Colors.transparent,
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              isCorrect
+                  ? "Great job! That's the correct answer!"
+                  : "Oops, that's not the correct answer.",
+              style: TextStyle(
+                fontSize: 25,
+                color: Colors.white,
+                fontWeight: FontWeight.w100,
+                fontFamily: 'josefRegular',
+                shadows: [
+                  Shadow(
+                    offset: Offset(2.0, 2.0),
+                    blurRadius: 4.0,
+                    color: Colors.black54,
+                  ),
+                ],
+              ),
+              textAlign: TextAlign.center,
+            ),
+            Image.asset(gifPath!),
+            SizedBox(height: 20),
+            SizedBox(
+              width: Utils.width(context),
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                  ),
+                  backgroundColor: DynamicColors.buttonSecondaryColor,
+                ),
+                onPressed: () {
+                  onPressed?.call();
+                },
+                child: Text(
+                  "Yes",
+                  style:
+                      TextStyle(color: DynamicColors.whiteColor, fontSize: 20),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+String? determineGifPath({
+  required bool fromStage,
+  required bool fromQuest,
+  required bool fromChallenge,
+  required bool isCorrect,
+  String? level,
+  required int? stageId,
+}) {
+  if (fromStage) {
+    if (stageId == null) return "assets/gifs/rotation.gif";
+    if (stageId >= 1 && stageId <= 3) {
+      return isCorrect
+          ? "assets/gifs/rotation1.gif"
+          : "assets/gifs/rotation2.gif";
+    } else if (stageId >= 4 && stageId <= 5) {
+      return isCorrect
+          ? "assets/gifs/rotation3.gif"
+          : "assets/gifs/rotation4.gif";
+    } else if (stageId >= 6 && stageId <= 8) {
+      return isCorrect
+          ? "assets/gifs/rotation5.gif"
+          : "assets/gifs/rotation6.gif";
+    } else if (stageId >= 9 && stageId <= 10) {
+      return isCorrect
+          ? "assets/gifs/rotation7.gif"
+          : "assets/gifs/rotation8.gif";
+    } else if (stageId >= 11 && stageId <= 13) {
+      return isCorrect
+          ? "assets/gifs/rotation9.gif"
+          : "assets/gifs/rotation10.gif";
+    } else if (stageId >= 14 && stageId <= 15) {
+      return isCorrect
+          ? "assets/gifs/rotation11.gif"
+          : "assets/gifs/rotation12.gif";
+    } else {
+      return "assets/gifs/rotation.gif";
+    }
+  } else if (fromQuest) {
+    if (level == "easy") {
+      return isCorrect
+          ? "assets/gifs/rotation13.gif"
+          : "assets/gifs/rotation14.gif";
+    } else if (level == "medium") {
+      return isCorrect
+          ? "assets/gifs/rotation15.gif"
+          : "assets/gifs/rotation16.gif";
+    } else if (level == "hard") {
+      return isCorrect
+          ? "assets/gifs/rotation17.gif"
+          : "assets/gifs/rotation18.gif";
+    } else {
+      return "assets/gifs/rotation.gif";
+    }
+  } else if (fromChallenge) {
+    return "assets/gifs/rotation19.gif";
+  } else {
+    return "assets/gifs/rotation.gif";
+  }
 }
 
 const String oceanString =

@@ -124,7 +124,7 @@ flutter:
     - assets/bottom/
     - assets/achievement/
     - assets/badges/
-
+    - assets/animations/Z/
   fonts:
     - family: regular
       fonts:
