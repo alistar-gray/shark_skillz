@@ -532,6 +532,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   ) async {
     return await dashboardData.completeLesson(oceanId, lessonId, stageId);
   }
+  //test
 
   Future<CompleteChallengeModel> completeQuest(
     int oceanId,
