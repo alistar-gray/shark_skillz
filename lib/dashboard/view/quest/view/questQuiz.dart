@@ -512,9 +512,11 @@ class _QuestQuizState extends State<QuestQuiz> {
                                                   const EdgeInsets.symmetric(
                                                       horizontal: 20),
                                               child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
                                                 children: [
                                                   CustomButton(
-                                                    text: "Yes",
+                                                    text: "OK",
                                                     isLong: true,
                                                     onTap: () {
                                                       if (pageIndex.value >=
@@ -702,9 +704,10 @@ class _QuestQuizState extends State<QuestQuiz> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CustomButton(
-                  text: "Yes",
+                  text: "OK",
                   isLong: true,
                   onTap: () {},
                   padding: EdgeInsets.symmetric(vertical: 12, horizontal: 30),

@@ -481,9 +481,10 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CustomButton(
-                  text: "Yes",
+                  text: "OK",
                   isLong: true,
                   onTap: () {
                     if (pageIndex.value >= widget.stage.questions!.length - 1) {

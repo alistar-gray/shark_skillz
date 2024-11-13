@@ -23,7 +23,8 @@ class LoginScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
         decoration: BoxDecoration(
-            image: DecorationImage(fit: BoxFit.cover,image: Svg("assets/background.svg"))),
+            image: DecorationImage(
+                fit: BoxFit.cover, image: Svg("assets/background.svg"))),
         child: Scaffold(
           backgroundColor: Colors.transparent,
           bottomNavigationBar: Padding(
@@ -32,7 +33,7 @@ class LoginScreen extends StatelessWidget {
               height: 40,
               child: Center(
                 child: GestureDetector(
-                  onTap: (){
+                  onTap: () {
                     Get.back();
                   },
                   child: RichText(
@@ -71,23 +72,26 @@ class LoginScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     Text(
                       "Login",
-
                       style: skranjiRegular(
                           color: DynamicColors.whiteColor,
                           fontWeight: FontWeight.w500,
                           fontSize: 22),
                       textAlign: TextAlign.center,
                     ),
-                    SizedBox(height: 10,),
-                    Text(
-                         "Please login to your account",
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Text("Please login to your account",
                         style: skranjiRegular(
                             fontSize: 12, color: DynamicColors.whiteColor)),
-                    SizedBox(height: 20,),
-
+                    SizedBox(
+                      height: 20,
+                    ),
                     CustomTextField(
                       controller: controller.signInEmailController,
                       mainPadding: EdgeInsets.zero,
@@ -97,11 +101,14 @@ class LoginScreen extends StatelessWidget {
                       isUnderLineBorder: false,
                       isEmail: true,
                       prefixIcon: Icon(
-                        ModernPictograms.mail, color: Colors.grey,),
+                        ModernPictograms.mail,
+                        color: Colors.grey,
+                      ),
                       validationError: "Email",
                     ),
-
-                    SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     Obx(() {
                       return CustomTextField(
                         controller: controller.signInPasswordController,
@@ -112,7 +119,9 @@ class LoginScreen extends StatelessWidget {
                         isUnderLineBorder: false,
                         obscureText: isPassword.value,
                         prefixIcon: Icon(
-                          ModernPictograms.lock, color: Colors.grey,),
+                          ModernPictograms.lock,
+                          color: Colors.grey,
+                        ),
                         suffixIcon: InkWell(
                           onTap: () {
                             isPassword.value = !isPassword.value;
@@ -128,90 +137,109 @@ class LoginScreen extends StatelessWidget {
                         validationError: "Password",
                       );
                     }),
-
-
-
-                    SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     Row(
                       children: [
                         Spacer(),
                         GestureDetector(
-                          onTap: (){
+                          onTap: () {
                             Get.toNamed(Routes.forgotPassword);
                           },
-                          child: Text(
-                              "Forgot Password?",
+                          child: Text("Forgot Password?",
                               style: skranjiRegular(
-                                  fontSize: 12, color: DynamicColors.buttonSecondaryColor)),
+                                  fontSize: 12,
+                                  color: DynamicColors.buttonSecondaryColor)),
                         ),
                       ],
                     ),
-                    SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     CustomButton(
                       text: "Login",
                       isLong: true,
                       onTap: () {
-                        if(formKey.currentState!.validate()){
+                        if (formKey.currentState!.validate()) {
                           controller.login();
                         }
                       },
-                      padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+                      padding:
+                          EdgeInsets.symmetric(vertical: 12, horizontal: 40),
                       borderColor: Colors.transparent,
                       borderRadius: BorderRadius.circular(10),
                       style: skranjiBold(
-                          color: DynamicColors.buttonSecondaryColor, fontSize: 15),
+                          color: DynamicColors.buttonSecondaryColor,
+                          fontSize: 15),
                     ),
-                    SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     Row(
                       children: [
                         Expanded(child: Divider()),
-                        Text(
-                            " OR ",
+                        Text(" OR ",
                             style: skranjiRegular(
                                 fontSize: 12, color: DynamicColors.whiteColor)),
                         Expanded(child: Divider()),
                       ],
                     ),
-                    SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     Container(
-                      padding: EdgeInsets.symmetric(vertical: 10,),
+                      padding: EdgeInsets.symmetric(
+                        vertical: 10,
+                      ),
                       decoration: BoxDecoration(
                           color: DynamicColors.buttonLightColor,
-                          borderRadius: BorderRadius.circular(10)
-                      ),
+                          borderRadius: BorderRadius.circular(10)),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          svg.SvgPicture.asset("assets/socialIcons/google.svg",height: 30,),
-                          SizedBox(width: 20,),
-                          Text(
-                              "Continue with Google",
+                          svg.SvgPicture.asset(
+                            "assets/socialIcons/google.svg",
+                            height: 30,
+                          ),
+                          SizedBox(
+                            width: 20,
+                          ),
+                          Text("Continue with Google",
                               style: skranjiRegular(
                                   fontSize: 14, color: DynamicColors.black)),
                         ],
                       ),
                     ),
-                    SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     Container(
-                      padding: EdgeInsets.symmetric(vertical: 10,),
+                      padding: EdgeInsets.symmetric(
+                        vertical: 10,
+                      ),
                       decoration: BoxDecoration(
                           color: DynamicColors.buttonLightColor,
-                          borderRadius: BorderRadius.circular(10)
-                      ),
+                          borderRadius: BorderRadius.circular(10)),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          svg.SvgPicture.asset("assets/socialIcons/fb.svg",height: 30,),
-                          SizedBox(width: 20,),
-                          Text(
-                              "Continue with Facebook",
+                          svg.SvgPicture.asset(
+                            "assets/socialIcons/fb.svg",
+                            height: 30,
+                          ),
+                          SizedBox(
+                            width: 20,
+                          ),
+                          Text("Continue with Facebook",
                               style: skranjiRegular(
                                   fontSize: 14, color: DynamicColors.black)),
                         ],
                       ),
                     ),
-                    SizedBox(height: 20,),
-
+                    SizedBox(
+                      height: 20,
+                    ),
                   ],
                 ),
               ),

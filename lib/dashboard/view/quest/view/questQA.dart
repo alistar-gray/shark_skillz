@@ -480,9 +480,10 @@ class _QuestQAState extends State<QuestQA> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CustomButton(
-                  text: "Yes",
+                  text: "OK",
                   isLong: true,
                   onTap: () {
                     if (pageIndex.value >= widget.stage.questions!.length - 1) {
