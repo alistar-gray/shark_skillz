@@ -79,7 +79,7 @@ class _QuestQuizState extends State<QuestQuiz> {
   }
 
   void startTimer(int initialMinutes, BuildContext context) {
-    minutes.value = 1;
+    minutes.value = initialMinutes;
     seconds.value = 0;
 
     timer = Timer.periodic(Duration(seconds: 1), (timer) {
