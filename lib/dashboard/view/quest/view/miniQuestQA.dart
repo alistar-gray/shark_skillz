@@ -155,7 +155,9 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (_, value) {
-        showAlert();
+        if (controller.indexed.value == 1) {
+          showAlert();
+        }
       },
       child: Container(
           height: Utils.height(context),

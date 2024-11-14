@@ -9,6 +9,7 @@ import 'package:sharkSkills/Components/TextStyle.dart';
 import 'package:sharkSkills/Components/appBarWidget.dart';
 import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
+import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/view/ocean.dart';
@@ -90,7 +91,7 @@ class QuizLesson extends StatelessWidget {
           QuizLessonData(
             stage: stage,
           ),
-          QuestQA(id: stage.stageId!, stage: stage, index: index)
+          QuestQA(id: stage.stageId!, stage: stage, index: index),
         ],
       );
     });
@@ -130,7 +131,6 @@ class _QuizLessonDataState extends State<QuizLessonData>
 
   @override
   Widget build(BuildContext context) {
-    print(audioService.playerState);
     return Container(
       height: Utils.height(context),
       width: Utils.width(context),
@@ -143,227 +143,247 @@ class _QuizLessonDataState extends State<QuizLessonData>
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
       )),
-      child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: AppBar(
-            leadingWidth: 50,
-            leading: Padding(
-              padding: const EdgeInsets.only(left: 10, bottom: 5, top: 5),
-              child: AppBarLeading(),
-            ),
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (_, result) {
+          if (controller.indexed.value == 0) {
+            Get.offNamed(Routes.dashboard);
+          }
+        },
+        child: Scaffold(
             backgroundColor: Colors.transparent,
-            automaticallyImplyLeading: false,
-            elevation: 20,
-            actions: [
-              CoinWidget(),
-              SizedBox(
-                width: 10,
-              )
-            ],
-          ),
-          body: GetBuilder<DashboardController>(builder: (controller) {
-            if (controller.stagesModel == null) {
-              return Center(
-                child: LoaderClass(),
-              );
-            }
-
-            return SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: 20,
-                        ),
-                        // Text(
-                        //   widget.stage.name!,
-                        //   style: josefRegular(),
-                        // ),
-                        // SizedBox(
-                        //   height: 10,
-                        // ),
-                        Text(
-                          widget.stage.ocean!.name!,
-                          style: josefRegular(),
-                        ),
-                        SizedBox(
-                          height: 30,
-                        ),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SvgPicture.asset("assets/businessSkills.svg"),
-                            SizedBox(
-                              width: 10,
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(top: 2),
-                              child: Text(
-                                widget.stage.name!,
-                                style: josefRegular(),
-                              ),
-                            ),
-                            SizedBox(
-                              width: 20,
-                            ),
-                            SvgPicture.asset("assets/businessQuestion.svg"),
-                            SizedBox(
-                              width: 10,
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(top: 2),
-                              child: Text(
-                                "${widget.stage.questions!.length} Question",
-                                style: josefRegular(),
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        // Row(
-                        //   children: [
-                        //     SvgPicture.asset("assets/whiteWatch.svg"),
-                        //     SizedBox(
-                        //       width: 10,
-                        //     ),
-                        //     Padding(
-                        //       padding: const EdgeInsets.only(top: 2),
-                        //       child: Text(
-                        //         "5 minutes",
-                        //         style: josefRegular(),
-                        //       ),
-                        //     ),
-                        //   ],
-                        // ),
-                      ],
-                    ),
-                  ),
-                  Divider(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: 20,
-                        ),
-                        Html(
-                          data: widget.stage.description,
-                          style: {
-                            "p": Style(
-                              // fontWeight: FontWeight.w400,
-                              fontSize: FontSize.medium,
-                              fontFamily: "josefRegular",
-                              color: DynamicColors.whiteColor,
-                            ),
-                          },
-                        ),
-                        widget.stage.lessonAudio == null
-                            ? SizedBox()
-                            : Obx(() {
-                                return Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    CustomContainer(
-                                      width: 50,
-                                      child: Center(
-                                          child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 5, vertical: 5),
-                                        child: GestureDetector(
-                                            onTap: () {
-                                              audioService.togglePlayPause(
-                                                  widget.stage.lessonAudio!);
-                                            },
-                                            child: Icon(
-                                              size: 17,
-                                              color: DynamicColors
-                                                  .buttonSecondaryColor,
-                                              audioService.playerState.value ==
-                                                      PlayerState.playing
-                                                  ? Icons.pause
-                                                  : Icons.play_arrow,
-                                            )),
-                                      )),
-                                    ),
-                                    Expanded(
-                                      child: Column(
-                                        children: [
-                                          Slider(
-                                            activeColor: DynamicColors
-                                                .buttonSecondaryColor,
-                                            onChanged: (value) {
-                                              final durationValue =
-                                                  audioService.duration.value;
-                                              if (durationValue ==
-                                                  Duration.zero) return;
-                                              final newPosition = value *
-                                                  durationValue.inMilliseconds;
-                                              audioService.player!.seek(
-                                                  Duration(
-                                                      milliseconds:
-                                                          newPosition.round()));
-                                            },
-                                            value: (audioService.position.value
-                                                            .inMilliseconds >
-                                                        0 &&
-                                                    audioService.position.value
-                                                            .inMilliseconds <
-                                                        audioService
-                                                            .duration
-                                                            .value
-                                                            .inMilliseconds)
-                                                ? audioService.position.value
-                                                        .inMilliseconds /
-                                                    audioService.duration.value
-                                                        .inMilliseconds
-                                                : 0.0,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              }),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        Image.asset("assets/gifs/rotation.gif"),
-                        SizedBox(
-                          height: 30,
-                        ),
-                        CustomButton(
-                          text: "Start",
-                          isLong: true,
-                          onTap: () {
-                            controller.indexed.value = 1;
-                            controller.update();
-                          },
-                          padding: EdgeInsets.symmetric(
-                              vertical: 12, horizontal: 40),
-                          borderColor: Colors.transparent,
-                          borderRadius: BorderRadius.circular(10),
-                          style: skranjiBold(
-                              color: DynamicColors.buttonSecondaryColor,
-                              fontSize: 15),
-                        ),
-                        SizedBox(
-                          height: 30,
-                        ),
-                      ],
-                    ),
-                  )
-                ],
+            appBar: AppBar(
+              leadingWidth: 50,
+              leading: Padding(
+                padding: const EdgeInsets.only(left: 10, bottom: 5, top: 5),
+                child: AppBarLeading(
+                  onTap: () {
+                    Get.offNamedUntil(Routes.dashboard,
+                        ModalRoute.withName(Routes.dashboard));
+                  },
+                ),
               ),
-            );
-          })),
+              backgroundColor: Colors.transparent,
+              automaticallyImplyLeading: false,
+              elevation: 20,
+              actions: [
+                CoinWidget(),
+                SizedBox(
+                  width: 10,
+                )
+              ],
+            ),
+            body: GetBuilder<DashboardController>(builder: (controller) {
+              if (controller.stagesModel == null) {
+                return Center(
+                  child: LoaderClass(),
+                );
+              }
+
+              return SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: 20,
+                          ),
+                          // Text(
+                          //   widget.stage.name!,
+                          //   style: josefRegular(),
+                          // ),
+                          // SizedBox(
+                          //   height: 10,
+                          // ),
+                          Text(
+                            widget.stage.ocean!.name!,
+                            style: josefRegular(),
+                          ),
+                          SizedBox(
+                            height: 30,
+                          ),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SvgPicture.asset("assets/businessSkills.svg"),
+                              SizedBox(
+                                width: 10,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 2),
+                                child: Text(
+                                  widget.stage.name!,
+                                  style: josefRegular(),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 20,
+                              ),
+                              SvgPicture.asset("assets/businessQuestion.svg"),
+                              SizedBox(
+                                width: 10,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 2),
+                                child: Text(
+                                  "${widget.stage.questions!.length} Question",
+                                  style: josefRegular(),
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 20,
+                          ),
+                          // Row(
+                          //   children: [
+                          //     SvgPicture.asset("assets/whiteWatch.svg"),
+                          //     SizedBox(
+                          //       width: 10,
+                          //     ),
+                          //     Padding(
+                          //       padding: const EdgeInsets.only(top: 2),
+                          //       child: Text(
+                          //         "5 minutes",
+                          //         style: josefRegular(),
+                          //       ),
+                          //     ),
+                          //   ],
+                          // ),
+                        ],
+                      ),
+                    ),
+                    Divider(),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: 20,
+                          ),
+                          Html(
+                            data: widget.stage.description,
+                            style: {
+                              "p": Style(
+                                // fontWeight: FontWeight.w400,
+                                fontSize: FontSize.medium,
+                                fontFamily: "josefRegular",
+                                color: DynamicColors.whiteColor,
+                              ),
+                            },
+                          ),
+                          widget.stage.lessonAudio == null
+                              ? SizedBox()
+                              : Obx(() {
+                                  return Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      CustomContainer(
+                                        width: 50,
+                                        child: Center(
+                                            child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 5, vertical: 5),
+                                          child: GestureDetector(
+                                              onTap: () {
+                                                audioService.togglePlayPause(
+                                                    widget.stage.lessonAudio!);
+                                              },
+                                              child: Icon(
+                                                size: 17,
+                                                color: DynamicColors
+                                                    .buttonSecondaryColor,
+                                                audioService.playerState
+                                                            .value ==
+                                                        PlayerState.playing
+                                                    ? Icons.pause
+                                                    : Icons.play_arrow,
+                                              )),
+                                        )),
+                                      ),
+                                      Expanded(
+                                        child: Column(
+                                          children: [
+                                            Slider(
+                                              activeColor: DynamicColors
+                                                  .buttonSecondaryColor,
+                                              onChanged: (value) {
+                                                final durationValue =
+                                                    audioService.duration.value;
+                                                if (durationValue ==
+                                                    Duration.zero) return;
+                                                final newPosition = value *
+                                                    durationValue
+                                                        .inMilliseconds;
+                                                audioService.player!.seek(
+                                                    Duration(
+                                                        milliseconds:
+                                                            newPosition
+                                                                .round()));
+                                              },
+                                              value: (audioService
+                                                              .position
+                                                              .value
+                                                              .inMilliseconds >
+                                                          0 &&
+                                                      audioService
+                                                              .position
+                                                              .value
+                                                              .inMilliseconds <
+                                                          audioService
+                                                              .duration
+                                                              .value
+                                                              .inMilliseconds)
+                                                  ? audioService.position.value
+                                                          .inMilliseconds /
+                                                      audioService.duration
+                                                          .value.inMilliseconds
+                                                  : 0.0,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                }),
+                          SizedBox(
+                            height: 20,
+                          ),
+                          Image.asset("assets/gifs/rotation.gif"),
+                          SizedBox(
+                            height: 30,
+                          ),
+                          CustomButton(
+                            text: "Start",
+                            isLong: true,
+                            onTap: () {
+                              controller.indexed.value = 1;
+                              controller.update();
+                            },
+                            padding: EdgeInsets.symmetric(
+                                vertical: 12, horizontal: 40),
+                            borderColor: Colors.transparent,
+                            borderRadius: BorderRadius.circular(10),
+                            style: skranjiBold(
+                                color: DynamicColors.buttonSecondaryColor,
+                                fontSize: 15),
+                          ),
+                          SizedBox(
+                            height: 30,
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              );
+            })),
+      ),
     );
   }
 }

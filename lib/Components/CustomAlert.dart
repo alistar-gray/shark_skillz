@@ -585,11 +585,7 @@ String? determineGifPath({
     if (stageId! >= 1 && stageId <= 3) {
       return isCorrect ? Gifs.dancingLilz : Gifs.despondentSighLilz;
     } else if (stageId >= 4 && stageId <= 5) {
-      return isCorrect
-          ? Gifs.dancingLilz
-
-          ///ye change krna hay
-          : Gifs.tearfuleyesLilz;
+      return isCorrect ? Gifs.victoryLilz : Gifs.tearfuleyesLilz;
     } else if (stageId >= 6 && stageId <= 8) {
       return isCorrect ? Gifs.moonMrsz : Gifs.sadMrsz;
     } else if (stageId >= 9 && stageId <= 10) {
@@ -651,7 +647,7 @@ const String loremIpsumString2 =
 
 class Gifs {
   static String despondentSighLilz = "assets/gifs/lilZ/despondentSigh.gif";
-  static String excirciseLilz = "assets/gifs/lilZ/excircise.gif";
+  static String victoryLilz = "assets/gifs/lilZ/victory.gif";
   static String hoppingHighLilz = "assets/gifs/lilZ/hoppingHigh.gif";
   static String jumpingLilz = "assets/gifs/lilZ/jumping.gif";
   static String dancingLilz = "assets/gifs/lilZ/dancing.gif";

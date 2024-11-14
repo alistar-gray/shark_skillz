@@ -151,7 +151,13 @@ class _QuestQAState extends State<QuestQA> {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (_, value) {
-        showAlert();
+        if (controller.indexed.value == 1) {
+          showAlert();
+        }
+
+        // WidgetsBinding.instance.addPostFrameCallback((_) {
+        //   showAlert();
+        // });
       },
       child: Container(
           height: Utils.height(context),
@@ -193,7 +199,10 @@ class _QuestQAState extends State<QuestQA> {
                                 icon: Icon(Icons.close),
                                 color: Colors.white,
                                 onPressed: () {
-                                  showAlert();
+                                  WidgetsBinding.instance
+                                      .addPostFrameCallback((_) {
+                                    showAlert();
+                                  });
                                 },
                               )),
                           Flexible(
