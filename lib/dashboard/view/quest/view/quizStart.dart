@@ -180,13 +180,13 @@ class _QuizLessonDataState extends State<QuizLessonData>
                         SizedBox(
                           height: 20,
                         ),
-                        Text(
-                          widget.stage.name!,
-                          style: josefRegular(),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
+                        // Text(
+                        //   widget.stage.name!,
+                        //   style: josefRegular(),
+                        // ),
+                        // SizedBox(
+                        //   height: 10,
+                        // ),
                         Text(
                           widget.stage.ocean!.name!,
                           style: josefRegular(),
@@ -204,7 +204,7 @@ class _QuizLessonDataState extends State<QuizLessonData>
                             Padding(
                               padding: const EdgeInsets.only(top: 2),
                               child: Text(
-                                "Business Skills",
+                                widget.stage.name!,
                                 style: josefRegular(),
                               ),
                             ),

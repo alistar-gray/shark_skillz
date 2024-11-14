@@ -339,35 +339,37 @@ class CompleteQuizWidget extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(
-              height: 20,
-            ),
-            CustomContainer(
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-                child: Row(
-                  children: [
-                    SvgPicture.asset(
-                      "assets/watch.svg",
-                      height: 30,
-                    ),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    Text(
-                      "Time",
-                      style: josefRegular(fontSize: 16),
-                    ),
-                    Spacer(),
-                    Text(
-                      data.time.toString(),
-                      style: josefRegular(fontSize: 16),
-                    ),
-                  ],
+            if (type == "challenge")
+              SizedBox(
+                height: 20,
+              ),
+            if (type == "challenge")
+              CustomContainer(
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(
+                        "assets/watch.svg",
+                        height: 30,
+                      ),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      Text(
+                        "Time",
+                        style: josefRegular(fontSize: 16),
+                      ),
+                      Spacer(),
+                      Text(
+                        data.time.toString(),
+                        style: josefRegular(fontSize: 16),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
             SizedBox(
               height: 20,
             ),
