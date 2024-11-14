@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:bot_toast/bot_toast.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
@@ -507,7 +509,7 @@ void animationsAlert(
           children: [
             fromChallenge
                 ? Text(
-                    "Oops, time up!",
+                    "Time up!",
                     style: TextStyle(
                       fontSize: 25,
                       color: Colors.white,
@@ -610,11 +612,19 @@ String? determineGifPath({
       return "assets/gifs/rotation.gif";
     }
   } else if (fromChallenge) {
-    return Gifs.starShowerZ;
+    final random = Random();
+    String selectedGif = gifOptions[random.nextInt(gifOptions.length)];
+    return selectedGif;
   } else {
     return "assets/gifs/rotation.gif";
   }
 }
+
+List<String> gifOptions = [
+  Gifs.starShowerZ,
+  Gifs.wineMrsz,
+  Gifs.moonWalkLilz,
+];
 
 const String oceanString =
     "Here you'll find a vast sea of knowledge waiting for you.If you answer 4 or more questions correct throughout the stage you earn 20 shark coins as a reward as well as unlocking the next stage.";
