@@ -77,6 +77,7 @@ class StagesModelData {
   int? id;
   int? oceanId;
   int? stageId;
+
   String? name;
   String? lessonAudio;
   dynamic image;

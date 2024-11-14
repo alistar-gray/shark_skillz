@@ -18,6 +18,7 @@ import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
 import 'package:sharkSkills/intro/model/topicsModel.dart';
 
 import '../../../../Components/CustomAlert.dart';
+import '../../../../Components/Network/API.dart';
 import '../../../../Components/audioPlayer.dart';
 import '../../../model/miniQuestModel.dart';
 
@@ -464,8 +465,9 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
   }
 
   onButtonTab() {
+    int stageNumber = Api.singleton.sp.read("stage_number");
     animationsAlert(
-        stageId: widget.stage.stageId,
+        stageId: stageNumber,
         fromStage: true,
         answerId: answerId,
         context: context,

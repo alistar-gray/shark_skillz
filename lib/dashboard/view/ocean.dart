@@ -278,6 +278,9 @@ class OceansList extends StatelessWidget {
                             //     });
                             //   });
                             // }
+                            int stageNumber = controller
+                                .oceansStagesModel!.data![index].stageNumber!;
+                            Api.singleton.sp.write("stage_number", stageNumber);
                             Get.toNamed(Routes.beforeQuizStart, arguments: {
                               "stageId":
                                   controller.oceansStagesModel!.data![index].id,
@@ -529,6 +532,12 @@ class OceansList extends StatelessWidget {
                                       //   });
                                       // });
                                     }
+                                    int stageNumber = controller
+                                        .oceansStagesModel!
+                                        .data![jIndex]
+                                        .stageNumber!;
+                                    Api.singleton.sp
+                                        .write("stage_number", stageNumber);
                                     Get.toNamed(Routes.beforeQuizStart,
                                         arguments: {
                                           "stageId": controller

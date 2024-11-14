@@ -613,14 +613,14 @@ String? determineGifPath({
     }
   } else if (fromChallenge) {
     final random = Random();
-    String selectedGif = gifOptions[random.nextInt(gifOptions.length)];
+    String selectedGif = randomGif[random.nextInt(randomGif.length)];
     return selectedGif;
   } else {
     return "assets/gifs/rotation.gif";
   }
 }
 
-List<String> gifOptions = [
+List<String> randomGif = [
   Gifs.starShowerZ,
   Gifs.wineMrsz,
   Gifs.moonWalkLilz,
