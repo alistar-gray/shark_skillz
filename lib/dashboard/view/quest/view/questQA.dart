@@ -17,6 +17,7 @@ import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/intro/model/topicsModel.dart';
 
 import '../../../../Components/CustomAlert.dart';
+import '../../../../Components/Network/API.dart';
 import '../../../../Components/audioPlayer.dart';
 
 class QuestQA extends StatefulWidget {
@@ -463,8 +464,9 @@ class _QuestQAState extends State<QuestQA> {
   }
 
   onButtonTab() {
+    int stageNumber = Api.singleton.sp.read("stage_number");
     animationsAlert(
-        stageId: widget.stage.stageId,
+        stageId: stageNumber,
         fromStage: true,
         answerId: answerId,
         context: context,
