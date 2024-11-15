@@ -593,7 +593,10 @@ String? determineGifPath({
     } else if (stageId >= 11 && stageId <= 13) {
       return isCorrect ? Gifs.victoryFinsZ : Gifs.tearfulEyesZ;
     } else if (stageId >= 14 && stageId <= 15) {
-      return isCorrect ? Gifs.starShowerZ : Gifs.slumpedShoulderZ;
+      return isCorrect ? Gifs.starShowerZ // Yeh Change Krna Hay Confetti say 
+      
+      
+      : Gifs.slumpedShoulderZ;
     } else {
       return "assets/gifs/rotation.gif";
     }
