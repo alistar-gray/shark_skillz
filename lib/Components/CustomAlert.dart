@@ -593,10 +593,10 @@ String? determineGifPath({
     } else if (stageId >= 11 && stageId <= 13) {
       return isCorrect ? Gifs.victoryFinsZ : Gifs.tearfulEyesZ;
     } else if (stageId >= 14 && stageId <= 15) {
-      return isCorrect ? Gifs.starShowerZ // Yeh Change Krna Hay Confetti say 
-      
-      
-      : Gifs.slumpedShoulderZ;
+      return isCorrect
+          ? Gifs.confettiCelebrationZ // Yeh Change Krna Hay Confetti say
+
+          : Gifs.slumpedShoulderZ;
     } else {
       return "assets/gifs/rotation.gif";
     }
@@ -677,4 +677,5 @@ class Gifs {
   static String tearfulEyesZ = "assets/gifs/z/tearfulEyes.gif";
   static String victoryFinsZ = "assets/gifs/z/victoryFins.gif";
   static String wavingHandsZ = "assets/gifs/z/wavingHands.gif";
+  static String confettiCelebrationZ = "assets/gifs/z/confettiCelebration.gif";
 }
