@@ -11,10 +11,8 @@ import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
-import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/view/ocean.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/miniQuestQA.dart';
-import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
 
 import '../../../../Components/audioPlayer.dart';
 import '../../../model/miniQuestModel.dart';
@@ -138,7 +136,10 @@ class _QuizLessonDataState extends State<QuizLessonData>
         canPop: false,
         onPopInvokedWithResult: (_, result) {
           if (controller.indexed.value == 0) {
-          Get.offNamed(Routes.dashboard);
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              Get.offNamed(Routes.dashboard);
+            });
+            // Get.offNamed(Routes.dashboard);
           }
         },
         child: Scaffold(

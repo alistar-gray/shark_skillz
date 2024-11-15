@@ -8,7 +8,6 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sharkSkills/Components/Color.dart';
-import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/Network/Url.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/config.dart';
