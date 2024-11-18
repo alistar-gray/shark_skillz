@@ -3,9 +3,13 @@ import 'dart:io';
 import 'package:dio/dio.dart' as form;
 
 import 'package:bot_toast/bot_toast.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -22,6 +26,8 @@ String? token = "";
 
 class CredentialController extends GetxController {
   final resetEmailController = TextEditingController();
+  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  final FirebaseAuth _auth = FirebaseAuth.instance;
 
   ///SIGN IN
   final signInEmailController = TextEditingController();
@@ -57,7 +63,8 @@ class CredentialController extends GetxController {
 
   ///API Calls
 
-  signingUp() async {
+  signingUp({bool googleSign = false, GoogleUSerModel? userData}) async {
+    var formData;
     final deviceId = await MobileDeviceIdentifier().getDeviceId();
     try {
       token = await FirebaseMessaging.instance.getToken();
@@ -71,21 +78,38 @@ class CredentialController extends GetxController {
           contentType: MediaType("image", file.value!.path.split(".").last,
               {"fileName": file.value!.path}));
     }
-    final formData = form.FormData.fromMap({
-      "name": signUpNameController.text,
-      "email": signUpEmailController.text,
-      "password": signUpPasswordController.text,
-      "password_confirmation": signUpConfirmPasswordController.text,
-      "device_id": deviceId,
-      "platform": Platform.isIOS ? "ios" : "android",
-      "device_token": token ?? "",
-      "country": countryController.text,
-      "flag": flagController.text.toUpperCase(),
-      if (Api.singleton.sp.read("id") != null)
-        "user_id": Api.singleton.sp.read("id"),
-      "is_agreed": checkBox.value == true ? 1 : 0,
-      if (multipartFile != null) "image": multipartFile,
-    });
+    if (googleSign) {
+      formData = form.FormData.fromMap({
+        "name": userData!.name!,
+        "email": userData.email,
+        "password": null,
+        "password_confirmation": null,
+        "device_id": deviceId,
+        "platform": Platform.isIOS ? "ios" : "android",
+        "device_token": token ?? "",
+        "country": userData.country,
+        "flag": userData.countryFlag,
+        "user_id": userData.id,
+        "is_agreed": 1,
+        "image": userData.profileUrl,
+      });
+    } else {
+      formData = form.FormData.fromMap({
+        "name": signUpNameController.text,
+        "email": signUpEmailController.text,
+        "password": signUpPasswordController.text,
+        "password_confirmation": signUpConfirmPasswordController.text,
+        "device_id": deviceId,
+        "platform": Platform.isIOS ? "ios" : "android",
+        "device_token": token ?? "",
+        "country": countryController.text,
+        "flag": flagController.text.toUpperCase(),
+        if (Api.singleton.sp.read("id") != null)
+          "user_id": Api.singleton.sp.read("id"),
+        "is_agreed": checkBox.value == true ? 1 : 0,
+        if (multipartFile != null) "image": multipartFile,
+      });
+    }
     String hitUrl =
         Api.singleton.sp.read("id") != null ? 'guest-sign-up' : 'register';
     final response = await Api.singleton.post(formData, hitUrl,
@@ -108,9 +132,14 @@ class CredentialController extends GetxController {
       signUpPasswordController.clear();
       file.value = XFile(dummyProfile);
       BotToast.showText(text: "Register Successfully");
-      Get.offAllNamed(Routes.otpScreen, arguments: {
-        "toDashboard": model.data!.userDetails!.isTopic == 0 ? false : true
-      });
+      if (googleSign) {
+        Api.singleton.sp.write("fromSignup", true);
+        Get.offAllNamed(Routes.welcome);
+      } else {
+        Get.offAllNamed(Routes.otpScreen, arguments: {
+          "toDashboard": model.data!.userDetails!.isTopic == 0 ? false : true
+        });
+      }
     }
   }
 
@@ -281,4 +310,117 @@ class CredentialController extends GetxController {
       BotToast.showText(text: e.toString());
     }
   }
+
+  Future<User?> signInWithGoogle() async {
+    try {
+      // Trigger the authentication flow
+      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+      if (googleUser == null) return null; // User canceled
+
+      // Obtain the auth details from the request
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
+
+      // Create a new credential
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      // Sign in to Firebase with the credential
+      final UserCredential userCredential =
+          await _auth.signInWithCredential(credential);
+
+      return userCredential.user;
+    } catch (e) {
+      print("Error in Google Sign-In: $e");
+      return null;
+    }
+  }
+
+  Future<void> signOut() async {
+    await _googleSignIn.signOut();
+    _googleSignIn.disconnect();
+    await _auth.signOut();
+  }
+
+  Future<bool> _handleLocationPermission() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      BotToast.showText(
+        text: 'Location services are disabled. Please enable the services',
+      );
+
+      return false;
+    }
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        BotToast.showText(
+          text: 'Location permissions are denied',
+        );
+
+        return false;
+      }
+    }
+    if (permission == LocationPermission.deniedForever) {
+      BotToast.showText(
+        text:
+            'Location permissions are permanently denied, we cannot request permissions.',
+      );
+
+      return false;
+    }
+    return true;
+  }
+
+  Future<List<String>?> getCurrentPosition() async {
+    final hasPermission = await _handleLocationPermission();
+
+    if (!hasPermission) return null;
+
+    try {
+      Position position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high);
+      return await _getAddressFromLatLng(position);
+    } catch (e) {
+      debugPrint("Error getting position: $e");
+      return null;
+    }
+  }
+
+  Future<List<String>?> _getAddressFromLatLng(Position position) async {
+    try {
+      List<Placemark> placemarks =
+          await placemarkFromCoordinates(position.latitude, position.longitude);
+      if (placemarks.isNotEmpty) {
+        Placemark place = placemarks[0];
+
+        return [place.country!, place.isoCountryCode!];
+      }
+      return null;
+    } catch (e) {
+      debugPrint("Error getting address: $e");
+      return null;
+    }
+  }
+}
+
+class GoogleUSerModel {
+  String? name;
+  String? email;
+  String? profileUrl;
+  String? id;
+  String? country;
+  String? countryFlag;
+  GoogleUSerModel(
+      {this.name,
+      this.email,
+      this.profileUrl,
+      this.id,
+      this.country,
+      this.countryFlag});
 }

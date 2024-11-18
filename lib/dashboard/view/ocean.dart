@@ -280,7 +280,8 @@ class OceansList extends StatelessWidget {
                             // }
                             int stageNumber = controller
                                 .oceansStagesModel!.data![index].stageNumber!;
-                            Api.singleton.sp.write("stage_number", stageNumber);
+                            Api.singleton.sp.write("stage_number",
+                                stageNumber); //for showing animations on questions by id
                             Get.toNamed(Routes.beforeQuizStart, arguments: {
                               "stageId":
                                   controller.oceansStagesModel!.data![index].id,
@@ -536,8 +537,8 @@ class OceansList extends StatelessWidget {
                                         .oceansStagesModel!
                                         .data![jIndex]
                                         .stageNumber!;
-                                    Api.singleton.sp
-                                        .write("stage_number", stageNumber);
+                                    Api.singleton.sp.write("stage_number",
+                                        stageNumber); //for showing animations on questions by id
                                     Get.toNamed(Routes.beforeQuizStart,
                                         arguments: {
                                           "stageId": controller

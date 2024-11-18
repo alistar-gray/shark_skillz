@@ -1,26 +1,59 @@
 {
   "project_info": {
-    "project_number": "31805142180",
-    "project_id": "sharkskills-d4736",
-    "storage_bucket": "sharkskills-d4736.appspot.com"
+    "project_number": "135582680599",
+    "project_id": "shark-skillz",
+    "storage_bucket": "shark-skillz.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:31805142180:android:f817bbf4be3d0bb87d2231",
+        "mobilesdk_app_id": "1:135582680599:android:5fd1bb8efaa813a5077e52",
         "android_client_info": {
           "package_name": "com.gologonow.sharkSkills"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "135582680599-g66pia4el2cpisugvtihen4f47fe5id1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gologonow.sharkSkills",
+            "certificate_hash": "60a76db65da581d874e467c405136f6c8119fca4"
+          }
+        },
+        {
+          "client_id": "135582680599-vv2pvqp0klvclpju45ldutq668s7c9mo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gologonow.sharkSkills",
+            "certificate_hash": "932d6b4e8c78af7deaacaf1e9c77d861856b8dfb"
+          }
+        },
+        {
+          "client_id": "135582680599-5ubfi73jkh10dor08oc06bqp2a4rgq5g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyBWQOWs4-y7eenJ20eVzSRA_hs9JVEk5gc"
+          "current_key": "AIzaSyBOAkWJo3zbvNgCkht_a8suDr_qVvTIP8Q"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "135582680599-5ubfi73jkh10dor08oc06bqp2a4rgq5g.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "135582680599-eaifq514llanngft81rng5v97c945asr.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.gologonow.sharkSkillz"
+              }
+            }
+          ]
         }
       }
     }

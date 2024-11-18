@@ -93,13 +93,13 @@ class SignUpScreen extends StatelessWidget {
                                         image: DecorationImage(
                                             fit: BoxFit.cover,
                                             image: controller.file.value!.path
-                                                .contains("http")
+                                                    .contains("http")
                                                 ? CachedNetworkImageProvider(
-                                                controller.file.value!.path)
+                                                    controller.file.value!.path)
                                                 : FileImage(File(controller
-                                                .file
-                                                .value!
-                                                .path)) as ImageProvider)),
+                                                    .file
+                                                    .value!
+                                                    .path)) as ImageProvider)),
                                   );
                                 }),
                               ),
@@ -186,7 +186,8 @@ class SignUpScreen extends StatelessWidget {
                           onSelect: (Country country) {
                             print('Select country: ${country.displayName}');
                             controller.countryController.text = country.name;
-                            controller.flagController.text = country.countryCode;
+                            controller.flagController.text =
+                                country.countryCode;
                           },
                           upperWidget: Padding(
                             padding: const EdgeInsets.only(left: 10),
@@ -227,8 +228,8 @@ class SignUpScreen extends StatelessWidget {
                               prefixIcon: const Icon(Icons.search),
                               border: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color: const Color(0xFF8C98A8).withOpacity(
-                                      0.2),
+                                  color:
+                                      const Color(0xFF8C98A8).withOpacity(0.2),
                                 ),
                               ),
                             ),
@@ -302,7 +303,6 @@ class SignUpScreen extends StatelessWidget {
                         textCapitalization: TextCapitalization.none,
                         isUnderLineBorder: false,
                         isConfirmPassword: true,
-
                         obscureText: isConfirmPassword.value,
                         suffixIcon: InkWell(
                           onTap: () {
@@ -330,16 +330,14 @@ class SignUpScreen extends StatelessWidget {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          passwordValidation(
-                              _colorsCheck[0].value,
+                          passwordValidation(_colorsCheck[0].value,
                               "Must contain capital letter"),
-                          passwordValidation(_colorsCheck[1].value,
-                              "Must have 8 letters"),
                           passwordValidation(
-                              _colorsCheck[2].value,
+                              _colorsCheck[1].value, "Must have 8 letters"),
+                          passwordValidation(_colorsCheck[2].value,
                               "Must contain special character"),
-                          passwordValidation(_colorsCheck[3].value,
-                              "Must contain number"),
+                          passwordValidation(
+                              _colorsCheck[3].value, "Must contain number"),
                         ],
                       );
                     }),
@@ -452,12 +450,13 @@ class SignUpScreen extends StatelessWidget {
                             controller.signingUp();
                           } else {
                             BotToast.showText(
-                                text: "Please agree to our terms and conditions");
+                                text:
+                                    "Please agree to our terms and conditions");
                           }
                         }
                       },
-                      padding: EdgeInsets.symmetric(
-                          vertical: 12, horizontal: 40),
+                      padding:
+                          EdgeInsets.symmetric(vertical: 12, horizontal: 40),
                       borderColor: Colors.transparent,
                       borderRadius: BorderRadius.circular(10),
                       style: skranjiBold(
@@ -479,27 +478,50 @@ class SignUpScreen extends StatelessWidget {
                     SizedBox(
                       height: 20,
                     ),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        vertical: 10,
-                      ),
-                      decoration: BoxDecoration(
-                          color: DynamicColors.buttonLightColor,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          svg.SvgPicture.asset(
-                            "assets/socialIcons/google.svg",
-                            height: 30,
-                          ),
-                          SizedBox(
-                            width: 20,
-                          ),
-                          Text("Continue with Google",
-                              style: skranjiRegular(
-                                  fontSize: 14, color: DynamicColors.black)),
-                        ],
+                    GestureDetector(
+                      onTap: () async {
+                        final user = await controller.signInWithGoogle();
+
+                        if (user != null) {
+                          List<String>? countryData =
+                              await controller.getCurrentPosition();
+
+                          GoogleUSerModel userData = GoogleUSerModel(
+                              name: user.displayName!,
+                              email: user.email!,
+                              id: user.uid,
+                              profileUrl: user.photoURL!,
+                              country: countryData![0],
+                              countryFlag: countryData[1].toUpperCase());
+                          controller.signingUp(
+                              googleSign: true, userData: userData);
+                        } else {
+                          Get.dialog(Text("Sign-In failed"));
+                          print("Sign-In failed");
+                        }
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                            color: DynamicColors.buttonLightColor,
+                            borderRadius: BorderRadius.circular(10)),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            svg.SvgPicture.asset(
+                              "assets/socialIcons/google.svg",
+                              height: 30,
+                            ),
+                            SizedBox(
+                              width: 20,
+                            ),
+                            Text("Continue with Google",
+                                style: skranjiRegular(
+                                    fontSize: 14, color: DynamicColors.black)),
+                          ],
+                        ),
                       ),
                     ),
                     SizedBox(
@@ -515,9 +537,12 @@ class SignUpScreen extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          svg.SvgPicture.asset(
-                            "assets/socialIcons/fb.svg",
-                            height: 30,
+                          GestureDetector(
+                            onTap: () {},
+                            child: svg.SvgPicture.asset(
+                              "assets/socialIcons/fb.svg",
+                              height: 30,
+                            ),
                           ),
                           SizedBox(
                             width: 20,
@@ -647,29 +672,32 @@ class SignUpScreen extends StatelessWidget {
             flex: 1,
             child: check == false
                 ? Icon(
-              Icons.close_rounded,
-              color: DynamicColors.liveColor,
-              size: 15,
-            )
+                    Icons.close_rounded,
+                    color: DynamicColors.liveColor,
+                    size: 15,
+                  )
                 : Icon(
-              Icons.check,
-              color: Colors.green.withOpacity(1),
-              size: 15,
-            )),
+                    Icons.check,
+                    color: Colors.green.withOpacity(1),
+                    size: 15,
+                  )),
         SizedBox(
           width: 5,
         ),
         Expanded(
             flex: 10,
             child: Text(
-              text ,
+              text,
               style: skranjiRegular(
-                  fontSize: 16.0, color:check == false? DynamicColors.liveColor:Colors.green.withOpacity(1),),
+                fontSize: 16.0,
+                color: check == false
+                    ? DynamicColors.liveColor
+                    : Colors.green.withOpacity(1),
+              ),
             ))
       ],
     );
   }
-
 
   passwordConfirmation(String value) {
     if (controller.signUpPasswordController.text ==
@@ -704,7 +732,6 @@ class SignUpScreen extends StatelessWidget {
       } else {
         _colorsCheck[2].value = false;
         // return 'Special letter is missing';
-
       }
 
       if (RegExp(r'([A-Z])').hasMatch(value)) {
@@ -712,14 +739,12 @@ class SignUpScreen extends StatelessWidget {
       } else {
         _colorsCheck[0].value = false;
         // return 'Capital letter is missing';
-
       }
       if (RegExp(r'.{8,}').hasMatch(value)) {
         _colorsCheck[1].value = true;
       } else {
         _colorsCheck[1].value = false;
         // return 'Please enter at least 8 characters';
-
       }
       if (!regex.hasMatch(value)) {
         return "Invalid Password";

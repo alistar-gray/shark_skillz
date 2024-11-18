@@ -37,6 +37,10 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Need photo library access so the user can upload their profile picture</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<key>NSLocationWhenInUseUsageDescription</key>
+    <string>This app needs access to location when open.</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>This app needs access to location when in the background.</string>
 	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
@@ -51,6 +55,18 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+        <string>com.googleusercontent.apps.135582680599-eaifq514llanngft81rng5v97c945asr</string>
+    </array>
+	<key>LSApplicationQueriesSchemes</key>
+   <array>
+       <string>googlechrome</string>
+       <string>com.google</string>
+       <string>com.google.authenticator</string>
+       <string>com.google.gpp</string>
+       <string>com.googleusercontent</string>
+       <string>https</string>
+    </array>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>

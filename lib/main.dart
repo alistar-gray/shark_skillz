@@ -11,6 +11,7 @@ import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/Network/Url.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/config.dart';
+import 'package:sharkSkills/firebase_options.dart';
 import 'package:sharkSkills/notification.dart';
 
 void main() async {
@@ -19,62 +20,62 @@ void main() async {
   // await Motion.instance.initialize();
 
   await Firebase.initializeApp(
-    options: DefaultFirebaseConfig.platformOptions,
+    options: DefaultFirebaseOptions.currentPlatform,
   );
   await SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  // FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   const String environment = String.fromEnvironment(
     'ENVIRONMENT',
     defaultValue: Environment.production,
   );
   Environment().initConfig(environment);
-  if (!kIsWeb) {
-    channel = const AndroidNotificationChannel(
-        'high_importance_channel', // id
-        'High Importance Notifications', // title
-        description:
-            'This channel is used for important notifications.', // description
-        importance: Importance.max,
-        enableVibration: true);
+  // if (!kIsWeb) {
+  //   channel = const AndroidNotificationChannel(
+  //       'high_importance_channel', // id
+  //       'High Importance Notifications', // title
+  //       description:
+  //           'This channel is used for important notifications.', // description
+  //       importance: Importance.max,
+  //       enableVibration: true);
 
-    flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  //   flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
-    /// Create an Android Notification Channel.
-    ///
-    /// We use this channel in the `AndroidManifest.xml` file to override the
-    /// default FCM channel to enable heads up notifications.
-    await flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
-        ?.createNotificationChannel(channel);
+  //   /// Create an Android Notification Channel.
+  //   ///
+  //   /// We use this channel in the `AndroidManifest.xml` file to override the
+  //   /// default FCM channel to enable heads up notifications.
+  //   await flutterLocalNotificationsPlugin
+  //       .resolvePlatformSpecificImplementation<
+  //           AndroidFlutterLocalNotificationsPlugin>()
+  //       ?.createNotificationChannel(channel);
 
-    /// Update the iOS foreground notification presentation options to allow
-    /// heads up notifications.
-    await FirebaseMessaging.instance
-        .setForegroundNotificationPresentationOptions(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
-    await flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<
-            IOSFlutterLocalNotificationsPlugin>()
-        ?.requestPermissions(
-          alert: true,
-          badge: true,
-          sound: true,
-        );
-    await FirebaseMessaging.instance.requestPermission(
-      alert: true,
-      announcement: false,
-      badge: true,
-      carPlay: false,
-      criticalAlert: false,
-      provisional: false,
-      sound: true,
-    );
-  }
+  //   /// Update the iOS foreground notification presentation options to allow
+  //   /// heads up notifications.
+  //   await FirebaseMessaging.instance
+  //       .setForegroundNotificationPresentationOptions(
+  //     alert: true,
+  //     badge: true,
+  //     sound: true,
+  //   );
+  //   await flutterLocalNotificationsPlugin
+  //       .resolvePlatformSpecificImplementation<
+  //           IOSFlutterLocalNotificationsPlugin>()
+  //       ?.requestPermissions(
+  //         alert: true,
+  //         badge: true,
+  //         sound: true,
+  //       );
+  //   await FirebaseMessaging.instance.requestPermission(
+  //     alert: true,
+  //     announcement: false,
+  //     badge: true,
+  //     carPlay: false,
+  //     criticalAlert: false,
+  //     provisional: false,
+  //     sound: true,
+  //   );
+  // }
   runApp(const MyApp());
 }
 
