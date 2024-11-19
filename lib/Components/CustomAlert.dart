@@ -623,7 +623,7 @@ List<String> randomGif = [
 ];
 
 const String oceanString =
-    "Here you'll find a vast sea of knowledge waiting for you.If you answer 4 or more questions correct throughout the stage you earn 20 shark coins as a reward as well as unlocking the next stage.";
+    "Here you'll find a vast sea of knowledge waiting for you. If you get two or more correct answers on the mini quiz throughout the stage you earn 20 shark coins as a reward as well as unlocking the next stage.";
 
 const String dashboardString =
     "Dive deep into the ocean of knowledge with skillz that will transform you into a real-world shark! From mastering business and finance to navigating the seas of crypto and AI, our app equips you with the tools to succeed. Ready to become the next Elon Musk? Your journey starts here!";

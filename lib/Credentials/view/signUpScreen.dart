@@ -493,11 +493,10 @@ class SignUpScreen extends StatelessWidget {
                               profileUrl: user.photoURL!,
                               country: countryData![0],
                               countryFlag: countryData[1].toUpperCase());
-                          controller.signingUp(
+                          await controller.signingUp(
                               googleSign: true, userData: userData);
                         } else {
-                          Get.dialog(Text("Sign-In failed"));
-                          print("Sign-In failed");
+                          BotToast.showText(text: "Sign-In failed");
                         }
                       },
                       child: Container(

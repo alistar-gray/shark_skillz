@@ -61,7 +61,7 @@ class _BeforeQuizStartState extends State<BeforeQuizStart> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   child: Text(
-                    "It cost 10 coins to unlock the stage.\n Let’s learn some SharkSkillz",
+                    "It costs 10 coins to unlock the stage.\n Let's learn some SharkSkillz",
                     style: josefRegular(color: DynamicColors.buttonColor),
                     textAlign: TextAlign.center,
                   ),

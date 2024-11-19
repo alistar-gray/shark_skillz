@@ -82,14 +82,13 @@ class CredentialController extends GetxController {
       formData = form.FormData.fromMap({
         "name": userData!.name!,
         "email": userData.email,
-        "password": null,
-        "password_confirmation": null,
         "device_id": deviceId,
         "platform": Platform.isIOS ? "ios" : "android",
         "device_token": token ?? "",
         "country": userData.country,
         "flag": userData.countryFlag,
-        "user_id": userData.id,
+        "signup_platform": "google",
+        "platform_id": userData.id,
         "is_agreed": 1,
         "image": userData.profileUrl,
       });
