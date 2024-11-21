@@ -19,6 +19,8 @@ import 'package:sharkSkills/Components/textField.dart';
 import 'package:sharkSkills/Credentials/controller/credentialController.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 
+import '../../Components/loader.dart';
+
 class SignUpScreen extends StatelessWidget {
   SignUpScreen({super.key});
 
@@ -480,12 +482,13 @@ class SignUpScreen extends StatelessWidget {
                     ),
                     GestureDetector(
                       onTap: () async {
+                        showLoading();
                         final user = await controller.signInWithGoogle();
 
                         if (user != null) {
                           List<String>? countryData =
                               await controller.getCurrentPosition();
-
+                          BotToast.closeAllLoading();
                           GoogleUSerModel userData = GoogleUSerModel(
                               name: user.displayName!,
                               email: user.email!,
@@ -497,6 +500,7 @@ class SignUpScreen extends StatelessWidget {
                               googleSign: true, userData: userData);
                         } else {
                           BotToast.showText(text: "Sign-In failed");
+                          BotToast.closeAllLoading();
                         }
                       },
                       child: Container(
@@ -526,30 +530,32 @@ class SignUpScreen extends StatelessWidget {
                     SizedBox(
                       height: 20,
                     ),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        vertical: 10,
-                      ),
-                      decoration: BoxDecoration(
-                          color: DynamicColors.buttonLightColor,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          GestureDetector(
-                            onTap: () {},
-                            child: svg.SvgPicture.asset(
+                    GestureDetector(
+                      onTap: () async {
+                        await controller.signInWithFacebook();
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                            color: DynamicColors.buttonLightColor,
+                            borderRadius: BorderRadius.circular(10)),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            svg.SvgPicture.asset(
                               "assets/socialIcons/fb.svg",
                               height: 30,
                             ),
-                          ),
-                          SizedBox(
-                            width: 20,
-                          ),
-                          Text("Continue with Facebook",
-                              style: skranjiRegular(
-                                  fontSize: 14, color: DynamicColors.black)),
-                        ],
+                            SizedBox(
+                              width: 20,
+                            ),
+                            Text("Continue with Facebook",
+                                style: skranjiRegular(
+                                    fontSize: 14, color: DynamicColors.black)),
+                          ],
+                        ),
                       ),
                     ),
                     SizedBox(

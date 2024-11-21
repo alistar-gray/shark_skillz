@@ -4,6 +4,7 @@ part of '../app_utils.dart';
 List<T> listOf<T>(Iterable<T> list) => <T>[].also((it) => it.addAll(list));
 
 /// Executes the given function [action] specified number of [times].
+// ignore: use_function_type_syntax_for_parameters, avoid_types_as_parameter_names
 repeat(int times, void action(int)) {
   for (int i = 0; i < times; i++) {
     action(i);

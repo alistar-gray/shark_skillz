@@ -6,6 +6,7 @@ import 'package:bot_toast/bot_toast.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
@@ -64,7 +65,8 @@ class CredentialController extends GetxController {
   ///API Calls
 
   signingUp({bool googleSign = false, GoogleUSerModel? userData}) async {
-    var formData;
+    Api.singleton.sp.write('id', null);
+    dynamic formData;
     final deviceId = await MobileDeviceIdentifier().getDeviceId();
     try {
       token = await FirebaseMessaging.instance.getToken();
@@ -337,10 +339,31 @@ class CredentialController extends GetxController {
     }
   }
 
-  Future<void> signOut() async {
+  Future<void> googleSignOut() async {
     await _googleSignIn.signOut();
     _googleSignIn.disconnect();
     await _auth.signOut();
+  }
+
+  Future<void> signInWithFacebook() async {
+    try {
+      final LoginResult result = await FacebookAuth.instance.login();
+
+      if (result.status == LoginStatus.success) {
+        // Get user data
+        final userData = await FacebookAuth.instance.getUserData();
+        print('User Data: $userData');
+      } else {
+        print('Login failed: ${result.message}');
+      }
+    } catch (err) {
+      print(err);
+    }
+  }
+
+  Future<void> logout() async {
+    await FacebookAuth.instance.logOut();
+    print("Logged out");
   }
 
   Future<bool> _handleLocationPermission() async {
@@ -383,6 +406,7 @@ class CredentialController extends GetxController {
 
     try {
       Position position = await Geolocator.getCurrentPosition(
+          // ignore: deprecated_member_use
           desiredAccuracy: LocationAccuracy.high);
       return await _getAddressFromLatLng(position);
     } catch (e) {

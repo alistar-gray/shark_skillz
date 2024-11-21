@@ -18,7 +18,6 @@ class RetryOnConnectionChangeInterceptor extends Interceptor {
 
   @override
   Future onError(DioException err, handler) async {
-    // TODO: implement onError
     if (_shouldRetry(err, firstTime: firstTime)) {
       try {
         if (err.response == null) {
@@ -48,15 +47,15 @@ class RetryOnConnectionChangeInterceptor extends Interceptor {
     } else {
       if (err.type == DioExceptionType.connectionTimeout) {
         BotToast.closeAllLoading();
-        return Api.singleton.returnResponse(err.response,firstTime:firstTime);
+        return Api.singleton.returnResponse(err.response, firstTime: firstTime);
       }
       if (err.type == DioExceptionType.receiveTimeout) {
         BotToast.closeAllLoading();
-        return Api.singleton.returnResponse(err.response,firstTime:firstTime);
+        return Api.singleton.returnResponse(err.response, firstTime: firstTime);
       }
       print("error response is ${err.response!.requestOptions.path}");
       BotToast.closeAllLoading();
-      return Api.singleton.returnResponse(err.response,firstTime:firstTime);
+      return Api.singleton.returnResponse(err.response, firstTime: firstTime);
     }
   }
 }
@@ -70,7 +69,8 @@ class DioConnectivityRequestRetry {
     required this.connectivity,
   });
 
-  void scheduleRequestRetry(DioException error, ErrorInterceptorHandler handler) {
+  void scheduleRequestRetry(
+      DioException error, ErrorInterceptorHandler handler) {
     late StreamSubscription streamSubscription;
     streamSubscription = connectivity!.onConnectivityChanged.listen(
       (connectivityResult) async {

@@ -19,4 +19,8 @@
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">@drawable/launch_background</item>
     </style>
+    <string name="app_name">SharkSkillz</string>
+    <string name="facebook_app_id">9275338129169775</string>
+    <string name="fb_login_protocol_scheme">9275338129169775</string>
+    <string name="facebook_client_token">e014ba51c65b3eb5fbaf1fa93a2dea03</string>
 </resources>

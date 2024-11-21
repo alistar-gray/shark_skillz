@@ -1,14 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/Dummy.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
@@ -30,9 +28,9 @@ import 'package:sharkSkills/dashboard/model/transactionHistoryModel.dart';
 import 'package:sharkSkills/singletonUser.dart';
 import 'package:dio/dio.dart' as form;
 import 'package:http_parser/http_parser.dart';
+// ignore: depend_on_referenced_packages
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 
-import '../../Components/CustomAlert.dart';
 import '../model/miniQuestModel.dart';
 
 class DashboardController extends GetxController with WidgetsBindingObserver {

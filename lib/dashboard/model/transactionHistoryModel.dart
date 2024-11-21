@@ -1,5 +1,4 @@
 import 'package:sharkSkills/Credentials/model/authModel.dart';
-import 'package:sharkSkills/dashboard/model/packagesModel.dart';
 import 'package:sharkSkills/linkModel.dart';
 
 class TransactionHistoryModel {

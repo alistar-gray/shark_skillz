@@ -75,7 +75,7 @@ class OTPTextField extends StatefulWidget {
     this.hasError = false,
     this.keyboardType = TextInputType.number,
     this.style = const TextStyle(),
-    this.outlineBorderRadius= 10,
+    this.outlineBorderRadius = 10,
     this.textCapitalization = TextCapitalization.none,
     this.textFieldAlignment = MainAxisAlignment.spaceBetween,
     this.obscureText = false,
@@ -87,7 +87,7 @@ class OTPTextField extends StatefulWidget {
         const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
     this.isDense = false,
     this.onCompleted,
-  })  : assert(length > 1);
+  }) : assert(length > 1);
 
   @override
   State<OTPTextField> createState() => _OTPTextFieldState();
@@ -181,17 +181,11 @@ class _OTPTextFieldState extends State<OTPTextField> {
     return Container(
       width: widget.fieldWidth,
       decoration: BoxDecoration(
-
-
         borderRadius: BorderRadius.circular(12),
         gradient: LinearGradient(
-            colors: [
-              Color(0xffffffff),
-              Color(0xff666666)
-            ],
+            colors: [Color(0xffffffff), Color(0xff666666)],
             begin: Alignment.topCenter,
-            end: Alignment.bottomCenter
-        ),
+            end: Alignment.bottomCenter),
         boxShadow: [
           BoxShadow(
             color: Colors.black26,
@@ -202,14 +196,11 @@ class _OTPTextFieldState extends State<OTPTextField> {
         ],
       ),
       child: Card(
-        color:widget.color,
+        color: widget.color,
         margin: EdgeInsets.all(1),
         clipBehavior: Clip.antiAlias,
         surfaceTintColor: widget.color,
-        shape: RoundedRectangleBorder(
-
-          borderRadius: BorderRadius.circular(12)
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: Container(
           width: widget.fieldWidth,
           margin: EdgeInsets.only(
@@ -217,15 +208,10 @@ class _OTPTextFieldState extends State<OTPTextField> {
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            gradient: LinearGradient(
-                colors: [
-                  Color(0xffffffff).withOpacity(0.1),
-                  Color(0xff666666).withOpacity(0.1),
-                ],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter
-            ),
-
+            gradient: LinearGradient(colors: [
+              Color(0xffffffff).withOpacity(0.1),
+              Color(0xff666666).withOpacity(0.1),
+            ], begin: Alignment.topCenter, end: Alignment.bottomCenter),
           ),
           child: TextField(
             cursorColor: Colors.white,
@@ -350,6 +336,7 @@ class _OTPTextFieldState extends State<OTPTextField> {
 class OtpFieldController {
   late _OTPTextFieldState _otpTextFieldState;
 
+  // ignore: library_private_types_in_public_api
   void setOtpTextFieldState(_OTPTextFieldState state) {
     _otpTextFieldState = state;
   }

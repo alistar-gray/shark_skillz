@@ -16,6 +16,7 @@ import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/packagesModel.dart';
 import 'package:sharkSkills/dashboard/view/ocean.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
+// ignore: depend_on_referenced_packages
 import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
 
 class Shop extends StatelessWidget {
@@ -168,6 +169,7 @@ class Shop extends StatelessWidget {
                                       if (controller.products.isNotEmpty) {
                                         alertCustomMethod(
                                           onWillPopActive: true,
+                                          // ignore: use_build_context_synchronously
                                           context,
                                           titleText:
                                               "Do you want to purchase ${data.coins} coins",

@@ -5,6 +5,7 @@ class VideoAnimationWidget extends StatefulWidget {
   String? video;
   VideoAnimationWidget(this.video);
   @override
+  // ignore: library_private_types_in_public_api
   _VideoAnimationWidgetState createState() => _VideoAnimationWidgetState();
 }
 

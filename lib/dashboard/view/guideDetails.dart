@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
@@ -38,31 +37,41 @@ class GuideDetails extends StatelessWidget {
           child: Row(
             children: [
               Obx(() {
-                return Text("01",
-                  style: skranjiRegular(fontSize: 13, color: index.value == 2?Colors.grey:Colors.white),);
+                return Text(
+                  "01",
+                  style: skranjiRegular(
+                      fontSize: 13,
+                      color: index.value == 2 ? Colors.grey : Colors.white),
+                );
               }),
               Text(
-                " - ", style: skranjiRegular(fontSize: 13, color: Colors.white),),
+                " - ",
+                style: skranjiRegular(fontSize: 13, color: Colors.white),
+              ),
               Obx(() {
-                return Text("02",
-                  style: skranjiRegular(fontSize: 13, color: index.value == 1?Colors.grey:Colors.white),);
+                return Text(
+                  "02",
+                  style: skranjiRegular(
+                      fontSize: 13,
+                      color: index.value == 1 ? Colors.grey : Colors.white),
+                );
               }),
               Spacer(),
               GestureDetector(
-                onTap: (){
-                  if(index.value == 1){
+                onTap: () {
+                  if (index.value == 1) {
                     index.value = 2;
-                  }else{
+                  } else {
                     index.value = 1;
                   }
                 },
                 child: Obx(() {
                   return Text(
-                    index.value == 1?"Next":"Back",
-                    style: skranjiRegular(fontSize: 14, color: Colors.white),);
+                    index.value == 1 ? "Next" : "Back",
+                    style: skranjiRegular(fontSize: 14, color: Colors.white),
+                  );
                 }),
               ),
-
             ],
           ),
         ),
@@ -73,19 +82,25 @@ class GuideDetails extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 20,),
+              SizedBox(
+                height: 20,
+              ),
               Center(
                 child: Image.asset(
                   "assets/gifs/jumping.gif",
                   height: 150,
                 ),
               ),
-              SizedBox(height: 20,),
+              SizedBox(
+                height: 20,
+              ),
               Text(
                 data.title,
                 style: skranjiBold(color: DynamicColors.whiteColor),
               ),
-              SizedBox(height: 10,),
+              SizedBox(
+                height: 10,
+              ),
               Obx(() {
                 return Text(
                   index.value == 1 ? data.description : data.description2,

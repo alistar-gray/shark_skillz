@@ -105,8 +105,8 @@ class SeekBarState extends State<SeekBar> {
                       .firstMatch("$_remaining")
                       ?.group(1) ??
                   '$_remaining',
-              style:
-                  skranjiRegular(color: DynamicColors.whiteColor, fontSize: 12)),
+              style: skranjiRegular(
+                  color: DynamicColors.whiteColor, fontSize: 12)),
         ),
       ],
     );
@@ -151,7 +151,6 @@ void showSliderDialog({
   required double min,
   required double max,
   String valueSuffix = '',
-  // TODO: Replace these two by ValueStream.
   required double value,
   required Stream<double> stream,
   required ValueChanged<double> onChanged,

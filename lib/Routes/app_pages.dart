@@ -27,6 +27,7 @@ import 'package:sharkSkills/intro/topicLearning.dart';
 import 'package:sharkSkills/intro/welcome.dart';
 import 'package:sharkSkills/splashScreen.dart';
 
+import '../dashboard/test.dart';
 import '../dashboard/view/quest/view/miniQuestStart.dart';
 part 'app_routes.dart';
 
@@ -66,7 +67,7 @@ class AppPages {
         page: () => EditProfile(),
         binding: DashboardBinding()),
 
-    ///Dashboard
+    ///\
     GetPage(
         name: _Paths.dashboard,
         page: () => Dashboard(),

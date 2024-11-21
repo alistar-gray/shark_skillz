@@ -1,6 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
 import 'package:flutter_svg_provider/flutter_svg_provider.dart';
 import 'package:get/get.dart';
@@ -256,7 +255,7 @@ class OceansList extends StatelessWidget {
                                   child: Padding(
                                     padding: const EdgeInsets.only(top: 7),
                                     child: Text(
-                                      "Stage ${controller.oceansStagesModel!.data![index].name}",
+                                      "Stage ${controller.oceansStagesModel!.data![index].stageNumber}",
                                       style: skranjiRegular(),
                                     ),
                                   ),
@@ -509,7 +508,7 @@ class OceansList extends StatelessWidget {
                                             padding:
                                                 const EdgeInsets.only(top: 7),
                                             child: Text(
-                                              "Stage ${controller.oceansStagesModel!.data![jIndex].id}",
+                                              "Stage ${controller.oceansStagesModel!.data![jIndex].stageNumber}",
                                               style: skranjiRegular(),
                                             ),
                                           ),
@@ -616,7 +615,7 @@ class OceansList extends StatelessWidget {
                                                     controller
                                                         .oceansStagesModel!
                                                         .data![jIndex]
-                                                        .stage
+                                                        .stageNumber
                                                         .toString(),
                                                     style: skranjiRegular(
                                                         color: DynamicColors
@@ -701,6 +700,7 @@ class CoinWidget extends StatelessWidget {
           if (color == null) {
             if (Api.singleton.sp.read("guest") == true) {
               Future.delayed(Duration(microseconds: 100), () {
+                // ignore: use_build_context_synchronously
                 notAvailableFeature(context, onTap: () {
                   Get.back();
                   Get.back();

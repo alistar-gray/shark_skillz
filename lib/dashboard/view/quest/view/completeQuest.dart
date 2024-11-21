@@ -30,7 +30,6 @@ class _CompleteQuestState extends State<CompleteQuest> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     if (type == null) {
       controller.isCompleteMiniQuiz(

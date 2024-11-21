@@ -323,8 +323,9 @@ class _QuestQAState extends State<QuestQA> {
                                                                     .duration
                                                                     .value;
                                                             if (durationValue ==
-                                                                Duration.zero)
+                                                                Duration.zero) {
                                                               return;
+                                                            }
                                                             final newPosition =
                                                                 value *
                                                                     durationValue
@@ -560,6 +561,7 @@ class QuestionAnswerList extends StatelessWidget {
       this.isCorrect});
   final Question questions;
   final int? lessonId;
+  // ignore: prefer_typing_uninitialized_variables
   var isCorrect;
   final Function(int a, int b, int c, int d, int isCorrect) onTap;
   DashboardController controller = Get.find();

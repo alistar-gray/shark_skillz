@@ -69,6 +69,7 @@ class _QuestQuizState extends State<QuestQuiz> {
       if (type == "challenge") {
         startTimer(
           time,
+          // ignore: use_build_context_synchronously
           context,
         );
       }
@@ -453,8 +454,9 @@ class _QuestQuizState extends State<QuestQuiz> {
                                                                     .duration
                                                                     .value;
                                                             if (durationValue ==
-                                                                Duration.zero)
+                                                                Duration.zero) {
                                                               return;
+                                                            }
                                                             final newPosition =
                                                                 value *
                                                                     durationValue

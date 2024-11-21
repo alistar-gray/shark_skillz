@@ -76,6 +76,7 @@ extension IterableExtensions<T> on Iterable<T>? {
   /// applied to each element and returns a map where each group key is associated with a list of corresponding elements.
   ///
   /// The returned map preserves the entry iteration order of the keys produced from the original collection.
+  // ignore: avoid_shadowing_type_parameters
   Map<K, List<T>> groupBy<T, K>(K Function(T e) keySelector) {
     if (this == null) return {};
     var map = <K, List<T>>{};

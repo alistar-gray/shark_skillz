@@ -1,8 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
@@ -18,6 +16,7 @@ import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 import 'package:sharkSkills/intro/iconsModel.dart';
 
 import '../../Components/Network/API.dart';
+import '../../Credentials/controller/credentialController.dart';
 
 class Profile extends StatelessWidget {
   Profile({super.key});
@@ -160,7 +159,7 @@ class Profile extends StatelessWidget {
                     ]);
                 // Get.toNamed(Routes.guideClass);
               },
-              child: Container(
+              child: SizedBox(
                 height: 0,
                 width: 0,
                 child: svg.SvgPicture.asset(

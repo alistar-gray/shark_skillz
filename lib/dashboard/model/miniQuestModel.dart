@@ -111,7 +111,7 @@ class Stage {
   String? name;
   int? coinCost;
   String? time;
-  Null? userId;
+  Null userId;
   String? description;
   String? oceanType;
   int? oceanId;

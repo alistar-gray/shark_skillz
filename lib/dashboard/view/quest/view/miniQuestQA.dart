@@ -15,7 +15,6 @@ import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
-import 'package:sharkSkills/intro/model/topicsModel.dart';
 
 import '../../../../Components/CustomAlert.dart';
 import '../../../../Components/Network/API.dart';
@@ -63,7 +62,6 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     // startTimer();
   }
@@ -319,8 +317,9 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
                                                                     .duration
                                                                     .value;
                                                             if (durationValue ==
-                                                                Duration.zero)
+                                                                Duration.zero) {
                                                               return;
+                                                            }
                                                             final newPosition =
                                                                 value *
                                                                     durationValue
@@ -476,7 +475,6 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
         isCorrect: isCorrect == 1 ? true : false,
         onPressed: () {
           if (pageIndex.value >= widget.stage.questions!.length - 1) {
-            ///TODO
             _timer?.cancel();
             int timeText = _counter.value;
 
