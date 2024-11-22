@@ -482,26 +482,7 @@ class SignUpScreen extends StatelessWidget {
                     ),
                     GestureDetector(
                       onTap: () async {
-                        showLoading();
-                        final user = await controller.signInWithGoogle();
-
-                        if (user != null) {
-                          List<String>? countryData =
-                              await controller.getCurrentPosition();
-                          BotToast.closeAllLoading();
-                          GoogleUSerModel userData = GoogleUSerModel(
-                              name: user.displayName!,
-                              email: user.email!,
-                              id: user.uid,
-                              profileUrl: user.photoURL!,
-                              country: countryData![0],
-                              countryFlag: countryData[1].toUpperCase());
-                          await controller.signingUp(
-                              googleSign: true, userData: userData);
-                        } else {
-                          BotToast.showText(text: "Sign-In failed");
-                          BotToast.closeAllLoading();
-                        }
+                        await controller.googleSignInOntap();
                       },
                       child: Container(
                         padding: EdgeInsets.symmetric(
@@ -532,7 +513,7 @@ class SignUpScreen extends StatelessWidget {
                     ),
                     GestureDetector(
                       onTap: () async {
-                        await controller.signInWithFacebook();
+                        await controller.facebookSignInOnTap();
                       },
                       child: Container(
                         padding: EdgeInsets.symmetric(

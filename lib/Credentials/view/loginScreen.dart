@@ -188,53 +188,63 @@ class LoginScreen extends StatelessWidget {
                     SizedBox(
                       height: 20,
                     ),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        vertical: 10,
-                      ),
-                      decoration: BoxDecoration(
-                          color: DynamicColors.buttonLightColor,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          svg.SvgPicture.asset(
-                            "assets/socialIcons/google.svg",
-                            height: 30,
-                          ),
-                          SizedBox(
-                            width: 20,
-                          ),
-                          Text("Continue with Google",
-                              style: skranjiRegular(
-                                  fontSize: 14, color: DynamicColors.black)),
-                        ],
+                    GestureDetector(
+                      onTap: () async {
+                        await controller.googleSignInOntap(fromLogin: true);
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                            color: DynamicColors.buttonLightColor,
+                            borderRadius: BorderRadius.circular(10)),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            svg.SvgPicture.asset(
+                              "assets/socialIcons/google.svg",
+                              height: 30,
+                            ),
+                            SizedBox(
+                              width: 20,
+                            ),
+                            Text("Continue with Google",
+                                style: skranjiRegular(
+                                    fontSize: 14, color: DynamicColors.black)),
+                          ],
+                        ),
                       ),
                     ),
                     SizedBox(
                       height: 20,
                     ),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        vertical: 10,
-                      ),
-                      decoration: BoxDecoration(
-                          color: DynamicColors.buttonLightColor,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          svg.SvgPicture.asset(
-                            "assets/socialIcons/fb.svg",
-                            height: 30,
-                          ),
-                          SizedBox(
-                            width: 20,
-                          ),
-                          Text("Continue with Facebook",
-                              style: skranjiRegular(
-                                  fontSize: 14, color: DynamicColors.black)),
-                        ],
+                    GestureDetector(
+                      onTap: () async {
+                        await controller.facebookSignInOnTap(fromLogin: true);
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                            color: DynamicColors.buttonLightColor,
+                            borderRadius: BorderRadius.circular(10)),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            svg.SvgPicture.asset(
+                              "assets/socialIcons/fb.svg",
+                              height: 30,
+                            ),
+                            SizedBox(
+                              width: 20,
+                            ),
+                            Text("Continue with Facebook",
+                                style: skranjiRegular(
+                                    fontSize: 14, color: DynamicColors.black)),
+                          ],
+                        ),
                       ),
                     ),
                     SizedBox(
