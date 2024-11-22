@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "135582680599-h9s8r16vqmnh1u00a0cf31ptmfh2sadv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gologonow.sharkSkills",
+            "certificate_hash": "36d42cb7c4efd6c1307b80be5a5bf760fe28fe4d"
+          }
+        },
+        {
           "client_id": "135582680599-vv2pvqp0klvclpju45ldutq668s7c9mo.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
