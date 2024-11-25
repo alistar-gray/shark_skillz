@@ -59,7 +59,7 @@
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>com.googleusercontent.apps.135582680599-eaifq514llanngft81rng5v97c945asr</string>
-                <string>9275338129169775</string> <!-- Facebook App ID as scheme -->
+                <string>fb9275338129169775</string> 
             </array>
         </dict>
     </array>
