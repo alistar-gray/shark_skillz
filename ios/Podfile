@@ -32,6 +32,15 @@ target 'Runner' do
   use_modular_headers!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  
+  # Firebase dependencies with version constraints for auto-updating within compatible ranges
+  pod 'FirebaseCore', '~> 11.4'
+  pod 'Firebase/Auth', '~> 11.4'
+  pod 'Firebase/Messaging', '~> 11.4'
+  # Facebook dependencies
+  pod 'FBSDKCoreKit', '~> 17.1.0'
+  pod 'FBSDKLoginKit', '~> 17.1.0'  
+  
   target 'RunnerTests' do
     inherit! :search_paths
   end
