@@ -59,33 +59,16 @@
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>com.googleusercontent.apps.135582680599-eaifq514llanngft81rng5v97c945asr</string>
+                <string>9275338129169775</string> <!-- Facebook App ID as scheme -->
             </array>
         </dict>
     </array>
-    <key>UISupportedInterfaceOrientations~ipad</key>
-    <array>
-        <string>UIInterfaceOrientationPortrait</string>
-        <string>UIInterfaceOrientationPortraitUpsideDown</string>
-        <string>UIInterfaceOrientationLandscapeLeft</string>
-        <string>UIInterfaceOrientationLandscapeRight</string>
-    </array>
     <key>LSApplicationQueriesSchemes</key>
     <array>
-        <string>scheme1</string>
-        <string>scheme2</string>
-    </array>
-    <key>GIDClientID</key>
-    <string>135582680599-eaifq514llanngft81rng5v97c945asr.apps.googleusercontent.com</string>
-    <key>GIDServerClientID</key>
-    <string>com.googleusercontent.apps.135582680599-eaifq514llanngft81rng5v97c945asr</string>
-    <key>CFBundleURLTypes</key>
-    <array>
-        <dict>
-           <key>CFBundleURLSchemes</key>
-           <array>
-              <string>9275338129169775</string>
-    </array>
-        </dict>
+        <string>fbapi</string>
+        <string>fb-messenger-share-api</string>
+        <string>fbauth2</string>
+        <string>fbshareextension</string>
     </array>
     <key>FacebookAppID</key>
     <string>9275338129169775</string>
@@ -93,10 +76,5 @@
     <string>e014ba51c65b3eb5fbaf1fa93a2dea03</string>
     <key>FacebookDisplayName</key>
     <string>Shark Skillz</string>
-    <key>LSApplicationQueriesSchemes</key>
-    <array>
-        <string>fbapi</string>
-        <string>fb-messenger-share-api</string>
-    </array>
 </dict>
 </plist>
