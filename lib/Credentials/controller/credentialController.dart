@@ -366,8 +366,9 @@ class CredentialController extends GetxController {
       final LoginResult result = await FacebookAuth.instance.login(
         permissions: [
           'email',
-          'public_profile'
-        ], // Request necessary permissions
+          'public_profile',
+        ],
+        loginBehavior: LoginBehavior.nativeWithFallback,
       );
 
       if (result.status == LoginStatus.success) {
@@ -430,24 +431,28 @@ class CredentialController extends GetxController {
   }
 
   facebookSignInOnTap({bool fromLogin = false}) async {
-    final user = await signInWithFacebook();
+    try {
+      final user = await signInWithFacebook();
 
-    if (user != null) {
-      List<String>? countryData = await getCurrentPosition();
+      if (user != null) {
+        List<String>? countryData = await getCurrentPosition();
 
-      SocialAuthUserModel userData = SocialAuthUserModel(
-          name: user.displayName!,
-          email: user.email!,
-          id: user.uid,
-          profileUrl: user.photoURL!,
-          country: countryData![0],
-          countryFlag: countryData[1].toUpperCase());
-      await signingUp(
-          facebookSignIn: true,
-          userData: userData,
-          socialAuthFromlogin: fromLogin);
-    } else {
-      BotToast.showText(text: "Sign-In failed");
+        SocialAuthUserModel userData = SocialAuthUserModel(
+            name: user.displayName!,
+            email: user.email!,
+            id: user.uid,
+            profileUrl: user.photoURL!,
+            country: countryData![0],
+            countryFlag: countryData[1].toUpperCase());
+        await signingUp(
+            facebookSignIn: true,
+            userData: userData,
+            socialAuthFromlogin: fromLogin);
+      } else {
+        BotToast.showText(text: "Sign-In failed");
+      }
+    } catch (err) {
+      print(err);
     }
   }
 
