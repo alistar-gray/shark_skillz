@@ -33,7 +33,6 @@ class _EditProfileState extends State<EditProfile> {
 
   final formKey = GlobalKey<FormState>();
 
-
   @override
   void initState() {
     controller.updateNameController.text = controller.userDetails!.name ?? "";
@@ -49,14 +48,15 @@ class _EditProfileState extends State<EditProfile> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: DynamicColors.secondaryColor.withOpacity(0.8),
-
       appBar: AppBar(
         elevation: 5,
         toolbarHeight: Platform.isIOS ? kToolbarHeight : kToolbarHeight + 10,
         backgroundColor: DynamicColors.secondaryColor,
         leadingWidth: Platform.isIOS ? null : 50,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 10,),
+          padding: const EdgeInsets.only(
+            left: 10,
+          ),
           child: AppBarLeading(),
         ),
         title: Text(
@@ -64,7 +64,6 @@ class _EditProfileState extends State<EditProfile> {
           style: skranjiRegular(color: DynamicColors.whiteColor),
         ),
         centerTitle: true,
-
         bottom: PreferredSize(
           preferredSize: Size.fromHeight(Utils.height(context) / 4),
           child: Column(
@@ -93,15 +92,15 @@ class _EditProfileState extends State<EditProfile> {
                               height: 80,
                               decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  image: DecorationImage(fit: BoxFit.cover,
+                                  image: DecorationImage(
+                                      fit: BoxFit.cover,
                                       image: controller.file.value!.path
-                                          .contains("http")
+                                              .contains("http")
                                           ? CachedNetworkImageProvider(
-                                          controller.file.value!.path)
-                                          : FileImage(File(controller
-                                          .file
-                                          .value!
-                                          .path)) as ImageProvider)),
+                                              controller.file.value!.path)
+                                          : FileImage(File(
+                                                  controller.file.value!.path))
+                                              as ImageProvider)),
                             );
                           }),
                         ),
@@ -145,7 +144,10 @@ class _EditProfileState extends State<EditProfile> {
                 SizedBox(
                   height: 20,
                 ),
-                Text("Name", style: josefRegular(),),
+                Text(
+                  "Name",
+                  style: josefRegular(),
+                ),
                 SizedBox(
                   height: 5,
                 ),
@@ -157,13 +159,19 @@ class _EditProfileState extends State<EditProfile> {
                   textCapitalization: TextCapitalization.none,
                   isUnderLineBorder: false,
                   prefixIcon: Icon(
-                    ModernPictograms.mail, color: Colors.grey,),
+                    ModernPictograms.mail,
+                    color: Colors.grey,
+                  ),
                   validationError: "Name",
                 ),
 
-
-                SizedBox(height: 20,),
-                Text("Change Nationality", style: josefRegular(),),
+                SizedBox(
+                  height: 20,
+                ),
+                Text(
+                  "Change Nationality",
+                  style: josefRegular(),
+                ),
                 SizedBox(
                   height: 5,
                 ),
@@ -178,7 +186,7 @@ class _EditProfileState extends State<EditProfile> {
                     showCountryPicker(
                       context: context,
                       //Optional.  Can be used to exclude(remove) one ore more country from the countries list (optional).
-                      favorite: <String>['FR'],
+                      // favorite: <String>['FR'],
                       //Optional. Shows phone code before the country name.
                       showPhoneCode: true,
                       onSelect: (Country country) {
@@ -190,12 +198,21 @@ class _EditProfileState extends State<EditProfile> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SizedBox(height: 10,),
+                            SizedBox(
+                              height: 10,
+                            ),
                             AppBarLeading(),
-                            SizedBox(height: 20,),
-                            Text("Choose Location", style: josefRegular(
-                                color: Colors.black, fontSize: 22),),
-                            SizedBox(height: 10,),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                              "Choose Location",
+                              style: josefRegular(
+                                  color: Colors.black, fontSize: 22),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
                           ],
                         ),
                       ),
@@ -210,10 +227,8 @@ class _EditProfileState extends State<EditProfile> {
                         // Optional. Styles the search field.
                         inputDecoration: InputDecoration(
                           hintText: 'Search Countries',
-                          hintStyle: josefRegular(
-                              color: DynamicColors.textColorGrey
-                          ),
-
+                          hintStyle:
+                              josefRegular(color: DynamicColors.textColorGrey),
                           prefixIcon: const Icon(Icons.search),
                           border: OutlineInputBorder(
                             borderSide: BorderSide(
@@ -231,9 +246,10 @@ class _EditProfileState extends State<EditProfile> {
                   },
                   readOnly: true,
                   prefixIcon: Icon(
-                    ModernPictograms.location, color: Colors.grey,),
+                    ModernPictograms.location,
+                    color: Colors.grey,
+                  ),
                   suffixIcon: InkWell(
-
                     child: Icon(
                       Icons.my_location,
                       size: 18,
@@ -320,8 +336,7 @@ class _EditProfileState extends State<EditProfile> {
                   borderColor: Colors.transparent,
                   borderRadius: BorderRadius.circular(10),
                   style: skranjiBold(
-                      color: DynamicColors.buttonSecondaryColor,
-                      fontSize: 15),
+                      color: DynamicColors.buttonSecondaryColor, fontSize: 15),
                 ),
                 SizedBox(
                   height: 20,
@@ -335,10 +350,11 @@ class _EditProfileState extends State<EditProfile> {
                       context: context,
                       title: "Are you sure you want to delete this account ?",
                       closeIcon: SizedBox.shrink(),
-
                       content: Column(
                         children: [
-                          SizedBox(height: 20,),
+                          SizedBox(
+                            height: 20,
+                          ),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 5),
                             child: Center(
@@ -348,31 +364,41 @@ class _EditProfileState extends State<EditProfile> {
                                 children: [
                                   CustomContainer(
                                     color: DynamicColors.accentColor,
-                                    buttonSecondaryColor: DynamicColors.accentColor,
-                                    buttonPrimaryColor: DynamicColors.accentColor,
-                                    onTap: (){
+                                    buttonSecondaryColor:
+                                        DynamicColors.accentColor,
+                                    buttonPrimaryColor:
+                                        DynamicColors.accentColor,
+                                    onTap: () {
                                       Get.back();
                                     },
-                                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 12, horizontal: 20),
                                     borderColor: Colors.transparent,
                                     borderRadius: BorderRadius.circular(10),
-                                    child: Text("Cancel",style: skranjiBold(
-                                        color: DynamicColors.black,
-                                        fontSize: 15),),
-
-
+                                    child: Text(
+                                      "Cancel",
+                                      style: skranjiBold(
+                                          color: DynamicColors.black,
+                                          fontSize: 15),
+                                    ),
                                   ),
-                                  SizedBox(width: 10,),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
                                   CustomButton(
                                     text: "Delete",
                                     isLong: true,
                                     onTap: () {
-                                      controller.deleteAccount();                                  },
-                                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+                                      controller.deleteAccount();
+                                    },
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 12, horizontal: 20),
                                     borderColor: Colors.transparent,
                                     borderRadius: BorderRadius.circular(10),
                                     style: skranjiBold(
-                                        color: DynamicColors.buttonSecondaryColor, fontSize: 15),
+                                        color:
+                                            DynamicColors.buttonSecondaryColor,
+                                        fontSize: 15),
                                   ),
                                 ],
                               ),
@@ -380,29 +406,22 @@ class _EditProfileState extends State<EditProfile> {
                           ),
                         ],
                       ),
-
                       style: AlertStyle(
-                          titleStyle: josefRegular( color: Colors.black, fontWeight: FontWeight.w200),
+                          titleStyle: josefRegular(
+                              color: Colors.black, fontWeight: FontWeight.w200),
                           backgroundColor: DynamicColors.whiteColor,
-
                           animationDuration: Duration(milliseconds: 400),
                           animationType: AnimationType.fromTop,
                           alertAlignment: Alignment.center,
                           isButtonVisible: false,
-
-                          isOverlayTapDismiss: true
-                      ),
-
+                          isOverlayTapDismiss: true),
                     ).show();
-
-
                   },
                   padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
                   borderColor: Colors.transparent,
                   borderRadius: BorderRadius.circular(10),
                   style: skranjiBold(
-                      color: DynamicColors.buttonSecondaryColor,
-                      fontSize: 15),
+                      color: DynamicColors.buttonSecondaryColor, fontSize: 15),
                 ),
                 SizedBox(
                   height: 20,
@@ -482,5 +501,3 @@ class _EditProfileState extends State<EditProfile> {
         });
   }
 }
-
-

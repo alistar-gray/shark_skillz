@@ -1,6 +1,7 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sharkSkills/Components/customColumnScrollView.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 
@@ -36,7 +37,7 @@ class _WalkthroughscreenState extends State<Walkthroughscreen> {
       body: Padding(
         padding: const EdgeInsets.all(10),
         child: widget.screen == "ocean"
-            ? SingleChildScrollView(
+            ? ColumnScrollView(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -157,7 +158,7 @@ class _WalkthroughscreenState extends State<Walkthroughscreen> {
                   ],
                 ),
               )
-            : SingleChildScrollView(
+            : ColumnScrollView(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,

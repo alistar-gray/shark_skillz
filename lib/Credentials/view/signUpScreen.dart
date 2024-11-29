@@ -19,8 +19,6 @@ import 'package:sharkSkills/Components/textField.dart';
 import 'package:sharkSkills/Credentials/controller/credentialController.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 
-import '../../Components/loader.dart';
-
 class SignUpScreen extends StatelessWidget {
   SignUpScreen({super.key});
 
@@ -182,7 +180,7 @@ class SignUpScreen extends StatelessWidget {
                         showCountryPicker(
                           context: context,
                           //Optional.  Can be used to exclude(remove) one ore more country from the countries list (optional).
-                          favorite: <String>['FR'],
+                          // favorite: <String>['FR'],
                           //Optional. Shows phone code before the country name.
                           showPhoneCode: true,
                           onSelect: (Country country) {

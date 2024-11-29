@@ -298,7 +298,7 @@ class TopicsClass extends StatelessWidget {
           leadingWidth: 50,
           leading: Padding(
             padding: const EdgeInsets.only(left: 10, bottom: 5, top: 5),
-            child: i == 1
+            child: i == 0
                 ? SizedBox.shrink()
                 : AppBarLeading(onTap: () {
                     carouselController.previousPage();
