@@ -14,6 +14,7 @@ import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 
 import '../../Components/audioPlayer.dart';
+import '../badge/badgePopupWidget.dart';
 
 class OceanScreen extends StatelessWidget {
   OceanScreen({super.key});
@@ -31,6 +32,32 @@ class OceanScreen extends StatelessWidget {
       return SingleChildScrollView(
         child: Column(
           children: [
+            // TextButton(
+            //     onPressed: () {
+            //       Get.dialog(
+            //         BadgePopup(
+            //           title: "badge.goalName!",
+            //           description: "badge.description!",
+            //           // onDismiss: badgeController.clearBadge,
+            //         ),
+            //         barrierColor: Colors.transparent, // Avoid black screen
+            //         barrierDismissible: false, // Prevent outside touch dismiss
+            //         transitionDuration:
+            //             const Duration(milliseconds: 300), // Smooth animation
+            //       );
+            //       Get.dialog(
+            //         BadgePopup(
+            //           title: "2",
+            //           description: "badge.description!",
+            //           // onDismiss: badgeController.clearBadge,
+            //         ),
+            //         barrierColor: Colors.transparent, // Avoid black screen
+            //         barrierDismissible: false, // Prevent outside touch dismiss
+            //         transitionDuration:
+            //             const Duration(milliseconds: 300), // Smooth animation
+            //       );
+            //     },
+            //     child: Icon(Icons.ads_click_rounded)),
             Align(
               alignment: Alignment.topCenter,
               child: Padding(

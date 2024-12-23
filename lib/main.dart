@@ -5,9 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sharkSkills/Components/Color.dart';
+import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/Network/Url.dart';
+import 'package:sharkSkills/Components/socketClass.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
+import 'package:sharkSkills/dashboard/badge/badgeController.dart';
 import 'package:sharkSkills/firebase_options.dart';
+
+import 'dashboard/badge/badgePopupWidget.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -71,11 +76,24 @@ void main() async {
   //     sound: true,
   //   );
   // }
+
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    print(Api().sp.read("id"));
+    SocketClass.singleton.connectSocket();
+    super.initState();
+  }
 
   // This widget is the root of your application.
   @override
@@ -96,7 +114,26 @@ class MyApp extends StatelessWidget {
           behavior: MyBehavior(),
           child: BotToastInit()(context, child),
         );
-        return child;
+        return Stack(
+          children: [
+            child,
+            // Obx(() {
+            //   final badgeController = Get.put(BadgeController());
+            //   if (badgeController.currentBadge != false) {
+            //     WidgetsBinding.instance.addPostFrameCallback((_) {
+            //       // Get.dialog(
+            //       //   BadgePopup(
+            //       //     // badge: badgeController.currentBadge!,
+            //       //     onDismiss: badgeController.clearBadge,
+            //       //   ),
+            //       // );
+            //     });
+            //   }
+            //   return SizedBox.shrink();
+            // }),
+          ],
+        );
+        ;
       },
       // initialRoute: AppPages.initial,
       initialRoute: Routes.splashScreen,

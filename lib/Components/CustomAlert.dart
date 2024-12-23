@@ -648,31 +648,31 @@ const String loremIpsumString2 =
 class Gifs {
   static String despondentSighLilz = "assets/gifs/lilZ/despondentSigh.gif";
   static String victoryLilz = "assets/gifs/lilZ/victory.gif";
-  static String hoppingHighLilz = "assets/gifs/lilZ/hoppingHigh.gif";
+  // static String hoppingHighLilz = "assets/gifs/lilZ/hoppingHigh.gif";
   static String jumpingLilz = "assets/gifs/lilZ/jumping.gif";
   static String dancingLilz = "assets/gifs/lilZ/dancing.gif";
   static String moonWalkLilz = "assets/gifs/lilZ/moonWalk.gif";
-  static String spinningJumpingLilz = "assets/gifs/lilZ/spinningJumping.gif";
+  // static String spinningJumpingLilz = "assets/gifs/lilZ/spinningJumping.gif";
   static String tearfuleyesLilz = "assets/gifs/lilZ/tearfuleyes.gif";
 
-  static String hoppingHighFiveMrsz = "assets/gifs/mrsZ/hoppingHighFive.gif";
+  // static String hoppingHighFiveMrsz = "assets/gifs/mrsZ/hoppingHighFive.gif";
   static String moonMrsz = "assets/gifs/mrsZ/moon.gif";
   static String cryingMrsz = "assets/gifs/mrsZ/crying.gif";
-  static String jumpingMrsz = "assets/gifs/mrsZ/jumping.gif";
+  // static String jumpingMrsz = "assets/gifs/mrsZ/jumping.gif";
   static String sadMrsz = "assets/gifs/mrsZ/sad.gif";
   static String sexyDancingMrsz = "assets/gifs/mrsZ/sexyDancing.gif";
-  static String vivtoryWinsMrsz = "assets/gifs/mrsZ/vivtoryWins.gif";
+  // static String vivtoryWinsMrsz = "assets/gifs/mrsZ/vivtoryWins.gif";
   static String wineMrsz = "assets/gifs/mrsZ/wine.gif";
 
   static String dancingZ = "assets/gifs/z/dancing.gif";
-  static String hoppingHighFiveZ = "assets/gifs/z/hoppingHighFive.gif";
-  static String jumpingZ = "assets/gifs/z/jumping.gif";
-  static String jumpingJacksZ = "assets/gifs/z/jumpingJacks.gif";
-  static String rotation2Z = "assets/gifs/z/rotation2.gif";
+  // static String hoppingHighFiveZ = "assets/gifs/z/hoppingHighFive.gif";
+  // static String jumpingZ = "assets/gifs/z/jumping.gif";
+  // static String jumpingJacksZ = "assets/gifs/z/jumpingJacks.gif";
+  // static String rotation2Z = "assets/gifs/z/rotation2.gif";
   static String slumpedShoulderZ = "assets/gifs/z/slumpedShoulder.gif";
   static String starShowerZ = "assets/gifs/z/starShower.gif";
   static String tearfulEyesZ = "assets/gifs/z/tearfulEyes.gif";
   static String victoryFinsZ = "assets/gifs/z/victoryFins.gif";
-  static String wavingHandsZ = "assets/gifs/z/wavingHands.gif";
+  // static String wavingHandsZ = "assets/gifs/z/wavingHands.gif";
   static String confettiCelebrationZ = "assets/gifs/z/confettiCelebration.gif";
 }

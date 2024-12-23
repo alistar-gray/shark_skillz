@@ -19,7 +19,7 @@ class DevConfig implements BaseConfig {
       "https://sharkskillz-backend.gologonow.app/hero-self/api/";
 
   @override
-  String get socketUrl => "ws://192.168.5.251:8092/normal";
+  String get socketUrl => "http://45.85.146.219:9010";
 
   @override
   String get audioUrl => "https://sharkskillz-backend.gologonow.app/storage/";
@@ -36,7 +36,7 @@ class ProductionConfig implements BaseConfig {
   String get apiUrl => "https://sharkskillz-backend.gologonow.app/api/";
 
   @override
-  String get socketUrl => "ws://hero-self.gologonow.tech:8092/normal";
+  String get socketUrl => "http://45.85.146.219:9010";
   @override
   String get audioUrl => "https://sharkskillz-backend.gologonow.app/storage/";
 }
