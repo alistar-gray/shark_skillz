@@ -537,6 +537,40 @@ class SignUpScreen extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (Platform.isIOS)
+                      SizedBox(
+                        height: 20,
+                      ),
+                    if (Platform.isIOS)
+                      GestureDetector(
+                        onTap: () async {
+                          await controller.signInWithApple();
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 10,
+                          ),
+                          decoration: BoxDecoration(
+                              color: DynamicColors.buttonLightColor,
+                              borderRadius: BorderRadius.circular(10)),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              svg.SvgPicture.asset(
+                                "assets/socialIcons/fb.svg",
+                                height: 30,
+                              ),
+                              SizedBox(
+                                width: 20,
+                              ),
+                              Text("Continue with Apple",
+                                  style: skranjiRegular(
+                                      fontSize: 14,
+                                      color: DynamicColors.black)),
+                            ],
+                          ),
+                        ),
+                      ),
                     SizedBox(
                       height: 20,
                     ),

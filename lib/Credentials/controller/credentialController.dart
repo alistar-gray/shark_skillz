@@ -22,6 +22,7 @@ import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/singletonUser.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../Components/loader.dart';
 
@@ -30,8 +31,6 @@ String? token = "";
 class CredentialController extends GetxController {
   final resetEmailController = TextEditingController();
   final GoogleSignIn _googleSignIn = GoogleSignIn();
-
-  final AppleAuthProvider _appleSignIn = AppleAuthProvider();
 
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
@@ -330,6 +329,35 @@ class CredentialController extends GetxController {
       }
     } catch (e) {
       BotToast.showText(text: e.toString());
+    }
+  }
+
+  Future<User?> signInWithApple() async {
+    try {
+      // Perform Apple Sign-In request
+      final AuthorizationCredentialAppleID appleCredential =
+          await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+      );
+
+      // Create OAuth credential for Firebase
+      final OAuthCredential credential = OAuthProvider("apple.com").credential(
+        idToken: appleCredential.identityToken,
+        accessToken: appleCredential.authorizationCode,
+      );
+
+      // Sign in with Firebase
+      final UserCredential userCredential =
+          await FirebaseAuth.instance.signInWithCredential(credential);
+
+      return userCredential.user;
+    } catch (e) {
+      BotToast.showText(text: "Error in Apple Sign-In: $e");
+
+      return null;
     }
   }
 
