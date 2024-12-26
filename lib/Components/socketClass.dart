@@ -30,19 +30,20 @@ class SocketClass {
       print('socket is connect');
     });
 
-    notificationStatus();
+    showBadge();
     // newStoryAdded();
   }
 
   RxInt unseenNotificationsCount = 0.obs;
-  notificationStatus() {
+  showBadge() {
     mainSocket!.off('popup-badge-${Api().sp.read("id")}', (data) {});
     mainSocket!.on('popup-badge-${Api().sp.read("id")}', (data) {
-      final badge = BadgesData.fromJson(data);
+      final badge = BadgesData.fromJson(data["badge"]);
       Get.dialog(
         BadgePopup(
-          title: "badge.goalName!",
-          description: "badge.description!",
+          title: badge.goalName!,
+          img: badge.avatar!,
+          description: badge.description!,
           // onDismiss: badgeController.clearBadge,
         ),
         barrierColor: Colors.transparent, // Avoid black screen
@@ -52,7 +53,6 @@ class SocketClass {
       );
       // badgeController.showBadge(badge);
       // count.value = data;
-      print("Username Data: ${data}");
     });
   }
 }

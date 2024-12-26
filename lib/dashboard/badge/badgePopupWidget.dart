@@ -3,7 +3,8 @@ import 'dart:math';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/flutter_svg.dart' as svg;
+
 import 'package:get/get.dart';
 
 import '../../Components/Buttons.dart';
@@ -14,10 +15,12 @@ import '../../Components/utils.dart';
 class BadgePopup extends StatefulWidget {
   final String title; // Badge title
   final String description; // Badge description
+  final String img;
   final VoidCallback? onDismiss;
 
   const BadgePopup({
     Key? key,
+    required this.img,
     required this.title,
     required this.description,
     this.onDismiss,
@@ -157,8 +160,7 @@ class _BadgePopupState extends State<BadgePopup> with TickerProviderStateMixin {
                                 ..rotateY(_rotationAnimation
                                     .value), // Continuous rotation
                               child: CachedNetworkImage(
-                                imageUrl:
-                                    "https://sharkskillz-backend.gologonow.app/badges/color/stage-finisher-unlocked.png",
+                                imageUrl: widget.img,
                                 width: 150,
                                 height: 150,
                               ),
@@ -270,7 +272,7 @@ class _BadgePopupState extends State<BadgePopup> with TickerProviderStateMixin {
                   gravity: 0.05, // gravity - or fall speed
                   shouldLoop: false,
                   blastDirectionality: BlastDirectionality
-                      .explosive, // don't specify a direction, blast randomly
+                      .directional, // don't specify a direction, blast randomly
 
                   colors: [
                     DynamicColors.buttonPrimaryColor,

@@ -30,6 +30,9 @@ String? token = "";
 class CredentialController extends GetxController {
   final resetEmailController = TextEditingController();
   final GoogleSignIn _googleSignIn = GoogleSignIn();
+
+  final AppleAuthProvider _appleSignIn = AppleAuthProvider();
+
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
   ///SIGN IN

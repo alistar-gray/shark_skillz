@@ -59,7 +59,8 @@
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>com.googleusercontent.apps.135582680599-eaifq514llanngft81rng5v97c945asr</string>
-                <string>fb9275338129169775</string> 
+                <string>fb9275338129169775</string>
+                <string>com.yourname.yourapp</string>
             </array>
         </dict>
     </array>
