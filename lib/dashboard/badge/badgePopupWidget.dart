@@ -14,16 +14,12 @@ import '../../Components/utils.dart';
 
 class BadgePopup extends StatefulWidget {
   final String title; // Badge title
-  final String description; // Badge description
   final String img;
-  final VoidCallback? onDismiss;
 
   const BadgePopup({
     Key? key,
     required this.img,
     required this.title,
-    required this.description,
-    this.onDismiss,
   }) : super(key: key);
 
   @override
@@ -183,11 +179,28 @@ class _BadgePopupState extends State<BadgePopup> with TickerProviderStateMixin {
                         ),
                         CustomContainer(
                           onTap: () {
+                            showDialog(
+                              barrierDismissible: false,
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  backgroundColor: Colors.transparent,
+                                  content: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Image.asset("assets/gifs/stars.gif"),
+                                    ],
+                                  ),
+                                );
+                              },
+                            );
                             // _controllerCenterLeft.play();
                             // // _controllerTopCenter.play();
                             // // _controllerCenterRight.play();
-                            _controllerCenter.play();
+                            // _controllerCenter.play();
+
                             Future.delayed(Duration(seconds: 3), () async {
+                              Get.back();
                               Get.back();
                             });
                             //

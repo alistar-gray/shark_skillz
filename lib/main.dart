@@ -90,7 +90,6 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   void initState() {
-    print(Api().sp.read("id"));
     SocketClass.singleton.connectSocket();
     super.initState();
   }
@@ -114,26 +113,7 @@ class _MyAppState extends State<MyApp> {
           behavior: MyBehavior(),
           child: BotToastInit()(context, child),
         );
-        return Stack(
-          children: [
-            child,
-            // Obx(() {
-            //   final badgeController = Get.put(BadgeController());
-            //   if (badgeController.currentBadge != false) {
-            //     WidgetsBinding.instance.addPostFrameCallback((_) {
-            //       // Get.dialog(
-            //       //   BadgePopup(
-            //       //     // badge: badgeController.currentBadge!,
-            //       //     onDismiss: badgeController.clearBadge,
-            //       //   ),
-            //       // );
-            //     });
-            //   }
-            //   return SizedBox.shrink();
-            // }),
-          ],
-        );
-        ;
+        return child;
       },
       // initialRoute: AppPages.initial,
       initialRoute: Routes.splashScreen,

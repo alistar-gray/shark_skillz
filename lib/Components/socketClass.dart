@@ -35,24 +35,20 @@ class SocketClass {
   }
 
   RxInt unseenNotificationsCount = 0.obs;
-  showBadge() {
+  showBadge() async {
     mainSocket!.off('popup-badge-${Api().sp.read("id")}', (data) {});
-    mainSocket!.on('popup-badge-${Api().sp.read("id")}', (data) {
+    mainSocket!.on('popup-badge-${Api().sp.read("id")}', (data) async {
       final badge = BadgesData.fromJson(data["badge"]);
-      Get.dialog(
+      await Get.dialog(
         BadgePopup(
           title: badge.goalName!,
           img: badge.avatar!,
-          description: badge.description!,
-          // onDismiss: badgeController.clearBadge,
         ),
         barrierColor: Colors.transparent, // Avoid black screen
         barrierDismissible: false, // Prevent outside touch dismiss
         transitionDuration:
             const Duration(milliseconds: 300), // Smooth animation
       );
-      // badgeController.showBadge(badge);
-      // count.value = data;
     });
   }
 }

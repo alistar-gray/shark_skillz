@@ -32,36 +32,6 @@ class OceanScreen extends StatelessWidget {
       return SingleChildScrollView(
         child: Column(
           children: [
-            TextButton(
-                onPressed: () {
-                  Get.dialog(
-                    BadgePopup(
-                      img:
-                          "https://sharkskillz-backend.gologonow.app/badges/color/challenger-seeker-unlocked.png",
-                      title: "badge.goalName!",
-                      description: "badge.description!",
-                      // onDismiss: badgeController.clearBadge,
-                    ),
-                    barrierColor: Colors.transparent, // Avoid black screen
-                    barrierDismissible: false, // Prevent outside touch dismiss
-                    transitionDuration:
-                        const Duration(milliseconds: 300), // Smooth animation
-                  );
-                  Get.dialog(
-                    BadgePopup(
-                      img:
-                          "https://sharkskillz-backend.gologonow.app/badges/color/challenger-seeker-unlocked.png",
-                      title: "2",
-                      description: "badge.description!",
-                      // onDismiss: badgeController.clearBadge,
-                    ),
-                    barrierColor: Colors.transparent, // Avoid black screen
-                    barrierDismissible: false, // Prevent outside touch dismiss
-                    transitionDuration:
-                        const Duration(milliseconds: 300), // Smooth animation
-                  );
-                },
-                child: Icon(Icons.ads_click_rounded)),
             Align(
               alignment: Alignment.topCenter,
               child: Padding(

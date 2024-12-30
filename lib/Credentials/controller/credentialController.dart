@@ -360,6 +360,32 @@ class CredentialController extends GetxController {
       return null;
     }
   }
+  // Future<void> signInWithApple() async {
+  //   try {
+  //     // Perform Apple Sign-In request
+  //     final AuthorizationCredentialAppleID appleCredential =
+  //         await SignInWithApple.getAppleIDCredential(
+  //       scopes: [
+  //         AppleIDAuthorizationScopes.email,
+  //         AppleIDAuthorizationScopes.fullName,
+  //       ],
+  //     );
+
+  //     // Extract the user's data
+  //     final String? identityToken = appleCredential.identityToken;
+  //     final String? authorizationCode = appleCredential.authorizationCode;
+  //     final String? email = appleCredential.email;
+  //     final String? fullName = appleCredential.givenName;
+
+  //     // Here, you would send the `identityToken` and `authorizationCode` to your backend for verification.
+  //     print("Identity Token: $identityToken");
+  //     print("Authorization Code: $authorizationCode");
+  //     print("Email: $email");
+  //     print("Full Name: $fullName");
+  //   } catch (e) {
+  //     print("E");
+  //   }
+  // }
 
   Future<User?> signInWithGoogle() async {
     try {
