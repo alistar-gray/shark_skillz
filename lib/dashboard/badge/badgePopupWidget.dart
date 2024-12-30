@@ -1,8 +1,11 @@
 import 'dart:math';
+import 'dart:typed_data';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
 
 import 'package:get/get.dart';
@@ -27,6 +30,8 @@ class BadgePopup extends StatefulWidget {
 }
 
 class _BadgePopupState extends State<BadgePopup> with TickerProviderStateMixin {
+  final AudioPlayer audioPlayer = AudioPlayer();
+
   ////
   late ConfettiController _controllerCenter;
   late ConfettiController _controllerCenterRight;
@@ -178,7 +183,13 @@ class _BadgePopupState extends State<BadgePopup> with TickerProviderStateMixin {
                           ),
                         ),
                         CustomContainer(
-                          onTap: () {
+                          onTap: () async {
+                            final ByteData bytes =
+                                await rootBundle.load("assets/gifs/stars.gif");
+                            final Uint8List gifBytes =
+                                bytes.buffer.asUint8List();
+                            audioPlayer.play(AssetSource("coin_sound.mp3"));
+
                             showDialog(
                               barrierDismissible: false,
                               context: context,
@@ -188,18 +199,19 @@ class _BadgePopupState extends State<BadgePopup> with TickerProviderStateMixin {
                                   content: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Image.asset("assets/gifs/stars.gif"),
+                                      Image.memory(
+                                        gifBytes, // Use the GIF bytes to reload the image
+                                        gaplessPlayback:
+                                            true, // Prevents flickering
+                                      ),
                                     ],
                                   ),
                                 );
                               },
                             );
-                            // _controllerCenterLeft.play();
-                            // // _controllerTopCenter.play();
-                            // // _controllerCenterRight.play();
-                            // _controllerCenter.play();
 
-                            Future.delayed(Duration(seconds: 3), () async {
+                            Future.delayed(Duration(seconds: 4), () async {
+                              audioPlayer.stop();
                               Get.back();
                               Get.back();
                             });

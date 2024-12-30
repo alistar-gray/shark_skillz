@@ -32,6 +32,46 @@ class OceanScreen extends StatelessWidget {
       return SingleChildScrollView(
         child: Column(
           children: [
+            // SizedBox(
+            //   height: 100,
+            // ),
+            // TextButton(
+            //     onPressed: () async {
+            //       await Get.dialog(
+            //         BadgePopup(
+            //           img:
+            //               "https://sharkskillz-backend.gologonow.app/badges/color/challenger-seeker-unlocked.png",
+            //           title: "badge.goalName!",
+            //         ),
+            //         barrierColor: Colors.transparent, // Avoid black screen
+            //         barrierDismissible: false, // Prevent outside touch dismiss
+            //         transitionDuration:
+            //             const Duration(milliseconds: 300), // Smooth animation
+            //       );
+            //       await Get.dialog(
+            //         BadgePopup(
+            //           img:
+            //               "https://sharkskillz-backend.gologonow.app/badges/color/challenger-seeker-unlocked.png",
+            //           title: "2",
+            //         ),
+            //         barrierColor: Colors.transparent, // Avoid black screen
+            //         barrierDismissible: false, // Prevent outside touch dismiss
+            //         transitionDuration:
+            //             const Duration(milliseconds: 300), // Smooth animation
+            //       );
+            //       await Get.dialog(
+            //         BadgePopup(
+            //           img:
+            //               "https://sharkskillz-backend.gologonow.app/badges/color/challenger-seeker-unlocked.png",
+            //           title: "2",
+            //         ),
+            //         barrierColor: Colors.transparent, // Avoid black screen
+            //         barrierDismissible: false, // Prevent outside touch dismiss
+            //         transitionDuration:
+            //             const Duration(milliseconds: 300), // Smooth animation
+            //       );
+            //     },
+            //     child: Icon(Icons.ads_click_rounded)),
             Align(
               alignment: Alignment.topCenter,
               child: Padding(
