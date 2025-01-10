@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart' as form;
@@ -67,17 +69,21 @@ class CredentialController extends GetxController {
   OtpFieldController controller = OtpFieldController();
 
   ///API Calls
-
   signingUp(
-      {bool googleSignIn = false,
-      bool facebookSignIn = false,
+      {
+      // bool googleSignIn = false,
+      // bool facebookSignIn = false,
+      // bool appleSignIn = false,
+      bool isSocialSignIn = false,
+      String? socialType,
       bool socialAuthFromlogin = false,
       SocialAuthUserModel? userData}) async {
     Api.singleton.sp.write('id', null);
     dynamic formData;
     final deviceId = await MobileDeviceIdentifier().getDeviceId();
     try {
-      token = await FirebaseMessaging.instance.getToken();
+      token =
+          await FirebaseMessaging.instance.getToken() ?? "tok-1234567890jhcudb";
     } catch (e) {
       print(e);
     }
@@ -88,16 +94,19 @@ class CredentialController extends GetxController {
           contentType: MediaType("image", file.value!.path.split(".").last,
               {"fileName": file.value!.path}));
     }
-    if (googleSignIn || facebookSignIn) {
+    // if (googleSignIn || facebookSignIn)
+    print("is social :: $isSocialSignIn");
+    if (isSocialSignIn) {
       formData = form.FormData.fromMap({
         "name": userData!.name!,
         "email": userData.email,
         "device_id": deviceId,
         "platform": Platform.isIOS ? "ios" : "android",
-        "device_token": token ?? "",
+        // "device_token": token ?? "tok-386r489yhf84ysjkdbskb",
+        "device_token": "tok-386r489yhf84ysjkdbskb",
         "country": userData.country,
         "flag": userData.countryFlag,
-        "signup_platform": "google", //ye change krna hay
+        "signup_platform": socialType, //ye change krna hay
         // googleSignIn ? "google" : "facebook",
         "platform_id": userData.id,
         "is_agreed": 1,
@@ -111,7 +120,7 @@ class CredentialController extends GetxController {
         "password_confirmation": signUpConfirmPasswordController.text,
         "device_id": deviceId,
         "platform": Platform.isIOS ? "ios" : "android",
-        "device_token": token ?? "",
+        "device_token": token ?? "tok-386r489yhf84ysjkdbskb",
         "country": countryController.text,
         "flag": flagController.text.toUpperCase(),
         if (Api.singleton.sp.read("id") != null)
@@ -120,12 +129,16 @@ class CredentialController extends GetxController {
         if (multipartFile != null) "image": multipartFile,
       });
     }
+
+    // print("sign up body :: ${formData.fields()}");
     String hitUrl =
         Api.singleton.sp.read("id") != null ? 'guest-sign-up' : 'register';
     final response = await Api.singleton.post(formData, hitUrl,
         auth: Api.singleton.sp.read("id") != null ? false : true,
         multiPart: true,
         firstTime: true);
+
+    print("signup response :: ${response}");
     if (response.statusCode == 200) {
       AuthModel model = AuthModel.fromJson(response.data);
       SingletonUser.singletonClass.setUser(model.data!.userDetails!);
@@ -144,8 +157,14 @@ class CredentialController extends GetxController {
       if (!socialAuthFromlogin) {
         BotToast.showText(text: "Register Successfully");
       }
-      if (googleSignIn || facebookSignIn) {
+      // if (googleSignIn || facebookSignIn)
+      if (isSocialSignIn) {
+        print("socialAuthFromlogin : ${socialAuthFromlogin}");
+        print("isExistingUuser : ${model.data!.userDetails!.isExistingUuser}");
+
         if (socialAuthFromlogin) {
+          print("in if");
+
           // check for login
           if (model.data!.userDetails!.isTopic == 0) {
             Get.offAllNamed(Routes.welcome);
@@ -153,8 +172,16 @@ class CredentialController extends GetxController {
             Get.offAllNamed(Routes.dashboard);
           }
         } else {
-          Api.singleton.sp.write("fromSignup", true);
-          Get.offAllNamed(Routes.welcome);
+          print("in else");
+
+          // Get.offAllNamed(Routes.welcome);
+          if (model.data!.userDetails!.isExistingUuser == 0) {
+            Api.singleton.sp.write("fromSignup", true);
+            Get.offAllNamed(Routes.welcome);
+          } else {
+            Api.singleton.sp.write("fromSignup", false);
+            Get.offAllNamed(Routes.dashboard);
+          }
         }
       } else {
         Get.offAllNamed(Routes.otpScreen, arguments: {
@@ -332,7 +359,7 @@ class CredentialController extends GetxController {
     }
   }
 
-  Future<User?> signInWithApple() async {
+  Future<User?> signInWithApple({bool fromLogin = false}) async {
     try {
       // Perform Apple Sign-In request
       final AuthorizationCredentialAppleID appleCredential =
@@ -353,6 +380,29 @@ class CredentialController extends GetxController {
       final UserCredential userCredential =
           await FirebaseAuth.instance.signInWithCredential(credential);
 
+      // print("apple user name :: ${userCredential.user?.displayName}");
+      // print("apple user email :: ${userCredential.user?.email}");
+      // print(
+      //     "apple user firebase token :: ${userCredential.credential?.accessToken}");
+
+      if (userCredential != null) {
+        List<String>? countryData = await getCurrentPosition();
+        BotToast.closeAllLoading();
+        SocialAuthUserModel userData = SocialAuthUserModel(
+            name: userCredential.user?.displayName ?? "apple user",
+            email: userCredential.user?.email ?? "abc@xyz.com",
+            id: userCredential.user?.uid,
+            profileUrl: userCredential.user?.photoURL,
+            country: countryData![0],
+            countryFlag: countryData[1].toUpperCase());
+        await signingUp(
+            // googleSignIn: true,
+            isSocialSignIn: true,
+            socialType: "apple",
+            userData: userData,
+            socialAuthFromlogin: fromLogin);
+      }
+
       return userCredential.user;
     } catch (e) {
       BotToast.showText(text: "Error in Apple Sign-In: $e");
@@ -360,6 +410,7 @@ class CredentialController extends GetxController {
       return null;
     }
   }
+
   // Future<void> signInWithApple() async {
   //   try {
   //     // Perform Apple Sign-In request
@@ -383,13 +434,14 @@ class CredentialController extends GetxController {
   //     print("Email: $email");
   //     print("Full Name: $fullName");
   //   } catch (e) {
-  //     print("E");
+  //     print("sign in with apple :: ${e.toString()}");
   //   }
   // }
 
   Future<User?> signInWithGoogle() async {
     try {
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+
       if (googleUser == null) return null; // User canceled
 
       final GoogleSignInAuthentication googleAuth =
@@ -441,6 +493,8 @@ class CredentialController extends GetxController {
           final UserCredential userCredential =
               await _auth.signInWithCredential(credential);
 
+          print("facebook email :: ${userCredential.user?.email}");
+
           // Get the signed-in user
           final User? user = userCredential.user;
 
@@ -458,16 +512,39 @@ class CredentialController extends GetxController {
     return null;
   }
 
-  Future<void> logout() async {
+  Future<void> facebookLogout() async {
     await FacebookAuth.instance.logOut();
-    print("Logged out");
+    print("facebook Logged out");
+  }
+
+  Future<void> googleLogout() async {
+    await _googleSignIn.signOut();
+    print("google Logged out");
+  }
+
+  Future<void> social_sign_out() async {
+    print(
+        "logged out user email :: ${FirebaseAuth.instance.currentUser?.email}");
+
+    if (SingletonUser.singletonClass.user?.signupPlatform == "google") {
+      googleLogout();
+    } else if (SingletonUser.singletonClass.user?.signupPlatform ==
+        "facebook") {
+      facebookLogout();
+    } else {}
+
+    await FirebaseAuth.instance.signOut();
   }
 
   googleSignInOntap({bool fromLogin = false}) async {
     showLoading();
-    final user = await signInWithGoogle();
 
+    final user = await signInWithGoogle();
     if (user != null) {
+      print("google user email :: ${user.email}");
+      print("google user name :: ${user.displayName}");
+      print("google user token :: ${user.getIdToken()}");
+
       List<String>? countryData = await getCurrentPosition();
       BotToast.closeAllLoading();
       SocialAuthUserModel userData = SocialAuthUserModel(
@@ -478,7 +555,9 @@ class CredentialController extends GetxController {
           country: countryData![0],
           countryFlag: countryData[1].toUpperCase());
       await signingUp(
-          googleSignIn: true,
+          // googleSignIn: true,
+          isSocialSignIn: true,
+          socialType: "google",
           userData: userData,
           socialAuthFromlogin: fromLogin);
     } else {
@@ -491,6 +570,9 @@ class CredentialController extends GetxController {
     try {
       final user = await signInWithFacebook();
 
+      log("facebook sign in :: ${user?.email}");
+      log("facebook sign in :: ${user?.displayName}");
+
       if (user != null) {
         List<String>? countryData = await getCurrentPosition();
 
@@ -502,7 +584,9 @@ class CredentialController extends GetxController {
             country: countryData![0],
             countryFlag: countryData[1].toUpperCase());
         await signingUp(
-            facebookSignIn: true,
+            // facebookSignIn: true,
+            isSocialSignIn: true,
+            socialType: "facebook",
             userData: userData,
             socialAuthFromlogin: fromLogin);
       } else {

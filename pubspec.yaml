@@ -135,6 +135,7 @@ flutter:
     - assets/gifs/lilZ/
     - assets/gifs/mrsZ/
     - assets/gifs/z/
+    - assets/sound/
   fonts:
     - family: regular
       fonts:

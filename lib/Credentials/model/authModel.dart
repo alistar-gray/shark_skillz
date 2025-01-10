@@ -69,6 +69,7 @@ class UserDetails {
   String? country;
   int? isAgreed;
   int? isTopic;
+  int? isExistingUuser;
   RxInt? totalCoins;
   String? flag;
   int? dailyStreakCount;
@@ -91,6 +92,7 @@ class UserDetails {
     this.dailyStreakCount,
     this.platformId,
     this.isTopic,
+    this.isExistingUuser,
     this.emailVerifiedAt,
     this.createdAt,
     this.updatedAt,
@@ -102,6 +104,7 @@ class UserDetails {
         name: json["name"],
         email: json["email"],
         isTopic: json["is_topic"] ?? 0,
+        isExistingUuser: json["is_existing_user"],
         country: json["country"],
         totalCoins: json["total_coins"] == null
             ? 0.obs
@@ -127,6 +130,7 @@ class UserDetails {
         "id": id,
         "name": name,
         "is_topic": isTopic,
+        "is_existing_user": isExistingUuser,
         "email": email,
         "country": country,
         "is_agreed": isAgreed,

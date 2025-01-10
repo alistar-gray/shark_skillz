@@ -1,6 +1,8 @@
 import 'package:get/get.dart' as getx;
 import 'package:dio/dio.dart';
+import 'package:get/get_core/get_core.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
+import 'package:sharkSkills/Credentials/controller/credentialController.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/model/badgesModel.dart';
@@ -17,12 +19,15 @@ import 'package:sharkSkills/dashboard/model/singleBadgeModel.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/model/miniQuestModel.dart';
 import 'package:sharkSkills/dashboard/model/transactionHistoryModel.dart';
+import 'package:sharkSkills/singletonUser.dart';
 
 class DashboardData {
   Future<OceansModel> getTopicOceans() async {
     final response = await Api.singleton.get(
       'oceans',
     );
+
+    print("oceans :: ${response.toString()}");
     if (response.statusCode == 200) {
       return OceansModel.fromJson(response.data);
     } else {
@@ -437,6 +442,11 @@ class DashboardData {
       Api.singleton.sp.erase();
       Api.singleton.sp.write("isIntro", true);
       Api.singleton.sp.write("guest", false);
+
+      if (SingletonUser.singletonClass.user?.signupPlatform != "app") {
+        await Get.put(CredentialController()).social_sign_out();
+        // await Get.find<CredentialController>().social_sign_out();
+      }
       getx.Get.offAllNamed(Routes.selectionScreen);
       return response;
     } else {

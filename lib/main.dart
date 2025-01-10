@@ -100,13 +100,12 @@ class _MyAppState extends State<MyApp> {
     // Api.singleton.sp.erase();
     return GetMaterialApp(
       title: 'SharkSkillz',
-
       theme: ThemeData(
         colorScheme:
             ColorScheme.fromSeed(seedColor: DynamicColors.primaryColor),
         useMaterial3: true,
       ),
-      navigatorObservers: [BotToastNavigatorObserver()],
+      navigatorObservers: [BotToastNavigatorObserver(), routeObserver],
       debugShowCheckedModeBanner: false,
       builder: (context, child) {
         child = ScrollConfiguration(
@@ -130,3 +129,9 @@ class MyBehavior extends ScrollBehavior {
     return child;
   }
 }
+
+// // Register the RouteObserver as a navigation observer.
+// final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
+
+final RouteObserver<ModalRoute<void>> routeObserver =
+    RouteObserver<ModalRoute<void>>();

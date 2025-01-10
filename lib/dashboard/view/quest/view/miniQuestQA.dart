@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:bot_toast/bot_toast.dart';
@@ -527,15 +528,20 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
             // }
           } else {
             if (answerId != null) {
-              controller.addQuestionAnswerMiniQuiz(oceanId!, answerId!,
-                  questionId!, lessonId!, widget.stage.stageId!);
+              controller.addQuestionAnswerMiniQuiz(
+                  oceanId!,
+                  answerId!, //see here
+                  questionId!,
+                  lessonId!,
+                  widget.stage.stageId!);
               oceanId = null;
               answerId = null;
               questionId = null;
               lessonId = null;
               carouselIndex = carouselIndex + 1;
               audioService.stop();
-              carouselController.nextPage();
+
+              carouselController.nextPage(); // see here
             } else {
               audioService.stop();
               BotToast.showText(text: "Please select any answer");

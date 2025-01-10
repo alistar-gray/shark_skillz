@@ -1,4 +1,3 @@
-
 import 'package:sharkSkills/Credentials/model/authModel.dart';
 
 class SingletonUser {

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart' as svg;
@@ -14,6 +16,7 @@ import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/badgesModel.dart';
 import 'package:sharkSkills/dashboard/model/oceansModel.dart';
 import 'package:sharkSkills/intro/iconsModel.dart';
+import 'package:sharkSkills/singletonUser.dart';
 
 import '../../Components/Network/API.dart';
 import '../../Credentials/controller/credentialController.dart';
@@ -212,7 +215,7 @@ class Profile extends StatelessWidget {
                             CustomButton(
                               text: "Logout",
                               isLong: true,
-                              onTap: () {
+                              onTap: () async {
                                 controller.logout();
                               },
                               padding: EdgeInsets.symmetric(
@@ -248,24 +251,30 @@ class Profile extends StatelessWidget {
                 Stack(
                   alignment: Alignment(1, 1),
                   children: [
-                    Center(
-                      child: Container(
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                                color: DynamicColors.buttonColor, width: 2)),
-                        child: Padding(
-                          padding: const EdgeInsets.all(3),
-                          child: Container(
-                            width: 80,
-                            height: 80,
-                            decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                image: DecorationImage(
-                                    fit: BoxFit.cover,
-                                    image: CachedNetworkImageProvider(controller
-                                            .userDetails!.profilePicture ??
-                                        dummyProfile))),
+                    GestureDetector(
+                      onTap: () {
+                        // Get.toNamed(Routes.userBadges);
+                      },
+                      child: Center(
+                        child: Container(
+                          decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                  color: DynamicColors.buttonColor, width: 2)),
+                          child: Padding(
+                            padding: const EdgeInsets.all(3),
+                            child: Container(
+                              width: 80,
+                              height: 80,
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  image: DecorationImage(
+                                      fit: BoxFit.cover,
+                                      image: CachedNetworkImageProvider(
+                                          controller.userDetails!
+                                                  .profilePicture ??
+                                              dummyProfile))),
+                            ),
                           ),
                         ),
                       ),
@@ -381,6 +390,7 @@ class Profile extends StatelessWidget {
                             itemCount:
                                 controller.badgesModel!.data!.data!.length,
                             itemBuilder: (context, index) {
+                              log("badges length :: ${controller.badgesModel!.data!.data!.length}");
                               BadgesData data =
                                   controller.badgesModel!.data!.data![index];
                               return Padding(

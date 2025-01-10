@@ -230,6 +230,7 @@ class Shop extends StatelessWidget {
                                       isStartPurchse.value =
                                           false; // Reset the flag after the process completes
                                     },
+
                                     // print(isStartPurchse.value);
                                     // if (isStartPurchse.value) return;
                                     // isStartPurchse.value = true;

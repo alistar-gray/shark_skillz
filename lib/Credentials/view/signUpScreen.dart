@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:bot_toast/bot_toast.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:country_picker/country_picker.dart';
@@ -447,7 +446,8 @@ class SignUpScreen extends StatelessWidget {
                       onTap: () {
                         if (formKey.currentState!.validate()) {
                           if (controller.checkBox.value == true) {
-                            controller.signingUp();
+                            controller.signingUp(
+                                isSocialSignIn: false, socialType: "app");
                           } else {
                             BotToast.showText(
                                 text:
@@ -557,7 +557,7 @@ class SignUpScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               svg.SvgPicture.asset(
-                                "assets/socialIcons/fb.svg",
+                                "assets/socialIcons/apple.svg",
                                 height: 30,
                               ),
                               SizedBox(

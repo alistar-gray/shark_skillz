@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:bot_toast/bot_toast.dart';
@@ -148,6 +149,7 @@ class _QuestQAState extends State<QuestQA> {
   int carouselIndex = 0;
   @override
   Widget build(BuildContext context) {
+    print("in quest QA ${widget.index}");
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (_, value) {
@@ -541,7 +543,8 @@ class _QuestQAState extends State<QuestQA> {
               lessonId = null;
               audioService.stop();
               carouselIndex = carouselIndex + 1;
-              carouselController.nextPage();
+
+              carouselController.nextPage(); //see here
             } else {
               BotToast.showText(text: "Please select any answer");
             }

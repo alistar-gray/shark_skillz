@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,6 +9,7 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:sharkSkills/Components/Color.dart';
+import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/Dummy.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
@@ -30,7 +32,6 @@ import 'package:dio/dio.dart' as form;
 import 'package:http_parser/http_parser.dart';
 // ignore: depend_on_referenced_packages
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
-
 import '../model/miniQuestModel.dart';
 
 class DashboardController extends GetxController with WidgetsBindingObserver {
@@ -40,6 +41,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   int totalQuestions = 0;
   int remainingQuestions = 0;
   RxInt dashboardIndex = 0.obs;
+  AudioPlayer? audioPlayer;
 
   RxInt indexed = 0.obs;
 
@@ -96,6 +98,42 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
       remainingQuestions--;
 
       update();
+    }
+  }
+
+  Future<void> manageOceanBackgroundSound() async {
+    if (audioPlayer != null) {
+      if (dashboardIndex.value == 0) {
+        if (audioPlayer?.state == PlayerState.paused) {
+          await audioPlayer?.resume();
+        }
+      } else {
+        await audioPlayer?.pause();
+      }
+    }
+  }
+
+  Future<void> playOceanSound() async {
+    if (audioPlayer != null) {
+      await audioPlayer?.play(AssetSource(Gifs.oceanBackgroundSound));
+    }
+  }
+
+  Future<void> stopOceanSound() async {
+    if (audioPlayer != null && audioPlayer?.state == PlayerState.playing) {
+      await audioPlayer?.stop();
+    }
+  }
+
+  Future<void> resumeOceanSound() async {
+    if (audioPlayer != null && audioPlayer?.state == PlayerState.paused) {
+      await audioPlayer?.resume();
+    }
+  }
+
+  Future<void> pauseOceanSound() async {
+    if (audioPlayer != null && audioPlayer?.state == PlayerState.playing) {
+      await audioPlayer?.pause();
     }
   }
 
@@ -269,7 +307,6 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
         if (purchaseDetails.pendingCompletePurchase) {
           await inAppPurchase.completePurchase(purchaseDetails);
         }
-
         break;
       }
     }
@@ -320,7 +357,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
 
   getAllOceans({bool noUpdate = false, bool fromCourses = false}) async {
     oceansModel = await dashboardData.getTopicOceans();
-    oceansModel!.data!.sort((a, b) => a.updatedAt!.compareTo(b.updatedAt!));
+    // oceansModel!.data!.sort((a, b) => a.updatedAt!.compareTo(b.updatedAt!)); // commented this line
     if (noUpdate == false) {
       if (oceansModel!.data!.every((e) => e.isSelected!.value == false)) {
         selectOceanStage(
@@ -340,7 +377,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
     update();
   }
 
-  getOceansStages(oceanId) async {
+  Future getOceansStages(oceanId) async {
     oceansStagesModel = await dashboardData.getOceansStages(oceanId);
     if (oceansStagesModel!.data!.isNotEmpty) {
       if (oceansStagesModel!.data!.every((e) => e.isStageComplete == null)) {
@@ -398,7 +435,8 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
       //   }
       //
       // }
-      getOceansStages(oceanId);
+      await getOceansStages(oceanId);
+      Get.back();
     }
   }
 

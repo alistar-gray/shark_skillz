@@ -18,6 +18,7 @@ abstract class Routes {
   static const resetPassword = _Paths.resetPassword;
   static const otpScreen = _Paths.otpScreen;
   static const editProfile = _Paths.editProfile;
+  static const userBadges = _Paths.userBadges;
 
   ///Dashboard
   static const dashboard = _Paths.dashboard;
@@ -53,6 +54,7 @@ abstract class _Paths {
   static const resetPassword = '/resetPassword';
   static const otpScreen = '/otpScreen';
   static const editProfile = '/editProfile';
+  static const userBadges = '/userBadges';
 
   ///Dashboard
   static const dashboard = '/dashboard';

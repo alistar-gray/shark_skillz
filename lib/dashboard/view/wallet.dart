@@ -112,7 +112,7 @@ class _WalletState extends State<Wallet> {
                             textAlign: TextAlign.center,
                           ),
                           SizedBox(
-                            width: 150,
+                            width: MediaQuery.of(context).size.width * 0.25,
                             child: CustomButton(
                               text: "Buy",
                               isLong: true,

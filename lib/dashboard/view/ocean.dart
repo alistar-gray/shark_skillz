@@ -12,14 +12,74 @@ import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
-
+import 'package:sharkSkills/main.dart';
 import '../../Components/audioPlayer.dart';
 import '../badge/badgePopupWidget.dart';
+import 'dart:developer';
 
-class OceanScreen extends StatelessWidget {
+class OceanScreen extends StatefulWidget {
   OceanScreen({super.key});
 
+  @override
+  State<OceanScreen> createState() => _OceanScreenState();
+}
+
+class _OceanScreenState extends State<OceanScreen> with RouteAware {
   DashboardController controller = Get.find();
+
+  // @override
+  // void didChangeAppLifecycleState(AppLifecycleState state) {
+  //   if (state == AppLifecycleState.paused) {
+  //     audioService.pause(); // Stop or pause audio when app goes to background
+  //   }
+  // }
+
+  @override
+  void initState() {
+    // Create the audio player.
+    controller.audioPlayer = AudioPlayer();
+    // Set the release mode to keep the source after playback has completed.
+    controller.audioPlayer?.setReleaseMode(ReleaseMode.stop);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // controller.playOceanSound();
+    });
+    log("in init");
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    print("IN DISPOSE");
+    controller.audioPlayer?.dispose();
+    routeObserver.unsubscribe(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    print('didChange');
+    routeObserver.subscribe(this, ModalRoute.of(context)!);
+    super.didChangeDependencies();
+  }
+
+  // @override
+  // void dispose() {
+  //   routeObserver.unsubscribe(this);
+  //   super.dispose();
+  // }
+
+  @override
+  void didPush() {
+    // Route was pushed onto navigator and is now the topmost route.
+    print('didPush');
+  }
+
+  @override
+  void didPopNext() {
+    // Covering route was popped off the navigator.
+    controller.manageOceanBackgroundSound();
+    print('didPopNext');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +104,7 @@ class OceanScreen extends StatelessWidget {
             //           title: "badge.goalName!",
             //         ),
             //         barrierColor: Colors.transparent, // Avoid black screen
-            //         barrierDismissible: false, // Prevent outside touch dismiss
+            //         barrierDismissib le: false, // Prevent outside touch dismiss
             //         transitionDuration:
             //             const Duration(milliseconds: 300), // Smooth animation
             //       );
@@ -80,7 +140,7 @@ class OceanScreen extends StatelessWidget {
                 child: controller.oceansModel == null
                     ? SizedBox.shrink()
                     : GestureDetector(
-                        onTap: () {
+                        onTap: () async {
                           // if (Api.singleton.sp.read("guest") == true) {
                           //   Future.delayed(Duration(microseconds: 100), () {
                           //     notAvailableFeature(context, onTap: () {
@@ -90,6 +150,7 @@ class OceanScreen extends StatelessWidget {
                           //   });
                           // }
                           Get.toNamed(Routes.courses);
+                          await controller.pauseOceanSound();
                         },
                         child: Row(
                           children: [
@@ -306,7 +367,7 @@ class OceansList extends StatelessWidget {
                           )),
                       triggerMode: TooltipTriggerMode.longPress,
                       child: GestureDetector(
-                        onTap: () {
+                        onTap: () async {
                           if (controller
                                   .oceansStagesModel!.data![index].isActive ==
                               true) {
@@ -328,6 +389,8 @@ class OceansList extends StatelessWidget {
                               "oceanId": controller
                                   .oceansStagesModel!.data![index].oceanId,
                             });
+                            print("on tap circle");
+                            await controller.pauseOceanSound();
                           }
                         },
                         child: SizedBox(
@@ -559,7 +622,7 @@ class OceansList extends StatelessWidget {
                                   )),
                               triggerMode: TooltipTriggerMode.longPress,
                               child: GestureDetector(
-                                onTap: () {
+                                onTap: () async {
                                   if (controller.oceansStagesModel!
                                           .data![jIndex].isActive ==
                                       true) {
@@ -590,6 +653,8 @@ class OceansList extends StatelessWidget {
                                               .data![jIndex]
                                               .oceanId,
                                         });
+                                    print("on tap circle");
+                                    await controller.pauseOceanSound();
                                   }
                                 },
                                 child: SizedBox(
@@ -737,7 +802,7 @@ class CoinWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<DashboardController>(builder: (controller) {
       return GestureDetector(
-        onTap: () {
+        onTap: () async {
           if (color == null) {
             if (Api.singleton.sp.read("guest") == true) {
               Future.delayed(Duration(microseconds: 100), () {
@@ -755,6 +820,8 @@ class CoinWidget extends StatelessWidget {
             if (audioService.playerState.value == PlayerState.playing) {
               audioService.stop();
             }
+
+            await controller.pauseOceanSound();
           }
         },
         child: Container(

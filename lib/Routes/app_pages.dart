@@ -10,6 +10,7 @@ import 'package:sharkSkills/Credentials/view/signUpScreen.dart';
 import 'package:sharkSkills/dashboard/data/dashboardBinding.dart';
 import 'package:sharkSkills/dashboard/view/achievementProgress.dart';
 import 'package:sharkSkills/dashboard/view/allOceans.dart';
+import 'package:sharkSkills/dashboard/view/badges.dart';
 import 'package:sharkSkills/dashboard/view/courses.dart';
 import 'package:sharkSkills/dashboard/view/dashboard.dart';
 import 'package:sharkSkills/dashboard/view/guideClass.dart';
@@ -65,6 +66,10 @@ class AppPages {
     GetPage(
         name: _Paths.editProfile,
         page: () => EditProfile(),
+        binding: DashboardBinding()),
+    GetPage(
+        name: _Paths.userBadges,
+        page: () => UserBadges(),
         binding: DashboardBinding()),
 
     ///\

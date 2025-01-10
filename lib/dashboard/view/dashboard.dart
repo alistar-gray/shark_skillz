@@ -1,3 +1,4 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:bottom_bar_matu/bottom_bar_matu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -47,6 +48,7 @@ class _DashboardState extends State<Dashboard> {
     Wallet(),
     Profile(),
   ];
+
   List<Widget> walkthroughScreen = [
     Walkthroughscreen("ocean"),
     Walkthroughscreen(
@@ -152,7 +154,7 @@ class _DashboardState extends State<Dashboard> {
                           (Api.singleton.sp.read("isOceanDialog") == null ||
                               Api.singleton.sp.read("isOceanDialog") == false))
                       ? null
-                      : (i) {
+                      : (i) async {
                           // if (i == 0) {
                           //   if (Api.singleton.sp.read("guest") == false &&
                           //           Api.singleton.sp.read("isOceanDialog") ==
@@ -221,6 +223,7 @@ class _DashboardState extends State<Dashboard> {
                               });
                             }
                           }
+
                           if (i == 3) {
                             if (Api.singleton.sp.read("guest") == false) {
                               controller.getCoinsData();
@@ -228,13 +231,14 @@ class _DashboardState extends State<Dashboard> {
                             }
                           }
                           controller.dashboardIndex.value = i;
+
+                          await controller.manageOceanBackgroundSound();
                         },
                 ),
               ),
             );
           }),
           body: Obx(() {
-            //
             return IndexedStack(
                 index: controller.dashboardIndex.value,
                 children: ((Api.singleton.sp.read("guest") == false &&

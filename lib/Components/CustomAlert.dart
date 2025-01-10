@@ -675,4 +675,6 @@ class Gifs {
   static String victoryFinsZ = "assets/gifs/z/victoryFins.gif";
   // static String wavingHandsZ = "assets/gifs/z/wavingHands.gif";
   static String confettiCelebrationZ = "assets/gifs/z/confettiCelebration.gif";
+
+  static String oceanBackgroundSound = "sound/ocean_voice.mp3";
 }

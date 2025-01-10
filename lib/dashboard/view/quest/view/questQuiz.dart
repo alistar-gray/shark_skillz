@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:bot_toast/bot_toast.dart';
@@ -699,6 +700,7 @@ class _QuestQuizState extends State<QuestQuiz> {
                                                   controller.nextQuestion();
                                                   audioService.stop();
                                                   Get.back();
+
                                                   carouselController.nextPage();
                                                 } else {
                                                   Get.back();

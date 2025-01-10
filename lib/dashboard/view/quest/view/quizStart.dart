@@ -131,6 +131,8 @@ class _QuizLessonDataState extends State<QuizLessonData>
 
   @override
   Widget build(BuildContext context) {
+    print("on quiz question page 1");
+
     return Container(
       height: Utils.height(context),
       width: Utils.width(context),
@@ -158,8 +160,12 @@ class _QuizLessonDataState extends State<QuizLessonData>
                 padding: const EdgeInsets.only(left: 10, bottom: 5, top: 5),
                 child: AppBarLeading(
                   onTap: () {
+                    print("stage id :: ${widget.stage.id}");
+                    // controller.pageController.previousPage(
+                    //     duration: Duration(seconds: 1), curve: Curves.ease); // will uncomment an update
                     Get.offNamedUntil(Routes.dashboard,
                         ModalRoute.withName(Routes.dashboard));
+                    // Get.back();
                   },
                 ),
               ),
