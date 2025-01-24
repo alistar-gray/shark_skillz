@@ -559,9 +559,11 @@ class LeaderBoardListWidget extends StatelessWidget {
                               ),
                               CountryFlag.fromCountryCode(
                                 // usersList[index].flag,
-                                controller
-                                    .leaderboardModel!.data![index].user!.flag!
-                                    .toUpperCase(),
+                                controller.leaderboardModel?.data?[index].user
+                                        ?.flag
+                                        ?.toUpperCase() ??
+                                    "",
+
                                 height: 30,
                                 width: 30,
                                 shape: RoundedRectangle(3),

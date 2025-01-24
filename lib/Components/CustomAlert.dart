@@ -507,6 +507,26 @@ void animationsAlert(
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            // !isCorrect
+            //     ?
+            // GestureDetector(
+            //   onTap: () {
+            //     Get.back();
+            //   },
+            //   child: Container(
+            //     alignment: Alignment.centerRight,
+            //     child: CircleAvatar(
+            //       backgroundColor: DynamicColors.whiteColor,
+            //       radius: 10,
+            //       child: Icon(
+            //         Icons.close,
+            //         color: DynamicColors.black,
+            //         size: 18,
+            //       ),
+            //     ),
+            //   ),
+            // ),
+            // : SizedBox(),
             fromChallenge
                 ? Text(
                     "Time up!",
@@ -546,25 +566,25 @@ void animationsAlert(
                   ),
             Image.asset(gifPath!),
             SizedBox(height: 20),
-            SizedBox(
-              width: Utils.width(context),
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                  ),
-                  backgroundColor: DynamicColors.buttonSecondaryColor,
-                ),
-                onPressed: () {
-                  onPressed?.call();
-                },
-                child: Text(
-                  "Continue",
-                  style:
-                      TextStyle(color: DynamicColors.whiteColor, fontSize: 20),
-                ),
-              ),
-            ),
+            // SizedBox(
+            //   width: Utils.width(context),
+            //   child: ElevatedButton(
+            //     style: ElevatedButton.styleFrom(
+            //       shape: RoundedRectangleBorder(
+            //         borderRadius: BorderRadius.all(Radius.circular(10)),
+            //       ),
+            //       backgroundColor: DynamicColors.buttonSecondaryColor,
+            //     ),
+            //     onPressed: () {
+            //       onPressed?.call();
+            //     },
+            //     child: Text(
+            //       "Continue",
+            //       style:
+            //           TextStyle(color: DynamicColors.whiteColor, fontSize: 20),
+            //     ),
+            //   ),
+            // ),
           ],
         ),
       );

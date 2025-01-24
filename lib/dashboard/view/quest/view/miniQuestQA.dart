@@ -16,6 +16,7 @@ import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/stagesData.dart';
 import 'package:sharkSkills/dashboard/view/quest/view/questQA.dart';
+import 'package:sharkSkills/intro/model/topicsModel.dart';
 
 import '../../../../Components/CustomAlert.dart';
 import '../../../../Components/Network/API.dart';
@@ -149,8 +150,11 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
   int? lessonId;
   int? isCorrect;
   int carouselIndex = 0;
+  bool isSubmitted = false;
+
   @override
   Widget build(BuildContext context) {
+    print("in MiniQuestQA");
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (_, value) {
@@ -395,6 +399,8 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
                                       QuestionAnswerList(
                                           questions: questions,
                                           lessonId: widget.stage.id!,
+                                          isSubmitted: isSubmitted,
+                                          selectedAnswerId: answerId,
                                           onTap: (oId, aId, qId, lId, isCor) {
                                             oceanId = oId;
                                             answerId = aId;
@@ -410,14 +416,18 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 10, horizontal: 20),
                                   child: CustomContainer(
-                                    onTap: onButtonTab,
+                                    onTap: (isSubmitted == false)
+                                        ? onButtonTab
+                                        : onContinueButtonTap,
                                     width: Utils.width(context),
                                     child: Padding(
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 10, vertical: 15),
                                       child: Center(
                                         child: Text(
-                                          "Submit",
+                                          (isSubmitted == false)
+                                              ? "Submit"
+                                              : "Continue",
                                           style: skranjiRegular(
                                               fontSize: 16,
                                               color: DynamicColors
@@ -468,6 +478,14 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
 
   onButtonTab() {
     int stageNumber = Api.singleton.sp.read("stage_number");
+    if (answerId == null) {
+      BotToast.showText(text: "Please select any answer");
+      return;
+    } else {
+      setState(() {
+        isSubmitted = true;
+      });
+    }
     animationsAlert(
         stageId: stageNumber,
         fromStage: true,
@@ -475,82 +493,142 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
         context: context,
         isCorrect: isCorrect == 1 ? true : false,
         onPressed: () {
-          if (pageIndex.value >= widget.stage.questions!.length - 1) {
-            _timer?.cancel();
-            int timeText = _counter.value;
+          // if (pageIndex.value >= widget.stage.questions!.length - 1) {
+          //   _timer?.cancel();
+          //   int timeText = _counter.value;
 
-            // if (widget.index >=
-            //     controller.miniQuizModel!.data!
-            //             .questions!.length -
-            //         1) {
-            controller.addQuestionAnswerMiniQuiz(oceanId!, answerId!,
-                questionId!, lessonId!, widget.stage.stageId!);
-            oceanId = null;
-            answerId = null;
-            questionId = null;
-            lessonId = null;
-            audioService.stop();
-            // controller
-            //     .completeLesson(
-            //         widget.stage.oceanId!,
-            //         widget.stage.id!,
-            //         widget.stage.stageId!)
-            //     .then((v) {
-            // controller.getUserDetails();
-            Get.offNamed(Routes.completeQuest, arguments: {
-              "id": widget.stage.id,
-              "timeText": timeText,
-            });
-            // });
-            // } else {
-            //   controller.pageController.nextPage(
-            //       duration:
-            //           Duration(milliseconds: 10),
-            //       curve: Curves.linear);
-            //   controller.addQuestionAnswerMiniQuiz(
-            //       oceanId!,
-            //       answerId!,
-            //       questionId!,
-            //       lessonId!,
-            //       widget.stage.stageId!);
-            //   oceanId = null;
-            //   answerId = null;
-            //   questionId = null;
-            //   lessonId = null;
-            //   controller.completeLesson(
-            //       widget.stage.oceanId!,
-            //       widget.stage.id!,
-            //       widget.stage.stageId!);
+          //   // if (widget.index >=
+          //   //     controller.miniQuizModel!.data!
+          //   //             .questions!.length -
+          //   //         1) {
+          //   controller.addQuestionAnswerMiniQuiz(oceanId!, answerId!,
+          //       questionId!, lessonId!, widget.stage.stageId!);
+          //   oceanId = null;
+          //   answerId = null;
+          //   questionId = null;
+          //   lessonId = null;
+          //   audioService.stop();
+          //   // controller
+          //   //     .completeLesson(
+          //   //         widget.stage.oceanId!,
+          //   //         widget.stage.id!,
+          //   //         widget.stage.stageId!)
+          //   //     .then((v) {
+          //   // controller.getUserDetails();
+          //   Get.offNamed(Routes.completeQuest, arguments: {
+          //     "id": widget.stage.id,
+          //     "timeText": timeText,
+          //   });
+          //   // });
+          //   // } else {
+          //   //   controller.pageController.nextPage(
+          //   //       duration:
+          //   //           Duration(milliseconds: 10),
+          //   //       curve: Curves.linear);
+          //   //   controller.addQuestionAnswerMiniQuiz(
+          //   //       oceanId!,
+          //   //       answerId!,
+          //   //       questionId!,
+          //   //       lessonId!,
+          //   //       widget.stage.stageId!);
+          //   //   oceanId = null;
+          //   //   answerId = null;
+          //   //   questionId = null;
+          //   //   lessonId = null;
+          //   //   controller.completeLesson(
+          //   //       widget.stage.oceanId!,
+          //   //       widget.stage.id!,
+          //   //       widget.stage.stageId!);
 
-            //   controller.indexed.value = 0;
+          //   //   controller.indexed.value = 0;
 
-            //   ///Todo
-            // }
-          } else {
-            if (answerId != null) {
-              controller.addQuestionAnswerMiniQuiz(
-                  oceanId!,
-                  answerId!, //see here
-                  questionId!,
-                  lessonId!,
-                  widget.stage.stageId!);
-              oceanId = null;
-              answerId = null;
-              questionId = null;
-              lessonId = null;
-              carouselIndex = carouselIndex + 1;
-              audioService.stop();
+          //   //   ///Todo
+          //   // }
+          // } else {
+          //   if (answerId != null) {
+          //     controller.addQuestionAnswerMiniQuiz(
+          //         oceanId!,
+          //         answerId!, //see here
+          //         questionId!,
+          //         lessonId!,
+          //         widget.stage.stageId!);
+          //     oceanId = null;
+          //     answerId = null;
+          //     questionId = null;
+          //     lessonId = null;
+          //     carouselIndex = carouselIndex + 1;
+          //     audioService.stop();
 
-              carouselController.nextPage(); // see here
-            } else {
-              audioService.stop();
-              BotToast.showText(text: "Please select any answer");
-            }
-            Get.back();
-          }
-          audioService.stop();
-          // Get.back();
+          //     carouselController.nextPage(); // see here
+          //   } else {
+          //     audioService.stop();
+          //     BotToast.showText(text: "Please select any answer");
+          //   }
+          //   Get.back();
+          // }
+          // audioService.stop();
         });
+    Future.delayed(Duration(seconds: 3), () async {
+      Get.back();
+    });
+  }
+
+  onContinueButtonTap() {
+    print("in onContinueButtonTap");
+
+    int stageNumber = Api.singleton.sp.read("stage_number");
+
+    // setState(() {
+
+    isSubmitted = false;
+    // });
+
+    if (pageIndex.value >= widget.stage.questions!.length - 1) {
+      print("on pressed - if");
+      _timer?.cancel();
+      int timeText = _counter.value;
+
+      // if (widget.index >=
+      //     controller.miniQuizModel!.data!
+      //             .questions!.length -
+      //         1) {
+
+      controller.addQuestionAnswerMiniQuiz(
+          oceanId!, answerId!, questionId!, lessonId!, widget.stage.stageId!);
+      oceanId = null;
+      answerId = null;
+      questionId = null;
+      lessonId = null;
+      audioService.stop();
+
+      Get.offNamed(Routes.completeQuest, arguments: {
+        "id": widget.stage.id,
+        "timeText": timeText,
+      });
+    } else {
+      print("on pressed - else");
+      if (answerId != null) {
+        controller.addQuestionAnswerMiniQuiz(
+            oceanId!,
+            answerId!, //see here
+            questionId!,
+            lessonId!,
+            widget.stage.stageId!);
+        oceanId = null;
+        answerId = null;
+        questionId = null;
+        lessonId = null;
+        carouselIndex = carouselIndex + 1;
+        audioService.stop();
+
+        carouselController.nextPage(); // see here
+      } else {
+        audioService.stop();
+        BotToast.showText(text: "Please select any answer");
+      }
+      // Get.back();
+    }
+    audioService.stop();
   }
 }
 

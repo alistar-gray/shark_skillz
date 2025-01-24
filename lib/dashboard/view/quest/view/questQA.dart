@@ -43,6 +43,7 @@ class _QuestQAState extends State<QuestQA> {
   final AudioPlayerService audioService = Get.find<AudioPlayerService>();
   @override
   void initState() {
+    log("in questQA");
     // print(widget.index);
     // Question questions = widget.stage.questions![0];
     // audioService.togglePlayPause(questions.questionAudio!);
@@ -143,23 +144,20 @@ class _QuestQAState extends State<QuestQA> {
 
   int? oceanId;
   int? answerId;
+
   int? questionId;
   int? lessonId;
   int? isCorrect;
   int carouselIndex = 0;
+  bool isSubmitted = false; //added after
   @override
   Widget build(BuildContext context) {
-    print("in quest QA ${widget.index}");
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (_, value) {
         if (controller.indexed.value == 1) {
           showAlert();
         }
-
-        // WidgetsBinding.instance.addPostFrameCallback((_) {
-        //   showAlert();
-        // });
       },
       child: Container(
           height: Utils.height(context),
@@ -402,6 +400,8 @@ class _QuestQAState extends State<QuestQA> {
                                       QuestionAnswerList(
                                           questions: questions,
                                           lessonId: widget.stage.id!,
+                                          isSubmitted: isSubmitted,
+                                          selectedAnswerId: answerId,
                                           onTap: (oId, aId, qId, lId, isCor) {
                                             oceanId = oId;
                                             answerId = aId;
@@ -417,14 +417,20 @@ class _QuestQAState extends State<QuestQA> {
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 10, horizontal: 20),
                                   child: CustomContainer(
-                                    onTap: onButtonTab,
+                                    onTap:
+                                        // onButtonTab,
+                                        (isSubmitted == false)
+                                            ? onButtonTab
+                                            : onContinueButtonTap,
                                     width: Utils.width(context),
                                     child: Padding(
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 10, vertical: 15),
                                       child: Center(
                                         child: Text(
-                                          "Submit",
+                                          (isSubmitted == false)
+                                              ? "Submit"
+                                              : "Continue",
                                           style: skranjiRegular(
                                               fontSize: 16,
                                               color: DynamicColors
@@ -476,7 +482,18 @@ class _QuestQAState extends State<QuestQA> {
   }
 
   onButtonTab() {
+    print("in onButtonTab");
     int stageNumber = Api.singleton.sp.read("stage_number");
+
+    if (answerId == null) {
+      BotToast.showText(text: "Please select any answer");
+      return;
+    } else {
+      setState(() {
+        isSubmitted = true;
+      });
+    }
+
     animationsAlert(
         stageId: stageNumber,
         fromStage: true,
@@ -484,74 +501,143 @@ class _QuestQAState extends State<QuestQA> {
         context: context,
         isCorrect: isCorrect == 1 ? true : false,
         onPressed: () {
-          if (pageIndex.value >= widget.stage.questions!.length - 1) {
-            _timer?.cancel();
-            // int timeText = _counter.value;
+          // print("in on pressed");
+          // if (pageIndex.value >= widget.stage.questions!.length - 1) {
+          //   _timer?.cancel();
 
-            if (widget.index >= controller.stagesModel!.data!.length - 1) {
-              controller.addQuestionAnswer(oceanId!, answerId!, questionId!,
-                  lessonId!, widget.stage.stageId!);
-              oceanId = null;
-              answerId = null;
-              questionId = null;
-              lessonId = null;
-              controller
-                  .completeLesson(widget.stage.oceanId!, widget.stage.id!,
-                      widget.stage.stageId!)
-                  .then((v) {
-                controller.getUserDetails();
-                controller.getMiniQuiz(
-                    widget.stage.stageId!, widget.stage.oceanId!);
-                audioService.stop();
-                Get.offNamed(
-                  Routes.miniQuizStart,
-                  // arguments: {
-                  //   "id": widget.stage.id,
-                  //   "timeText": timeText
-                  // }
-                );
-                // Get.offNamed(Routes.completeQuest,
-                //     arguments: {
-                //       "id": widget.stage.id,
-                //       "timeText": timeText
-                //     });
-              });
-            } else {
-              controller.pageController.nextPage(
-                  duration: Duration(milliseconds: 10), curve: Curves.linear);
-              controller.addQuestionAnswer(oceanId!, answerId!, questionId!,
-                  lessonId!, widget.stage.stageId!);
-              oceanId = null;
-              answerId = null;
-              questionId = null;
-              lessonId = null;
-              controller.completeLesson(widget.stage.oceanId!, widget.stage.id!,
-                  widget.stage.stageId!);
-              audioService.stop();
+          //   if (widget.index >= controller.stagesModel!.data!.length - 1) {
+          //     controller.addQuestionAnswer(oceanId!, answerId!, questionId!,
+          //         lessonId!, widget.stage.stageId!);
+          //     oceanId = null;
+          //     answerId = null;
+          //     questionId = null;
+          //     lessonId = null;
+          //     controller
+          //         .completeLesson(widget.stage.oceanId!, widget.stage.id!,
+          //             widget.stage.stageId!)
+          //         .then((v) {
+          //       controller.getUserDetails();
+          //       controller.getMiniQuiz(
+          //           widget.stage.stageId!, widget.stage.oceanId!);
+          //       audioService.stop();
+          //       Get.offNamed(
+          //         Routes.miniQuizStart,
+          //       );
+          //     });
 
-              controller.indexed.value = 0;
+          //     print("in on pressed - child if");
+          //   } else {
+          //     controller.pageController.nextPage(
+          //         duration: Duration(milliseconds: 10), curve: Curves.linear);
+          //     controller.addQuestionAnswer(oceanId!, answerId!, questionId!,
+          //         lessonId!, widget.stage.stageId!);
+          //     oceanId = null;
+          //     answerId = null;
+          //     questionId = null;
+          //     lessonId = null;
+          //     controller.completeLesson(widget.stage.oceanId!, widget.stage.id!,
+          //         widget.stage.stageId!);
+          //     audioService.stop();
+          //     controller.indexed.value = 0;
 
-              ///Todo
-            }
-          } else {
-            if (answerId != null) {
-              controller.addQuestionAnswer(oceanId!, answerId!, questionId!,
-                  lessonId!, widget.stage.stageId!);
-              oceanId = null;
-              answerId = null;
-              questionId = null;
-              lessonId = null;
-              audioService.stop();
-              carouselIndex = carouselIndex + 1;
+          //     print("in on pressed - child else");
 
-              carouselController.nextPage(); //see here
-            } else {
-              BotToast.showText(text: "Please select any answer");
-            }
-          }
-          audioService.stop();
-          Get.back();
+          //     ///Todo
+          //   }
+          // } else {
+          //   if (answerId != null) {
+          //     controller.addQuestionAnswer(oceanId!, answerId!, questionId!,
+          //         lessonId!, widget.stage.stageId!);
+          //     oceanId = null;
+          //     answerId = null;
+          //     questionId = null;
+          //     lessonId = null;
+          //     audioService.stop();
+          //     carouselIndex = carouselIndex + 1;
+          //     carouselController.nextPage(); //see here
+          //   } else {
+          //     BotToast.showText(text: "Please select any answer");
+          //   }
+          //   print("in on pressed - else");
+          // }
+          // audioService.stop();
+          // Get.back();
         });
+
+    Future.delayed(Duration(seconds: 3), () async {
+      Get.back();
+    });
+  }
+
+  onContinueButtonTap() {
+    print("in onContinueButtonTap");
+    // int stageNumber = Api.singleton.sp.read("stage_number");
+
+    // setState(() {
+    isSubmitted = false;
+    // });
+
+    print("in on pressed");
+    if (pageIndex.value >= widget.stage.questions!.length - 1) {
+      _timer?.cancel();
+
+      if (widget.index >= controller.stagesModel!.data!.length - 1) {
+        controller.addQuestionAnswer(
+            oceanId!, answerId!, questionId!, lessonId!, widget.stage.stageId!);
+        oceanId = null;
+        answerId = null;
+        questionId = null;
+        lessonId = null;
+        controller
+            .completeLesson(
+                widget.stage.oceanId!, widget.stage.id!, widget.stage.stageId!)
+            .then((v) {
+          controller.getUserDetails();
+          controller.getMiniQuiz(widget.stage.stageId!, widget.stage.oceanId!);
+          audioService.stop();
+          Get.offNamed(
+            Routes.miniQuizStart,
+          );
+        });
+
+        print("in on pressed - child if");
+      } else {
+        controller.pageController.nextPage(
+            duration: Duration(milliseconds: 10), curve: Curves.linear);
+        controller.addQuestionAnswer(
+            oceanId!, answerId!, questionId!, lessonId!, widget.stage.stageId!);
+        oceanId = null;
+        answerId = null;
+        questionId = null;
+        lessonId = null;
+        controller.completeLesson(
+            widget.stage.oceanId!, widget.stage.id!, widget.stage.stageId!);
+        audioService.stop();
+        controller.indexed.value = 0;
+
+        print("in on pressed - child else");
+
+        ///Todo
+      }
+    } else {
+      if (answerId != null) {
+        controller.addQuestionAnswer(
+            oceanId!, answerId!, questionId!, lessonId!, widget.stage.stageId!);
+        oceanId = null;
+        answerId = null;
+        questionId = null;
+        lessonId = null;
+        audioService.stop();
+        carouselIndex = carouselIndex + 1;
+
+        carouselController.nextPage(); //see here
+      } else {
+        BotToast.showText(text: "Please select any answer");
+      }
+      print("in on pressed - else");
+    }
+    audioService.stop();
+    // Get.back();
   }
 }
 
@@ -560,10 +646,14 @@ class QuestionAnswerList extends StatelessWidget {
       {super.key,
       required this.questions,
       required this.onTap,
+      required this.isSubmitted,
+      this.selectedAnswerId,
       this.lessonId,
       this.isCorrect});
   final Question questions;
   final int? lessonId;
+  bool isSubmitted;
+  int? selectedAnswerId;
   // ignore: prefer_typing_uninitialized_variables
   var isCorrect;
   final Function(int a, int b, int c, int d, int isCorrect) onTap;
@@ -610,6 +700,7 @@ class QuestionAnswerList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print("in QuestionAnswerList :: ${isCorrect}");
     return ListView.builder(
         shrinkWrap: true,
         padding: EdgeInsets.zero,
@@ -617,27 +708,51 @@ class QuestionAnswerList extends StatelessWidget {
         itemCount: questions.answers!.length,
         itemBuilder: (context, i) {
           Answer answer = questions.answers![i];
-
           return Padding(
             padding: const EdgeInsets.only(bottom: 15),
             child: Obx(() {
               return CustomContainer(
-                onTap: () {
-                  for (int i = 0; i < questions.answers!.length; i++) {
-                    questions.answers![i].isQuestionTrue!.value = "check";
-                  }
+                onTap: (isSubmitted)
+                    ? () {}
+                    : () {
+                        for (int i = 0; i < questions.answers!.length; i++) {
+                          questions.answers![i].isQuestionTrue!.value = "check";
+                        }
 
-                  answer.isQuestionTrue!.value = "correct";
-                  if (lessonId != null) {
-                    onTap.call(questions.oceanId!, answer.id!,
-                        answer.questionId!, lessonId!, answer.isCorrect!.value);
-                  } else {}
-                },
+                        answer.isQuestionTrue!.value = "correct";
+
+                        if (lessonId != null) {
+                          onTap.call(
+                            questions.oceanId!,
+                            answer.id!,
+                            answer.questionId!,
+                            lessonId!,
+                            answer.isCorrect!.value,
+                          );
+                          print("onTap Call :: ${answer.id!}");
+                          print("is correct :: ${answer.isCorrect!}");
+                        } else {}
+                      },
                 buttonSecondaryColor:
-                    questionPrimaryColor(answer.isQuestionTrue!.value),
+                    (answer.isCorrect?.value == 1 && isSubmitted == true)
+                        ? questionPrimaryColor("correct")
+                        : questionPrimaryColor(answer.isQuestionTrue!.value),
                 buttonPrimaryColor:
-                    questionSecondaryColor(answer.isQuestionTrue!.value),
-                color: questionColor(answer.isQuestionTrue!.value),
+                    (answer.isCorrect?.value == 1 && isSubmitted == true)
+                        ? questionSecondaryColor("correct")
+                        : questionSecondaryColor(answer.isQuestionTrue!.value),
+                color: (isSubmitted == true &&
+                        (answer.id == selectedAnswerId ||
+                            answer.id != selectedAnswerId) &&
+                        answer.isCorrect?.value == 1)
+                    ? Colors.lightGreen
+                    : (isSubmitted == true &&
+                            // answer.id == selectedAnswerId &&
+                            answer.isCorrect?.value != 1)
+                        ? Colors.red
+                        :
+                        // Colors.amber,
+                        questionColor(answer.isQuestionTrue!.value),
                 child: Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 15),

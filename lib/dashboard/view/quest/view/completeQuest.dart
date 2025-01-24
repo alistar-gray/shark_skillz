@@ -32,12 +32,16 @@ class _CompleteQuestState extends State<CompleteQuest> {
   void initState() {
     super.initState();
     if (type == null) {
+      print("in initState - if");
+
       controller.isCompleteMiniQuiz(
           controller.miniQuizModel!.data!.stageId!,
           controller.miniQuizModel!.data!.oceanId!,
           controller.miniQuizModel!.data!.id!,
           time: timeText);
     } else {
+      print("in initState - else");
+
       getModel();
     }
   }
@@ -46,8 +50,10 @@ class _CompleteQuestState extends State<CompleteQuest> {
     model = await controller.completeQuest(oceanId!, id, timeText!, type!);
     controller.update();
     if (type == "quest") {
+      print("in getModel - if");
       controller.getQuest(oceanId);
     } else {
+      print("in getModel - else");
       controller.getChallenges(oceanId);
       controller.getLeaderBoard(oceanId);
     }

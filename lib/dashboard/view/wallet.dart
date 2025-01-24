@@ -21,6 +21,16 @@ class Wallet extends StatefulWidget {
 class _WalletState extends State<Wallet> {
   DashboardController controller = Get.find();
 
+  List<String> coinsBreakdown = [
+    "When a user creates an account they are awarded 200 SharkCoins",
+    "A stage costs 10 SharkCoins to enter",
+    "A user is awarded 20 SharkCoins if they pass a stage",
+    "A challenge costs 10 SharkCoins to enter",
+    "A quest cost 10 SharkCoins to enter",
+    "A user is awarded 20 SharkCoins if they pass a quest",
+    "SharkCoins are awarded for completing badges which can be viewed in the profile section"
+  ];
+
   String get totalBalance => balance();
 
   String get purchaseCoins => purchase();
@@ -31,7 +41,7 @@ class _WalletState extends State<Wallet> {
     if (controller.coinsModel == null) {
       return "";
     } else {
-      return controller.coinsModel!.data!.totalUserCoins.toString();
+      return controller.coinsModel?.data?.totalUserCoins.toString() ?? "";
     }
   }
 
@@ -39,7 +49,7 @@ class _WalletState extends State<Wallet> {
     if (controller.coinsModel == null) {
       return "";
     } else {
-      return controller.coinsModel!.data!.totalPurchasedCoins.toString();
+      return controller.coinsModel?.data?.totalPurchasedCoins.toString() ?? "";
     }
   }
 
@@ -47,7 +57,7 @@ class _WalletState extends State<Wallet> {
     if (controller.coinsModel == null) {
       return "";
     } else {
-      return controller.coinsModel!.data!.totalSpendingCoins.toString();
+      return controller.coinsModel?.data?.totalSpendingCoins.toString() ?? "";
     }
   }
 
@@ -171,6 +181,55 @@ class _WalletState extends State<Wallet> {
                           ),
                         ],
                       ),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+
+                  SizedBox(
+                    height: MediaQuery.of(context).size.height * 0.2,
+                    width: MediaQuery.of(context).size.height,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Coins breakdown detail",
+                          style: skranjiRegular(fontSize: 13),
+                        ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        Expanded(
+                          child: CustomContainer(
+                            width: double.infinity,
+                            buttonPrimaryColor: DynamicColors.buttonColor,
+                            buttonSecondaryColor: DynamicColors.buttonColor,
+                            color: DynamicColors.whiteColor,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 15, horizontal: 10),
+                              child: ListView.separated(
+                                itemCount: coinsBreakdown.length,
+                                itemBuilder: (BuildContext context, index) {
+                                  return Text(
+                                    coinsBreakdown[index],
+                                    style: skranjiRegular(
+                                        color: DynamicColors.buttonColor,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w100),
+                                  );
+                                },
+                                separatorBuilder: (context, indexx) {
+                                  return SizedBox(
+                                    height: 5,
+                                  );
+                                },
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   SizedBox(
@@ -353,9 +412,9 @@ class _WalletState extends State<Wallet> {
                           return Center(child: CircularProgressIndicator());
                         }
 
-                        final TransactionHistoryData data = controller
-                            .transactionHistoryModel.value.data!.data![index];
-                        return TransitionHistoryItemWidget(data);
+                        final TransactionHistoryData? data = controller
+                            .transactionHistoryModel.value.data?.data?[index];
+                        return TransitionHistoryItemWidget(data!);
                       },
                     ),
                   ),
@@ -421,7 +480,7 @@ class TransitionHistoryItemWidget extends StatelessWidget {
                   ),
                   Spacer(),
                   Text(
-                    data.transactionTypeLabel!.capitalizeFirst!,
+                    data.transactionTypeLabel?.capitalizeFirst ?? "",
                     style: skranjiRegular(
                         color: DynamicColors.buttonColor,
                         fontSize: 14,
@@ -465,7 +524,8 @@ class TransitionHistoryItemWidget extends StatelessWidget {
                   ),
                   Spacer(),
                   Text(
-                    DateFormat("MMM dd, yyyy, hh:mm a").format(data.createdAt!),
+                    DateFormat("MMM dd, yyyy, hh:mm a")
+                        .format(data.createdAt ?? DateTime.now()),
                     style: skranjiRegular(
                         color: DynamicColors.buttonColor,
                         fontSize: 14,

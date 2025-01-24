@@ -232,7 +232,7 @@ class _DashboardState extends State<Dashboard> {
                           }
                           controller.dashboardIndex.value = i;
 
-                          await controller.manageOceanBackgroundSound();
+                          // await controller.manageOceanBackgroundSound();
                         },
                 ),
               ),

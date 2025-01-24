@@ -38,6 +38,7 @@ class SocketClass {
   showBadge() async {
     mainSocket!.off('popup-badge-${Api().sp.read("id")}', (data) {});
     mainSocket!.on('popup-badge-${Api().sp.read("id")}', (data) async {
+      print("in socket .on chal chal rha hai.");
       final badge = BadgesData.fromJson(data["badge"]);
       await Get.dialog(
         BadgePopup(

@@ -21,67 +21,28 @@ import 'package:sharkSkills/singletonUser.dart';
 import '../../Components/Network/API.dart';
 import '../../Credentials/controller/credentialController.dart';
 
-class Profile extends StatelessWidget {
+class Profile extends StatefulWidget {
   Profile({super.key});
 
+  @override
+  State<Profile> createState() => _ProfileState();
+}
+
+class _ProfileState extends State<Profile> {
   DashboardController controller = Get.find();
 
-  List<AchievementModel> achievementList = [
-    AchievementModel(
-        image: "assets/achievement/ach2.svg", coins: "5k", price: "Coins"),
-    AchievementModel(
-        image: "assets/achievement/fireAch.svg",
-        coins: "50",
-        price: "Day Streak"),
-  ];
+  @override
+  void initState() {
+    makeStateChange();
+    super.initState();
+  }
 
-  List<AchievementCryptoModel> achievementCryptoList = [
-    AchievementCryptoModel(
-        image: "assets/badges/btcMaster.svg",
-        image2: "assets/badges/btcMasterGrey.svg",
-        isActive: true,
-        title: "Bitcoin Master"),
-    AchievementCryptoModel(
-        image: "assets/badges/businessMaster.svg",
-        image2: "assets/badges/businessMasterGrey.svg",
-        title: "Business Master"),
-    AchievementCryptoModel(
-        image: "assets/badges/businessMoneyMaster.svg",
-        image2: "assets/badges/businessMoneyMasterGrey.svg",
-        title: "Money Master"),
-    AchievementCryptoModel(
-        image: "assets/badges/cryptoMaster.svg",
-        image2: "assets/badges/cryptoMasterGrey.svg",
-        title: "Crypto Master"),
-    AchievementCryptoModel(
-        image: "assets/badges/aiMaster.svg",
-        image2: "assets/badges/aiMasterGrey.svg",
-        title: "A.I Master"),
-  ];
-
-  List<IconsModel> list = [
-    IconsModel(
-        image: "assets/smallIcons/business.svg",
-        title: "Business & Money Skillz",
-        progress: 100,
-        percent: "100%",
-        time: "4 Hours",
-        isSelected: false.obs),
-    IconsModel(
-        image: "assets/smallIcons/ai.svg",
-        title: "A.I Skillz",
-        progress: 30,
-        percent: "30%",
-        time: "4 Hours",
-        isSelected: false.obs),
-    IconsModel(
-        image: "assets/smallIcons/money.svg",
-        title: "Money & Finance Skillz",
-        progress: 20,
-        percent: "20%",
-        time: "4 Hours",
-        isSelected: false.obs),
-  ];
+  Future<void> makeStateChange() async {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await Future.delayed(Duration(seconds: 2));
+      setState(() {});
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -251,30 +212,24 @@ class Profile extends StatelessWidget {
                 Stack(
                   alignment: Alignment(1, 1),
                   children: [
-                    GestureDetector(
-                      onTap: () {
-                        // Get.toNamed(Routes.userBadges);
-                      },
-                      child: Center(
-                        child: Container(
-                          decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                  color: DynamicColors.buttonColor, width: 2)),
-                          child: Padding(
-                            padding: const EdgeInsets.all(3),
-                            child: Container(
-                              width: 80,
-                              height: 80,
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  image: DecorationImage(
-                                      fit: BoxFit.cover,
-                                      image: CachedNetworkImageProvider(
-                                          controller.userDetails!
-                                                  .profilePicture ??
-                                              dummyProfile))),
-                            ),
+                    Center(
+                      child: Container(
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                                color: DynamicColors.buttonColor, width: 2)),
+                        child: Padding(
+                          padding: const EdgeInsets.all(3),
+                          child: Container(
+                            width: 80,
+                            height: 80,
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                image: DecorationImage(
+                                    fit: BoxFit.cover,
+                                    image: CachedNetworkImageProvider(controller
+                                            .userDetails!.profilePicture ??
+                                        dummyProfile))),
                           ),
                         ),
                       ),
@@ -352,6 +307,28 @@ class Profile extends StatelessWidget {
                     ],
                   ),
                 ),
+              SizedBox(
+                height: 20,
+              ),
+              Row(
+                children: [
+                  Text(
+                    "Badges",
+                    style: skranjiRegular(fontSize: 16),
+                  ),
+                  Spacer(),
+                  GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: () {
+                      Get.toNamed(Routes.userBadges);
+                    },
+                    child: Text(
+                      "View all",
+                      style: skranjiRegular(fontSize: 14),
+                    ),
+                  ),
+                ],
+              ),
               SizedBox(
                 height: 20,
               ),

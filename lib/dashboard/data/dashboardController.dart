@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
@@ -42,6 +43,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   int remainingQuestions = 0;
   RxInt dashboardIndex = 0.obs;
   AudioPlayer? audioPlayer;
+  AppLifecycleState? oceanState;
 
   RxInt indexed = 0.obs;
 
@@ -102,6 +104,8 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   }
 
   Future<void> manageOceanBackgroundSound() async {
+    print("in manage audio");
+    print("audio player state :: ${audioPlayer?.state}");
     if (audioPlayer != null) {
       if (dashboardIndex.value == 0) {
         if (audioPlayer?.state == PlayerState.paused) {
@@ -114,27 +118,37 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   }
 
   Future<void> playOceanSound() async {
+    print("in play audio");
+    print("audio player state :: ${audioPlayer?.state}");
     if (audioPlayer != null) {
-      await audioPlayer?.play(AssetSource(Gifs.oceanBackgroundSound));
+      log("ocean background sound started");
+      await audioPlayer?.play(AssetSource(Gifs.oceanBackgroundSound),
+          volume: 0.2);
     }
   }
 
   Future<void> stopOceanSound() async {
+    print("in stop audio");
+    print("audio player state :: ${audioPlayer?.state}");
     if (audioPlayer != null && audioPlayer?.state == PlayerState.playing) {
       await audioPlayer?.stop();
     }
   }
 
   Future<void> resumeOceanSound() async {
+    print("in resume audio");
+    print("audio player state :: ${audioPlayer?.state}");
     if (audioPlayer != null && audioPlayer?.state == PlayerState.paused) {
       await audioPlayer?.resume();
     }
   }
 
   Future<void> pauseOceanSound() async {
-    if (audioPlayer != null && audioPlayer?.state == PlayerState.playing) {
-      await audioPlayer?.pause();
-    }
+    print("in pause audio");
+    print("audio player state :: ${audioPlayer?.state}");
+    // if (audioPlayer != null && audioPlayer?.state == PlayerState.playing) {
+    await audioPlayer?.pause();
+    // }
   }
 
   // For quest screen
@@ -558,7 +572,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
         .isCompleteMiniQuiz(stageId, oceanId, miniQuizId, time: time);
     update();
     getUserDetails();
-    selectOceanStage(oceanId);
+    // selectOceanStage(oceanId);
   }
 
   Future<form.Response> completeLesson(
@@ -674,7 +688,9 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
 
   getUserDetails() async {
     final user = await dashboardData.getUserDetails();
+    print("in getUserDetails :: ${user.name}");
     SingletonUser.singletonClass.setUser(user);
+    print("in getUserDetails :: ${SingletonUser.singletonClass.getUser?.name}");
     userDetails = user;
     file.value = XFile(userDetails!.profilePicture!);
     update();

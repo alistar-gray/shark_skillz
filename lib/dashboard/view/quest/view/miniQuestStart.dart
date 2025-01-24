@@ -22,6 +22,7 @@ class MiniQuestStart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print("in MiniQuestStart");
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: GetBuilder<DashboardController>(builder: (controller) {

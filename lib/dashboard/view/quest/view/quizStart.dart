@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
@@ -129,6 +130,75 @@ class _QuizLessonDataState extends State<QuizLessonData>
     }
   }
 
+  showAlert() {
+    Alert(
+      onWillPopActive: true,
+      context: context,
+      title:
+          "Your coins will be lost if you go back without answering question!! Do you still want to go back?",
+      closeIcon: SizedBox.shrink(),
+      content: Column(
+        children: [
+          SizedBox(
+            height: 20,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            child: Row(
+              children: [
+                CustomContainer(
+                  color: DynamicColors.accentColor,
+                  buttonSecondaryColor: DynamicColors.accentColor,
+                  buttonPrimaryColor: DynamicColors.accentColor,
+                  onTap: () {
+                    Get.back();
+                  },
+                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+                  borderColor: Colors.transparent,
+                  borderRadius: BorderRadius.circular(10),
+                  child: Text(
+                    "Cancel",
+                    style:
+                        skranjiBold(color: DynamicColors.black, fontSize: 15),
+                  ),
+                ),
+                SizedBox(
+                  width: 10,
+                ),
+                CustomButton(
+                  text: "Go Back",
+                  isLong: true,
+                  onTap: () {
+                    // Get.offNamedUntil(Routes.dashboard,
+                    //     ModalRoute.withName(Routes.dashboard));
+                    // controller.getAllStages(widget.id, widget.stage.oceanId!);
+                    // Get.back();
+                    Get.offNamedUntil(Routes.dashboard,
+                        ModalRoute.withName(Routes.dashboard));
+                  },
+                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+                  borderColor: Colors.transparent,
+                  borderRadius: BorderRadius.circular(10),
+                  style: skranjiBold(
+                      color: DynamicColors.buttonSecondaryColor, fontSize: 15),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+      style: AlertStyle(
+          titleStyle:
+              josefRegular(color: Colors.black, fontWeight: FontWeight.w200),
+          backgroundColor: DynamicColors.whiteColor,
+          animationDuration: Duration(milliseconds: 400),
+          animationType: AnimationType.fromTop,
+          alertAlignment: Alignment.center,
+          isButtonVisible: false,
+          isOverlayTapDismiss: false),
+    ).show();
+  }
+
   @override
   Widget build(BuildContext context) {
     print("on quiz question page 1");
@@ -155,18 +225,34 @@ class _QuizLessonDataState extends State<QuizLessonData>
         child: Scaffold(
             backgroundColor: Colors.transparent,
             appBar: AppBar(
-              leadingWidth: 50,
+              leadingWidth: Utils.width(context) * 0.5,
               leading: Padding(
                 padding: const EdgeInsets.only(left: 10, bottom: 5, top: 5),
-                child: AppBarLeading(
-                  onTap: () {
-                    print("stage id :: ${widget.stage.id}");
-                    // controller.pageController.previousPage(
-                    //     duration: Duration(seconds: 1), curve: Curves.ease); // will uncomment an update
-                    Get.offNamedUntil(Routes.dashboard,
-                        ModalRoute.withName(Routes.dashboard));
-                    // Get.back();
-                  },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    AppBarLeading(
+                      onTap: () {
+                        print("stage id :: ${widget.stage.id}");
+                        // controller.pageController.previousPage(
+                        //     duration: Duration(seconds: 1), curve: Curves.ease); // will uncomment an update if need to go on previous QA
+                        // Get.offNamedUntil(Routes.dashboard,
+                        //     ModalRoute.withName(Routes.dashboard));
+
+                        showAlert();
+                      },
+                    ),
+                    AppBarLeadingToHome(
+                      // padding: EdgeInsets.symmetric(horizontal: 20),
+                      onTap: () {
+                        print("stage id :: ${widget.stage.id}");
+                        Get.offNamedUntil(Routes.dashboard,
+                            ModalRoute.withName(Routes.dashboard));
+                      },
+                      child: Text("Go To HomePage",
+                          style: josefRegular(fontSize: 14)),
+                    )
+                  ],
                 ),
               ),
               backgroundColor: Colors.transparent,

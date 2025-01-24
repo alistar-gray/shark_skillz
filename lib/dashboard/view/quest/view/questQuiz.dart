@@ -216,7 +216,6 @@ class _QuestQuizState extends State<QuestQuiz> {
   int? questionId;
   int? lessonId;
   int? isCorrect;
-
   int carouselIndex = 0;
   @override
   Widget build(BuildContext context) {
@@ -532,6 +531,7 @@ class _QuestQuizState extends State<QuestQuiz> {
                                       QuestionAnswerList(
                                           questions: questions,
                                           lessonId: questId,
+                                          isSubmitted: false,
                                           onTap: (oId, aId, qId, lId, isCor) {
                                             answerId = aId;
                                             questionId = qId;

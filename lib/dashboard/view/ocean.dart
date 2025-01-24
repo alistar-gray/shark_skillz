@@ -24,26 +24,44 @@ class OceanScreen extends StatefulWidget {
   State<OceanScreen> createState() => _OceanScreenState();
 }
 
-class _OceanScreenState extends State<OceanScreen> with RouteAware {
+class _OceanScreenState extends State<OceanScreen>
+    with RouteAware, WidgetsBindingObserver {
   DashboardController controller = Get.find();
 
-  // @override
-  // void didChangeAppLifecycleState(AppLifecycleState state) {
-  //   if (state == AppLifecycleState.paused) {
-  //     audioService.pause(); // Stop or pause audio when app goes to background
-  //   }
-  // }
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    setState(() {
+      controller.oceanState = state;
+    });
+
+    if (controller.oceanState == AppLifecycleState.inactive ||
+        controller.oceanState == AppLifecycleState.paused) {
+      controller.pauseOceanSound();
+    } else {
+      controller.resumeOceanSound();
+    }
+  }
 
   @override
   void initState() {
     // Create the audio player.
     controller.audioPlayer = AudioPlayer();
+
     // Set the release mode to keep the source after playback has completed.
-    controller.audioPlayer?.setReleaseMode(ReleaseMode.stop);
+    controller.audioPlayer?.setReleaseMode(ReleaseMode.loop);
+
+    // controller.audioPlayer?.onPlayerComplete.listen((ae) {
+    //   print("ocean audio completed");
+    //   controller.playOceanSound();
+    // });
+
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      // controller.playOceanSound();
+      print("audio player state :: ${controller.audioPlayer?.state}");
+      controller.playOceanSound();
+      print("audio player state :: ${controller.audioPlayer?.state}");
     });
-    log("in init");
+    log("in ocean init");
     super.initState();
   }
 
@@ -52,8 +70,15 @@ class _OceanScreenState extends State<OceanScreen> with RouteAware {
     print("IN DISPOSE");
     controller.audioPlayer?.dispose();
     routeObserver.unsubscribe(this);
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
+
+  // @override
+  // void deactivate() {
+  //   controller.audioPlayer?.dispose();
+  //   super.deactivate();
+  // }
 
   @override
   void didChangeDependencies() {
@@ -61,12 +86,6 @@ class _OceanScreenState extends State<OceanScreen> with RouteAware {
     routeObserver.subscribe(this, ModalRoute.of(context)!);
     super.didChangeDependencies();
   }
-
-  // @override
-  // void dispose() {
-  //   routeObserver.unsubscribe(this);
-  //   super.dispose();
-  // }
 
   @override
   void didPush() {
@@ -83,6 +102,7 @@ class _OceanScreenState extends State<OceanScreen> with RouteAware {
 
   @override
   Widget build(BuildContext context) {
+    print("ocean state :: ${controller.oceanState}");
     return GetBuilder<DashboardController>(builder: (controller) {
       if (controller.oceansStagesModel == null) {
         return Center(
@@ -150,7 +170,7 @@ class _OceanScreenState extends State<OceanScreen> with RouteAware {
                           //   });
                           // }
                           Get.toNamed(Routes.courses);
-                          await controller.pauseOceanSound();
+                          // await controller.pauseOceanSound();
                         },
                         child: Row(
                           children: [
@@ -821,7 +841,7 @@ class CoinWidget extends StatelessWidget {
               audioService.stop();
             }
 
-            await controller.pauseOceanSound();
+            // await controller.pauseOceanSound();
           }
         },
         child: Container(
