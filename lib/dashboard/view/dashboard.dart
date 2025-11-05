@@ -7,6 +7,7 @@ import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/CustomAlert.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
+import 'package:sharkSkills/Components/socketClass.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/view/challenge.dart';
@@ -39,6 +40,7 @@ class _DashboardState extends State<Dashboard> {
     //     dashboardAlert(context, isOcean: true);
     //   });
     // }
+    SocketClass.singleton.connectSocket();
   }
 
   List<Widget> dashBoardScreens = [

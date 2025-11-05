@@ -101,40 +101,120 @@ class Courses extends StatelessWidget {
                                   Row(
                                     children: [
                                       data.isSelected!.value == false
-                                          ? Row(
-                                              children: [
-                                                Text(
-                                                  "${data.level} . ",
-                                                  style: skranjiRegular(
-                                                      color: DynamicColors
-                                                          .textColorGrey,
-                                                      fontSize: 9),
-                                                ),
-                                                Icon(
-                                                  Icons.watch_later_outlined,
-                                                  color: data.isSelected!
-                                                              .value ==
-                                                          true
-                                                      ? DynamicColors.whiteColor
-                                                      : DynamicColors
-                                                          .textColorGrey,
-                                                  size: 15,
-                                                ),
-                                                Text(
-                                                    getTimeMethod(data
-                                                        .createdAt!
-                                                        .toIso8601String()),
-                                                    style: skranjiRegular(
-                                                        color: data.isSelected!
-                                                                    .value ==
-                                                                true
-                                                            ? DynamicColors
-                                                                .whiteColor
-                                                            : DynamicColors
-                                                                .textColorGrey,
-                                                        fontSize: 9)),
-                                              ],
+                                          ? SizedBox(
+                                              width:
+                                                  Utils.width(context) / 1.55,
+                                              child: Row(
+                                                children: [
+                                                  Flexible(
+                                                    flex: 3,
+                                                    child: ClipRRect(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              30),
+                                                      child:
+                                                          LinearProgressIndicator(
+                                                        color: DynamicColors
+                                                            .buttonSecondaryColor,
+                                                        backgroundColor:
+                                                            Colors.grey,
+                                                        minHeight: 8,
+                                                        value: double.parse(data
+                                                                    .percentage!) ==
+                                                                0
+                                                            ? 0
+                                                            : (double.parse(data
+                                                                    .percentage!) /
+                                                                100),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  SizedBox(
+                                                    width: 5,
+                                                  ),
+                                                  Flexible(
+                                                    flex: 3,
+                                                    child: Text(
+                                                      "${data.percentage} complete",
+                                                      style: skranjiRegular(
+                                                          color: DynamicColors
+                                                              .primaryColorDark,
+                                                          fontSize: 9),
+                                                    ),
+                                                  ),
+                                                  SizedBox(
+                                                    width: 5,
+                                                  ),
+                                                  // Flexible(
+                                                  //   flex: 2,
+                                                  //   child: Row(
+                                                  //     children: [
+                                                  //       Icon(
+                                                  //         Icons
+                                                  //             .watch_later_outlined,
+                                                  //         color: data.isSelected!
+                                                  //                     .value ==
+                                                  //                 true
+                                                  //             ? DynamicColors
+                                                  //                 .whiteColor
+                                                  //             : DynamicColors
+                                                  //                 .textColorGrey,
+                                                  //         size: 15,
+                                                  //       ),
+                                                  //       Text(
+                                                  //           getTimeMethod(data
+                                                  //               .createdAt!
+                                                  //               .toIso8601String()),
+                                                  //           style: skranjiRegular(
+                                                  //               color: data.isSelected!
+                                                  //                           .value ==
+                                                  //                       true
+                                                  //                   ? DynamicColors
+                                                  //                       .whiteColor
+                                                  //                   : DynamicColors
+                                                  //                       .textColorGrey,
+                                                  //               fontSize: 9)),
+                                                  //     ],
+                                                  //   ),
+                                                  // ),
+                                                ],
+                                              ),
                                             )
+
+                                          // Row(
+                                          //     children: [
+                                          //       Text(
+                                          //         "${data.level}. ",
+                                          //         style: skranjiRegular(
+                                          //             color: DynamicColors
+                                          //                 .textColorGrey,
+                                          //             fontSize: 9),
+                                          //       ),
+                                          //       // Icon(
+                                          //       //   Icons.watch_later_outlined,
+                                          //       //   color: data.isSelected!
+                                          //       //               .value ==
+                                          //       //           true
+                                          //       //       ? DynamicColors.whiteColor
+                                          //       //       : DynamicColors
+                                          //       //           .textColorGrey,
+                                          //       //   size: 15,
+                                          //       // ),
+                                          //       // Text(
+                                          //       //     getTimeMethod(data
+                                          //       //         .createdAt!
+                                          //       //         .toIso8601String()),
+                                          //       //     style: skranjiRegular(
+                                          //       //         color: data.isSelected!
+                                          //       //                     .value ==
+                                          //       //                 true
+                                          //       //             ? DynamicColors
+                                          //       //                 .whiteColor
+                                          //       //             : DynamicColors
+                                          //       //                 .textColorGrey,
+                                          //       //         fontSize: 9)),
+                                          //     ],
+                                          //   )
                                           : SizedBox(
                                               width:
                                                   Utils.width(context) / 1.55,
@@ -179,38 +259,38 @@ class Courses extends StatelessWidget {
                                                   SizedBox(
                                                     width: 5,
                                                   ),
-                                                  Flexible(
-                                                    flex: 2,
-                                                    child: Row(
-                                                      children: [
-                                                        Icon(
-                                                          Icons
-                                                              .watch_later_outlined,
-                                                          color: data.isSelected!
-                                                                      .value ==
-                                                                  true
-                                                              ? DynamicColors
-                                                                  .whiteColor
-                                                              : DynamicColors
-                                                                  .textColorGrey,
-                                                          size: 15,
-                                                        ),
-                                                        Text(
-                                                            getTimeMethod(data
-                                                                .createdAt!
-                                                                .toIso8601String()),
-                                                            style: skranjiRegular(
-                                                                color: data.isSelected!
-                                                                            .value ==
-                                                                        true
-                                                                    ? DynamicColors
-                                                                        .whiteColor
-                                                                    : DynamicColors
-                                                                        .textColorGrey,
-                                                                fontSize: 9)),
-                                                      ],
-                                                    ),
-                                                  ),
+                                                  // Flexible(
+                                                  //   flex: 2,
+                                                  //   child: Row(
+                                                  //     children: [
+                                                  //       Icon(
+                                                  //         Icons
+                                                  //             .watch_later_outlined,
+                                                  //         color: data.isSelected!
+                                                  //                     .value ==
+                                                  //                 true
+                                                  //             ? DynamicColors
+                                                  //                 .whiteColor
+                                                  //             : DynamicColors
+                                                  //                 .textColorGrey,
+                                                  //         size: 15,
+                                                  //       ),
+                                                  //       Text(
+                                                  //           getTimeMethod(data
+                                                  //               .createdAt!
+                                                  //               .toIso8601String()),
+                                                  //           style: skranjiRegular(
+                                                  //               color: data.isSelected!
+                                                  //                           .value ==
+                                                  //                       true
+                                                  //                   ? DynamicColors
+                                                  //                       .whiteColor
+                                                  //                   : DynamicColors
+                                                  //                       .textColorGrey,
+                                                  //               fontSize: 9)),
+                                                  //     ],
+                                                  //   ),
+                                                  // ),
                                                 ],
                                               ),
                                             ),

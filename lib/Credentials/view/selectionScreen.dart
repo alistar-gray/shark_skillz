@@ -47,7 +47,25 @@ class SelectionScreen extends StatelessWidget {
                     skranjiBold(color: DynamicColors.buttonColor, fontSize: 15),
               ),
               SizedBox(
-                height: 20,
+                height: 10,
+              ),
+              CustomButton(
+                text: "Login",
+                isLong: true,
+                onTap: () {
+                  Get.toNamed(Routes.loginScreen);
+                },
+                color: DynamicColors.buttonLightColor,
+                buttonPrimaryColor: DynamicColors.buttonColor,
+                buttonSecondaryColor: DynamicColors.buttonColor,
+                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 40),
+                borderColor: Colors.transparent,
+                borderRadius: BorderRadius.circular(10),
+                style:
+                    skranjiBold(color: DynamicColors.buttonColor, fontSize: 15),
+              ),
+              SizedBox(
+                height: 10,
               ),
               CustomButton(
                 text: "Guest User",

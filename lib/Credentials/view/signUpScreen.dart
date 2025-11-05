@@ -597,7 +597,7 @@ class SignUpScreen extends StatelessWidget {
                       ),
                     ),
                     SizedBox(
-                      height: 20,
+                      height: 50,
                     ),
                   ],
                 ),

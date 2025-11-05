@@ -15,6 +15,7 @@ import 'package:sharkSkills/Routes/app_pages.dart';
 import 'package:sharkSkills/dashboard/data/dashboardController.dart';
 import 'package:sharkSkills/dashboard/model/badgesModel.dart';
 import 'package:sharkSkills/dashboard/model/oceansModel.dart';
+import 'package:sharkSkills/dashboard/view/dashboard.dart';
 import 'package:sharkSkills/intro/iconsModel.dart';
 import 'package:sharkSkills/singletonUser.dart';
 
@@ -33,13 +34,13 @@ class _ProfileState extends State<Profile> {
 
   @override
   void initState() {
-    makeStateChange();
+    // makeStateChange();
     super.initState();
   }
 
   Future<void> makeStateChange() async {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await Future.delayed(Duration(seconds: 2));
+      await Future.delayed(Duration(seconds: 3));
       setState(() {});
     });
   }
@@ -262,299 +263,310 @@ class _ProfileState extends State<Profile> {
         ),
       ),
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            children: [
-              SizedBox(
-                height: 20,
-              ),
-              Row(
-                children: [
-                  Text(
-                    "Achievement",
-                    style: skranjiRegular(fontSize: 16),
-                  ),
-                  // Spacer(),
-                  // Text(
-                  //   "View all",
-                  //   style: skranjiRegular(fontSize: 14),
-                  // ),
-                ],
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              if (controller.userDetails != null)
-                SizedBox(
-                  width: Utils.width(context),
-                  height: Utils.height(context) / 4.5,
-                  child: Row(
+        child: GetBuilder<DashboardController>(builder: (controller) {
+          return controller.userDetails == null
+              ? SizedBox.shrink()
+              : Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
                     children: [
-                      Expanded(
-                          child: streakWidget(
-                              context,
-                              "assets/achievement/ach2.svg",
-                              controller.userDetails!.totalCoins.toString(),
-                              "Coins")),
-                      Expanded(
-                          child: streakWidget(
-                              context,
-                              "assets/achievement/fireAch.svg",
-                              controller.userDetails!.dailyStreakCount
-                                  .toString(),
-                              "Daily Streak")),
-                    ],
-                  ),
-                ),
-              SizedBox(
-                height: 20,
-              ),
-              Row(
-                children: [
-                  Text(
-                    "Badges",
-                    style: skranjiRegular(fontSize: 16),
-                  ),
-                  Spacer(),
-                  GestureDetector(
-                    behavior: HitTestBehavior.translucent,
-                    onTap: () {
-                      Get.toNamed(Routes.userBadges);
-                    },
-                    child: Text(
-                      "View all",
-                      style: skranjiRegular(fontSize: 14),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              SizedBox(
-                width: Utils.width(context),
-                height: Utils.height(context) / 4.5,
-                child: controller.badgesModel == null
-                    ? SizedBox.shrink()
-                    : NotificationListener<ScrollNotification>(
-                        onNotification: (scroll) {
-                          if (scroll.metrics.pixels ==
-                              scroll.metrics.maxScrollExtent) {
-                            print("max");
-                            if (controller.wait == false) {
-                              controller.wait = true;
-                              if (controller.badgesModel!.data!.nextPageUrl !=
-                                  null) {
-                                controller.getBadges(
-                                    fullUrl: controller
-                                        .badgesModel!.data!.nextPageUrl);
-                                return true;
-                              } else {
-                                print("next Url Null");
-                              }
-                            }
-                            return false;
-                          } else {
-                            print("min");
-                          }
-                          return false;
-                        },
-                        child: ListView.builder(
-                            shrinkWrap: true,
-                            padding: EdgeInsets.zero,
-                            scrollDirection: Axis.horizontal,
-                            itemCount:
-                                controller.badgesModel!.data!.data!.length,
-                            itemBuilder: (context, index) {
-                              log("badges length :: ${controller.badgesModel!.data!.data!.length}");
-                              BadgesData data =
-                                  controller.badgesModel!.data!.data![index];
-                              return Padding(
-                                padding: const EdgeInsets.only(right: 10),
-                                child: CustomContainer(
-                                  onTap: () {
-                                    if (data.userBadge == null) {
-                                      Get.toNamed(Routes.achievementProgress,
-                                          arguments: {
-                                            "id": data.id!,
-                                          });
+                      SizedBox(
+                        height: 20,
+                      ),
+                      Container(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          "Achievement",
+                          style: skranjiRegular(fontSize: 16),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10,
+                      ),
+                      if (controller.userDetails != null)
+                        SizedBox(
+                          width: Utils.width(context),
+                          height: Utils.height(context) / 4.5,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                  child: streakWidget(
+                                      context,
+                                      "assets/achievement/ach2.svg",
+                                      controller.userDetails!.totalCoins
+                                          .toString(),
+                                      "Coins")),
+                              Expanded(
+                                  child: streakWidget(
+                                      context,
+                                      "assets/achievement/fireAch.svg",
+                                      controller.userDetails!.dailyStreakCount
+                                          .toString(),
+                                      "Daily Streak")),
+                            ],
+                          ),
+                        ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            "Badges",
+                            style: skranjiRegular(fontSize: 16),
+                          ),
+                          Spacer(),
+                          GestureDetector(
+                            behavior: HitTestBehavior.translucent,
+                            onTap: () {
+                              Get.toNamed(Routes.userBadges);
+                            },
+                            child: Text(
+                              "View all",
+                              style: skranjiRegular(fontSize: 14),
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      SizedBox(
+                        width: Utils.width(context),
+                        height: Utils.height(context) / 4.5,
+                        child: controller.badgesModel == null
+                            ? SizedBox.shrink()
+                            : NotificationListener<ScrollNotification>(
+                                onNotification: (scroll) {
+                                  if (scroll.metrics.pixels ==
+                                      scroll.metrics.maxScrollExtent) {
+                                    print("max");
+                                    if (controller.wait == false) {
+                                      controller.wait = true;
+                                      if (controller
+                                              .badgesModel!.data!.nextPageUrl !=
+                                          null) {
+                                        controller.getBadges(
+                                            fullUrl: controller.badgesModel!
+                                                .data!.nextPageUrl);
+                                        return true;
+                                      } else {
+                                        print("next Url Null");
+                                      }
                                     }
-                                  },
-                                  width: Utils.width(context) / 2.5,
-                                  color: data.userBadge == null
-                                      ? Colors.grey
-                                      : Colors.white,
+                                    return false;
+                                  } else {
+                                    print("min");
+                                  }
+                                  return false;
+                                },
+                                child: ListView.builder(
+                                    shrinkWrap: true,
+                                    padding: EdgeInsets.zero,
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: controller
+                                        .badgesModel!.data!.data!.length,
+                                    itemBuilder: (context, index) {
+                                      BadgesData data = controller
+                                          .badgesModel!.data!.data![index];
+                                      return Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 10),
+                                        child: CustomContainer(
+                                          onTap: () {
+                                            if (data.userBadge == null) {
+                                              Get.toNamed(
+                                                  Routes.achievementProgress,
+                                                  arguments: {
+                                                    "id": data.id!,
+                                                  });
+                                            }
+                                          },
+                                          width: Utils.width(context) / 2.5,
+                                          color: data.userBadge == null
+                                              ? Colors.grey
+                                              : Colors.white,
+                                          buttonSecondaryColor:
+                                              DynamicColors.buttonColor,
+                                          buttonPrimaryColor:
+                                              DynamicColors.buttonColor,
+                                          child: Column(
+                                            children: [
+                                              SizedBox(
+                                                height: 20,
+                                              ),
+                                              data.userBadge == null
+                                                  ? CachedNetworkImage(
+                                                      imageUrl:
+                                                          data.avatarLock!,
+                                                      height: 70,
+                                                    )
+                                                  : CachedNetworkImage(
+                                                      imageUrl: data.avatar!,
+                                                      height: 50,
+                                                    ),
+                                              SizedBox(
+                                                height: 10,
+                                              ),
+                                              Spacer(),
+                                              Center(
+                                                child: Text(
+                                                  data.goalName!,
+                                                  textAlign: TextAlign.center,
+                                                  style: skranjiRegular(
+                                                      fontSize: 13,
+                                                      color: Colors.black),
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                height: 10,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    }),
+                              ),
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            "Progress",
+                            style: skranjiRegular(fontSize: 16),
+                          ),
+                          Spacer(),
+                          GestureDetector(
+                            onTap: () {
+                              Get.toNamed(Routes.allOceans);
+                            },
+                            child: Text(
+                              "View all",
+                              style: skranjiRegular(fontSize: 14),
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      if (controller.oceansModel != null)
+                        ListView.builder(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemCount: controller.oceansModel!.data!.length > 3
+                                ? 3
+                                : controller.oceansModel!.data!.length,
+                            itemBuilder: (context, index) {
+                              OceansData data =
+                                  controller.oceansModel!.data![index];
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 10),
+                                child: CustomContainer(
+                                  color: DynamicColors.whiteColor,
+                                  buttonPrimaryColor: DynamicColors.buttonColor,
                                   buttonSecondaryColor:
                                       DynamicColors.buttonColor,
-                                  buttonPrimaryColor: DynamicColors.buttonColor,
-                                  child: Column(
-                                    children: [
-                                      SizedBox(
-                                        height: 20,
-                                      ),
-                                      data.userBadge == null
-                                          ? CachedNetworkImage(
-                                              imageUrl: data.avatarLock!,
-                                              height: 70,
-                                            )
-                                          : CachedNetworkImage(
-                                              imageUrl: data.avatar!,
-                                              height: 50,
-                                            ),
-                                      SizedBox(
-                                        height: 10,
-                                      ),
-                                      Spacer(),
-                                      Center(
-                                        child: Text(
-                                          data.goalName!,
-                                          textAlign: TextAlign.center,
-                                          style: skranjiRegular(
-                                              fontSize: 13,
-                                              color: Colors.black),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 10),
+                                    child: Row(
+                                      children: [
+                                        CachedNetworkImage(
+                                          imageUrl: data.image!,
+                                          height: 50,
                                         ),
-                                      ),
-                                      SizedBox(
-                                        height: 10,
-                                      ),
-                                    ],
+                                        SizedBox(
+                                          width: 10,
+                                        ),
+                                        SizedBox(
+                                          width: Utils.width(context) / 1.56,
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                data.name!,
+                                                style: skranjiRegular(
+                                                    color: DynamicColors.black,
+                                                    fontSize: 14),
+                                              ),
+                                              Row(
+                                                children: [
+                                                  Flexible(
+                                                    flex: 3,
+                                                    child: ClipRRect(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              30),
+                                                      child:
+                                                          LinearProgressIndicator(
+                                                        color: DynamicColors
+                                                            .buttonColor,
+                                                        backgroundColor:
+                                                            Colors.grey,
+                                                        minHeight: 8,
+                                                        value: double.parse(
+                                                            data.percentage!),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  SizedBox(
+                                                    width: 5,
+                                                  ),
+                                                  Flexible(
+                                                    flex: 3,
+                                                    child: Text(
+                                                      "${data.percentage} % complete",
+                                                      style: skranjiRegular(
+                                                          color: DynamicColors
+                                                              .black,
+                                                          fontSize: 9),
+                                                    ),
+                                                  ),
+                                                  SizedBox(
+                                                    width: 5,
+                                                  ),
+                                                  // Flexible(
+                                                  //   flex: 2,
+                                                  //   child: Row(
+                                                  //     children: [
+                                                  //       Icon(
+                                                  //         Icons
+                                                  //             .watch_later_outlined,
+                                                  //         color: DynamicColors
+                                                  //             .buttonColor,
+                                                  //         size: 15,
+                                                  //       ),
+                                                  //       Text(
+                                                  //           getTimeMethod(data
+                                                  //               .createdAt!
+                                                  //               .toIso8601String()),
+                                                  //           style: skranjiRegular(
+                                                  //               color:
+                                                  //                   DynamicColors
+                                                  //                       .black,
+                                                  //               fontSize: 9)),
+                                                  //     ],
+                                                  //   ),
+                                                  // ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               );
                             }),
-                      ),
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              Row(
-                children: [
-                  Text(
-                    "Progress",
-                    style: skranjiRegular(fontSize: 16),
+                    ],
                   ),
-                  Spacer(),
-                  GestureDetector(
-                    onTap: () {
-                      Get.toNamed(Routes.allOceans);
-                    },
-                    child: Text(
-                      "View all",
-                      style: skranjiRegular(fontSize: 14),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              if (controller.oceansModel != null)
-                ListView.builder(
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    itemCount: controller.oceansModel!.data!.length > 3
-                        ? 3
-                        : controller.oceansModel!.data!.length,
-                    itemBuilder: (context, index) {
-                      OceansData data = controller.oceansModel!.data![index];
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: CustomContainer(
-                          color: DynamicColors.whiteColor,
-                          buttonPrimaryColor: DynamicColors.buttonColor,
-                          buttonSecondaryColor: DynamicColors.buttonColor,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 10),
-                            child: Row(
-                              children: [
-                                CachedNetworkImage(
-                                  imageUrl: data.image!,
-                                  height: 50,
-                                ),
-                                SizedBox(
-                                  width: 10,
-                                ),
-                                SizedBox(
-                                  width: Utils.width(context) / 1.56,
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        data.name!,
-                                        style: skranjiRegular(
-                                            color: DynamicColors.black,
-                                            fontSize: 14),
-                                      ),
-                                      Row(
-                                        children: [
-                                          Flexible(
-                                            flex: 3,
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(30),
-                                              child: LinearProgressIndicator(
-                                                color:
-                                                    DynamicColors.buttonColor,
-                                                backgroundColor: Colors.grey,
-                                                minHeight: 8,
-                                                value: double.parse(
-                                                    data.percentage!),
-                                              ),
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 5,
-                                          ),
-                                          Flexible(
-                                            flex: 3,
-                                            child: Text(
-                                              "${data.percentage} % complete",
-                                              style: skranjiRegular(
-                                                  color: DynamicColors.black,
-                                                  fontSize: 9),
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 5,
-                                          ),
-                                          Flexible(
-                                            flex: 2,
-                                            child: Row(
-                                              children: [
-                                                Icon(
-                                                  Icons.watch_later_outlined,
-                                                  color:
-                                                      DynamicColors.buttonColor,
-                                                  size: 15,
-                                                ),
-                                                Text(
-                                                    getTimeMethod(data
-                                                        .createdAt!
-                                                        .toIso8601String()),
-                                                    style: skranjiRegular(
-                                                        color:
-                                                            DynamicColors.black,
-                                                        fontSize: 9)),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
-            ],
-          ),
-        ),
+                );
+        }),
       ),
     );
   }

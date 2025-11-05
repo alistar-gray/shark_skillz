@@ -430,74 +430,6 @@ void animationsAlert(
     stageId: stageId,
   );
 
-  // if (fromStage) {
-  //   if (id >= 1 && id <= 3) {
-  //     if (isCorrect) {
-  //       gifPath = "assets/gifs/rotation1.gif";
-  //     } else {
-  //       gifPath = "assets/gifs/rotation2.gif";
-  //     }
-  //   } else if (id >= 4 && id <= 5) {
-  //     if (isCorrect) {
-  //       gifPath = "assets/gifs/rotation3.gif";
-  //     } else {
-  //       gifPath = "assets/gifs/rotation4.gif";
-  //     }
-  //   } else if (id >= 6 && id <= 8) {
-  //     if (isCorrect) {
-  //       gifPath = "assets/gifs/rotation5.gif";
-  //     } else {
-  //       gifPath = "assets/gifs/rotation6.gif";
-  //     }
-  //   } else if (id >= 9 && id <= 10) {
-  //     if (isCorrect) {
-  //       gifPath = "assets/gifs/rotation7.gif";
-  //     } else {
-  //       gifPath = "assets/gifs/rotation8.gif";
-  //     }
-  //   } else if (id >= 11 && id <= 13) {
-  //     if (isCorrect) {
-  //       gifPath = "assets/gifs/rotation9.gif";
-  //     } else {
-  //       gifPath = "assets/gifs/rotation10.gif";
-  //     }
-  //   } else if (id >= 14 && id <= 15) {
-  //     if (isCorrect) {
-  //       gifPath = "assets/gifs/rotation11.gif";
-  //     } else {
-  //       gifPath = "assets/gifs/rotation12.gif";
-  //     }
-  //   } else {
-  //     gifPath = "assets/gifs/rotation.gif";
-  //   }
-  // } else if (fromQuest) {
-  //   if (isEasy) {
-  //     if (isCorrect) {
-  //       gifPath = "assets/gifs/rotation13.gif";
-  //     } else {
-  //       gifPath = "assets/gifs/rotation14.gif";
-  //     }
-  //   } else if (isMedium) {
-  //     if (isCorrect) {
-  //       gifPath = "assets/gifs/rotation15.gif";
-  //     } else {
-  //       gifPath = "assets/gifs/rotation16.gif";
-  //     }
-  //   } else if (isHard) {
-  //     if (isCorrect) {
-  //       gifPath = "assets/gifs/rotation17.gif";
-  //     } else {
-  //       gifPath = "assets/gifs/rotation18.gif";
-  //     }
-  //   } else {
-  //     gifPath = "assets/gifs/rotation.gif";
-  //   }
-  // } else if (fromChallenge) {
-  //   gifPath = "assets/gifs/rotation19.gif";
-  // } else {
-  //   gifPath = "assets/gifs/rotation.gif";
-  // }
-
   showDialog(
     barrierDismissible: false,
     context: context,
@@ -507,26 +439,6 @@ void animationsAlert(
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // !isCorrect
-            //     ?
-            // GestureDetector(
-            //   onTap: () {
-            //     Get.back();
-            //   },
-            //   child: Container(
-            //     alignment: Alignment.centerRight,
-            //     child: CircleAvatar(
-            //       backgroundColor: DynamicColors.whiteColor,
-            //       radius: 10,
-            //       child: Icon(
-            //         Icons.close,
-            //         color: DynamicColors.black,
-            //         size: 18,
-            //       ),
-            //     ),
-            //   ),
-            // ),
-            // : SizedBox(),
             fromChallenge
                 ? Text(
                     "Time up!",
@@ -566,25 +478,6 @@ void animationsAlert(
                   ),
             Image.asset(gifPath!),
             SizedBox(height: 20),
-            // SizedBox(
-            //   width: Utils.width(context),
-            //   child: ElevatedButton(
-            //     style: ElevatedButton.styleFrom(
-            //       shape: RoundedRectangleBorder(
-            //         borderRadius: BorderRadius.all(Radius.circular(10)),
-            //       ),
-            //       backgroundColor: DynamicColors.buttonSecondaryColor,
-            //     ),
-            //     onPressed: () {
-            //       onPressed?.call();
-            //     },
-            //     child: Text(
-            //       "Continue",
-            //       style:
-            //           TextStyle(color: DynamicColors.whiteColor, fontSize: 20),
-            //     ),
-            //   ),
-            // ),
           ],
         ),
       );
@@ -649,11 +542,13 @@ const String dashboardString =
     "Dive deep into the ocean of knowledge with skillz that will transform you into a real-world shark! From mastering business and finance to navigating the seas of crypto and AI, our app equips you with the tools to succeed. Ready to become the next Elon Musk? Your journey starts here!";
 
 const String challengeStringTitle =
-    "The Challenge section is where you can test your skills against other users!";
+    "Time to compete against other users! How many questions can you answer correctly in 2 minutes. Lets Go!";
+// "The Challenge section is where you can test your skills against other users!";
 const String challengeStringDescription =
     "Enter a challenge anytime for just 10 coins. Each challenge consists of 2 minutes of multiple-choice questions. How many questions can you get correct in two minutes? Post your scores on the leaderboard and see how you stack up against others. Are you ready to take on the challenge?";
 const String questStringTitle =
-    "The Quest section is where you embark on exciting adventures!";
+    "A chance to showcase your acquired expertise in tiered Quests. Pass one quest to unlock the next one. Lets Go!";
+// "The Quest section is where you embark on exciting adventures!";
 const String questStringDescription =
     "A quest comprises of 10 multiple choice questions. Get more than 8 questions correct and you unlock the next level and gain a 20 coin reward. Each ocean has three quests: easy, medium, and hard. Start with the easy quest, and once you pass, unlock the medium quest. Successfully complete the medium quest to unlock the hard quest. Finish all three quests in an ocean to earn a badge as a reward for your achievements!";
 const String walletStringTitle = "Wallet section";

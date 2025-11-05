@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg_provider/flutter_svg_provider.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Network/API.dart';
+import 'package:sharkSkills/Components/socketClass.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Credentials/controller/credentialController.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
@@ -40,6 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
           } else if (details.isTopic == 0) {
             Get.offAllNamed(Routes.welcome);
           } else {
+            // SocketClass.singleton.connectSocket();
             Get.offAllNamed(Routes.dashboard);
           }
         }

@@ -242,7 +242,7 @@ class Leaderboard extends StatelessWidget {
                                             child: SingleChildScrollView(
                                               scrollDirection: Axis.vertical,
                                               child: HtmlWidget(
-                                                data.description!,
+                                                data.description!, //need to change here
                                                 textStyle: skranjiRegular(
                                                     fontSize: 14),
                                               ),

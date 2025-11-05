@@ -1,3 +1,4 @@
+import 'package:bot_toast/bot_toast.dart';
 import 'package:get/get.dart' as getx;
 import 'package:dio/dio.dart';
 import 'package:get/get_core/get_core.dart';
@@ -276,6 +277,7 @@ class DashboardData {
   }
 
   Future<Response> coinsDetect(int oceanId, int stageId) async {
+    print("in coinsDetect :: 2");
     final response = await Api.singleton.post(
       {
         "ocean_id": oceanId,
@@ -357,9 +359,16 @@ class DashboardData {
     }
   }
 
-  Future<CompleteQuizModel> isCompleteMiniQuiz(
+  Future<CompleteQuizModel?> isCompleteMiniQuiz(
       int stageId, int oceanId, int miniQuizId,
       {int? time}) async {
+    print("is complete mini quiz :: ${{
+      "ocean_id": oceanId,
+      "stage_id": stageId,
+      "mini_quiz_id": miniQuizId,
+      if (time != 0) "time": time,
+    }}");
+
     final response = await Api.singleton.post(
       {
         "ocean_id": oceanId,
@@ -369,10 +378,26 @@ class DashboardData {
       },
       'is-complete-mini-quiz',
     );
-    if (response.statusCode == 200) {
-      return CompleteQuizModel.fromJson(response.data);
-    } else {
-      throw Exception(response.statusMessage);
+
+    print("isCompleteMiniQuiz statusCode :: ${response.statusCode}");
+    print("isCompleteMiniQuiz response ::${response}");
+
+    // if (response.statusCode == 200) {
+    //   return CompleteQuizModel.fromJson(response.data);
+    // } else {
+    //   print("in isCompleteMiniQuiz exception");
+    //   throw Exception(response.statusMessage);
+    // }
+
+    try {
+      if (response.statusCode == 200) {
+        return CompleteQuizModel.fromJson(response.data);
+      } else {
+        BotToast.showText(text: response["message"]);
+      }
+    } catch (e) {
+      print("in isCompleteMiniQuiz exception :: ${e.toString()}");
+      return null;
     }
   }
 
@@ -397,6 +422,7 @@ class DashboardData {
 
   Future<Response> addQuestionAnswerMiniQuiz(int oceanId, int answerId,
       int questionId, int miniQuizId, int stageId) async {
+    print("hit add-question-answers-mini-quiz");
     final response = await Api.singleton.post(
       {
         "ocean_id": oceanId,

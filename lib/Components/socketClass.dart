@@ -19,12 +19,20 @@ class SocketClass {
   SocketClass._internal();
 
   connectSocket() {
-    mainSocket = io.io(
-        socketUrl,
-        OptionBuilder()
-            .setTransports(['websocket', 'polling']).setAuth({}).build());
+    print('in connect socket');
+    // mainSocket = io.io(
+    //     socketUrl,
+    //     OptionBuilder()
+    //         .setTransports(['websocket', 'polling']).setAuth({}).build());
+
+    mainSocket = io.io(socketUrl,
+        OptionBuilder().setTransports(['websocket']).setAuth({}).build());
 
     mainSocket!.connect();
+
+    mainSocket!.onError((e) {
+      print('socket connect error :: ${e.toString()}');
+    });
 
     mainSocket!.onConnect((_) {
       print('socket is connect');
@@ -35,16 +43,19 @@ class SocketClass {
   }
 
   RxInt unseenNotificationsCount = 0.obs;
+
   showBadge() async {
-    mainSocket!.off('popup-badge-${Api().sp.read("id")}', (data) {});
+    print("user id is :: ${Api().sp.read("id")}");
+    // mainSocket!.off('popup-badge-${Api().sp.read("id")}', (data) {});
     mainSocket!.on('popup-badge-${Api().sp.read("id")}', (data) async {
-      print("in socket .on chal chal rha hai.");
+      print("in socket :: on chal chal rha hai.");
       final badge = BadgesData.fromJson(data["badge"]);
       await Get.dialog(
         BadgePopup(
           title: badge.goalName!,
           img: badge.avatar!,
         ),
+
         barrierColor: Colors.transparent, // Avoid black screen
         barrierDismissible: false, // Prevent outside touch dismiss
         transitionDuration:

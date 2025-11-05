@@ -80,6 +80,9 @@ class _QuestQuizState extends State<QuestQuiz> {
     // startTimer();
   }
 
+  bool isSubmitted = false;
+  int qsNumber = 0;
+
   void startTimer(int initialMinutes, BuildContext context) {
     minutes.value = initialMinutes;
     seconds.value = 0;
@@ -238,12 +241,7 @@ class _QuestQuizState extends State<QuestQuiz> {
           )),
           child: Scaffold(
             backgroundColor: Colors.transparent,
-            body: GetBuilder<DashboardController>(
-                //     initState: (a) {
-                //   controller.coinsDetect(controller.stagesModel!.data![0].stageId!,
-                //       controller.stagesModel!.data![0].oceanId!);
-                // },
-                builder: (controller) {
+            body: GetBuilder<DashboardController>(builder: (controller) {
               if (controller.questionsModel == null) {
                 return Center(
                   child: LoaderClass(),
@@ -531,7 +529,7 @@ class _QuestQuizState extends State<QuestQuiz> {
                                       QuestionAnswerList(
                                           questions: questions,
                                           lessonId: questId,
-                                          isSubmitted: false,
+                                          isSubmitted: isSubmitted,
                                           onTap: (oId, aId, qId, lId, isCor) {
                                             answerId = aId;
                                             questionId = qId;
@@ -546,7 +544,14 @@ class _QuestQuizState extends State<QuestQuiz> {
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 10, horizontal: 20),
                                   child: CustomContainer(
-                                    onTap: () {
+                                    onTap: () async {
+                                      if (answerId == null) {
+                                        BotToast.showText(
+                                            text: "Please select any answer");
+                                        return;
+                                      }
+
+                                      print("type :: $type");
                                       if (type == "challenge") {
                                         if (pageIndex.value >=
                                             controller.questionsModel!
@@ -619,99 +624,187 @@ class _QuestQuizState extends State<QuestQuiz> {
                                         }
                                         audioService.stop();
                                       } else {
-                                        animationsAlert(
-                                            answerId: answerId,
-                                            context: context,
-                                            isCorrect:
-                                                isCorrect == 1 ? true : false,
-                                            level: level,
-                                            fromQuest: true,
-                                            onPressed: () {
-                                              if (pageIndex.value >=
-                                                  controller.questionsModel!
-                                                          .questions!.length -
-                                                      1) {
-                                                // _timer?.cancel();
-                                                if (type == "challenge") {
-                                                  timer!.cancel();
-                                                }
-                                                // int timeText = count;
+                                        if (isSubmitted) {
+                                          print("in isSubmitted");
 
-                                                if (index >=
-                                                    controller.questionsModel!
-                                                            .questions!.length -
-                                                        1) {
-                                                  controller
-                                                      .questAddQuestionAnswer(
-                                                          oceanId,
-                                                          answerId!,
-                                                          questionId!,
-                                                          type,
-                                                          questId);
-                                                  answerId = null;
-                                                  questionId = null;
-                                                  int totalSeconds =
-                                                      stopTimer();
-                                                  audioService.stop();
-                                                  Get.offNamed(
-                                                      Routes.completeQuest,
-                                                      arguments: {
-                                                        "id": questId,
-                                                        "oceanId": oceanId,
-                                                        "timeText":
-                                                            totalSeconds,
-                                                        "type": type,
-                                                      });
-                                                } else {
-                                                  controller.pageController
-                                                      .nextPage(
-                                                          duration: Duration(
-                                                              milliseconds: 10),
-                                                          curve: Curves.linear);
-                                                  controller
-                                                      .questAddQuestionAnswer(
-                                                          oceanId,
-                                                          answerId!,
-                                                          questionId!,
-                                                          type,
-                                                          questId);
-                                                  answerId = null;
-                                                  questionId = null;
-                                                  controller.indexed.value = 0;
-                                                  audioService.stop();
-
-                                                  ///Todo
-                                                }
-                                              } else {
-                                                if (answerId != null) {
-                                                  controller
-                                                      .questAddQuestionAnswer(
-                                                          oceanId,
-                                                          answerId!,
-                                                          questionId!,
-                                                          type,
-                                                          questId);
-
-                                                  answerId = null;
-                                                  questionId = null;
-                                                  lessonId = null;
-                                                  carouselIndex =
-                                                      carouselIndex + 1;
-                                                  controller.nextQuestion();
-                                                  audioService.stop();
-                                                  Get.back();
-
-                                                  carouselController.nextPage();
-                                                } else {
-                                                  Get.back();
-                                                  audioService.stop();
-                                                  BotToast.showText(
-                                                      text:
-                                                          "Please select any answer");
-                                                }
-                                              }
+                                          if (pageIndex.value >=
+                                              controller.questionsModel!
+                                                      .questions!.length -
+                                                  1) {
+                                            if (index >=
+                                                controller.questionsModel!
+                                                        .questions!.length -
+                                                    1) {
+                                              controller.questAddQuestionAnswer(
+                                                  oceanId,
+                                                  answerId!,
+                                                  questionId!,
+                                                  type,
+                                                  questId);
+                                              answerId = null;
+                                              questionId = null;
+                                              int totalSeconds = stopTimer();
                                               audioService.stop();
-                                            });
+                                              Get.offNamed(Routes.completeQuest,
+                                                  arguments: {
+                                                    "id": questId,
+                                                    "oceanId": oceanId,
+                                                    "timeText": totalSeconds,
+                                                    "type": type,
+                                                  });
+                                            } else {
+                                              controller.pageController
+                                                  .nextPage(
+                                                      duration: Duration(
+                                                          milliseconds: 10),
+                                                      curve: Curves.linear);
+                                              controller.questAddQuestionAnswer(
+                                                  oceanId,
+                                                  answerId!,
+                                                  questionId!,
+                                                  type,
+                                                  questId);
+                                              answerId = null;
+                                              questionId = null;
+                                              controller.indexed.value = 0;
+                                              audioService.stop();
+
+                                              ///Todo
+                                            }
+                                          } else {
+                                            if (answerId != null) {
+                                              print("in iff");
+                                              controller.questAddQuestionAnswer(
+                                                  oceanId,
+                                                  answerId!,
+                                                  questionId!,
+                                                  type,
+                                                  questId);
+
+                                              answerId = null;
+                                              questionId = null;
+                                              lessonId = null;
+                                              carouselIndex = carouselIndex + 1;
+                                              controller.nextQuestion();
+                                              audioService.stop();
+                                              // Get.back();
+
+                                              carouselController.nextPage();
+                                            } else {
+                                              print("in elsee");
+                                              Get.back();
+                                              audioService.stop();
+                                              BotToast.showText(
+                                                  text:
+                                                      "Please select any answer");
+                                            }
+                                          }
+                                          audioService.stop();
+                                          isSubmitted = false;
+                                          setState(() {});
+                                        } else {
+                                          isSubmitted = true;
+                                          setState(() {});
+                                          animationsAlert(
+                                              answerId: answerId,
+                                              context: context,
+                                              isCorrect:
+                                                  isCorrect == 1 ? true : false,
+                                              level: level,
+                                              fromQuest: true,
+                                              onPressed: () {}
+                                              // onPressed: () {
+                                              //   if (pageIndex.value >=
+                                              //       controller.questionsModel!
+                                              //               .questions!.length -
+                                              //           1) {
+                                              //     // _timer?.cancel();
+                                              //     if (type == "challenge") {
+                                              //       timer!.cancel();
+                                              //     }
+                                              //     // int timeText = count;
+
+                                              //     if (index >=
+                                              //         controller.questionsModel!
+                                              //                 .questions!.length -
+                                              //             1) {
+                                              //       controller
+                                              //           .questAddQuestionAnswer(
+                                              //               oceanId,
+                                              //               answerId!,
+                                              //               questionId!,
+                                              //               type,
+                                              //               questId);
+                                              //       answerId = null;
+                                              //       questionId = null;
+                                              //       int totalSeconds =
+                                              //           stopTimer();
+                                              //       audioService.stop();
+                                              //       Get.offNamed(
+                                              //           Routes.completeQuest,
+                                              //           arguments: {
+                                              //             "id": questId,
+                                              //             "oceanId": oceanId,
+                                              //             "timeText":
+                                              //                 totalSeconds,
+                                              //             "type": type,
+                                              //           });
+                                              //     } else {
+                                              //       controller.pageController
+                                              //           .nextPage(
+                                              //               duration: Duration(
+                                              //                   milliseconds: 10),
+                                              //               curve: Curves.linear);
+                                              //       controller
+                                              //           .questAddQuestionAnswer(
+                                              //               oceanId,
+                                              //               answerId!,
+                                              //               questionId!,
+                                              //               type,
+                                              //               questId);
+                                              //       answerId = null;
+                                              //       questionId = null;
+                                              //       controller.indexed.value = 0;
+                                              //       audioService.stop();
+
+                                              //       ///Todo
+                                              //     }
+                                              //   } else {
+                                              //     if (answerId != null) {
+                                              //       controller
+                                              //           .questAddQuestionAnswer(
+                                              //               oceanId,
+                                              //               answerId!,
+                                              //               questionId!,
+                                              //               type,
+                                              //               questId);
+
+                                              //       answerId = null;
+                                              //       questionId = null;
+                                              //       lessonId = null;
+                                              //       carouselIndex =
+                                              //           carouselIndex + 1;
+                                              //       controller.nextQuestion();
+                                              //       audioService.stop();
+                                              //       Get.back();
+
+                                              //       carouselController.nextPage();
+                                              //     } else {
+                                              //       Get.back();
+                                              //       audioService.stop();
+                                              //       BotToast.showText(
+                                              //           text:
+                                              //               "Please select any answer");
+                                              //     }
+                                              //   }
+                                              //   audioService.stop();
+                                              // }
+                                              );
+
+                                          await Future.delayed(
+                                              Duration(seconds: 2));
+                                          Get.back();
+                                        }
                                       }
                                     },
                                     width: Utils.width(context),
@@ -720,7 +813,11 @@ class _QuestQuizState extends State<QuestQuiz> {
                                           horizontal: 10, vertical: 15),
                                       child: Center(
                                         child: Text(
-                                          "Submit",
+                                          type != "challenge"
+                                              ? isSubmitted
+                                                  ? "Continue"
+                                                  : "Submit"
+                                              : "Submit",
                                           style: skranjiRegular(
                                               fontSize: 16,
                                               color: DynamicColors

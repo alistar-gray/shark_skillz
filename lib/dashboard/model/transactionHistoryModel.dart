@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:sharkSkills/Credentials/model/authModel.dart';
 import 'package:sharkSkills/linkModel.dart';
 
@@ -103,6 +104,7 @@ class TransactionHistoryData {
   int? id;
   int? userId;
   int? packageId;
+  int? badgeId;
   int? amount;
   DateTime? date;
   String? time;
@@ -113,30 +115,34 @@ class TransactionHistoryData {
   DateTime? createdAt;
   DateTime? updatedAt;
   UserDetails? user;
+  BadgesHistoryData? badgesHistoryData;
   // PackagesData? package;
 
-  TransactionHistoryData({
-    this.id,
-    this.userId,
-    this.packageId,
-    this.amount,
-    this.date,
-    this.time,
-    this.coinType,
-    this.transactionType,
-    this.transactionTypeLabel,
-    this.type,
-    this.createdAt,
-    this.updatedAt,
-    this.user,
-    // this.package,
-  });
+  TransactionHistoryData(
+      {this.id,
+      this.userId,
+      this.packageId,
+      this.badgeId,
+      this.amount,
+      this.date,
+      this.time,
+      this.coinType,
+      this.transactionType,
+      this.transactionTypeLabel,
+      this.type,
+      this.createdAt,
+      this.updatedAt,
+      this.user,
+      this.badgesHistoryData
+      // this.package,
+      });
 
   factory TransactionHistoryData.fromJson(Map<String, dynamic> json) =>
       TransactionHistoryData(
         id: json["id"],
         userId: json["user_id"],
         packageId: json["package_id"],
+        badgeId: json["badge_id"],
         amount: json["amount"],
         date: json["date"] == null ? null : DateTime.parse(json["date"]),
         time: json["time"],
@@ -152,12 +158,16 @@ class TransactionHistoryData {
             : DateTime.parse(json["updated_at"]),
         user: json["user"] == null ? null : UserDetails.fromJson(json["user"]),
         // package: json["package"] == null ? null : PackagesData.fromJson(json["package"]),
+        badgesHistoryData: json["badge"] == null
+            ? null
+            : BadgesHistoryData.fromJson(json["badge"]),
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "user_id": userId,
         "package_id": packageId,
+        "badge_id": badgeId,
         "amount": amount,
         "date":
             "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}",
@@ -169,6 +179,112 @@ class TransactionHistoryData {
         "created_at": createdAt?.toIso8601String(),
         "updated_at": updatedAt?.toIso8601String(),
         "user": user?.toJson(),
+        "badge": badgesHistoryData
         // "package": package?.toJson(),
+      };
+}
+
+class BadgesHistoryData {
+  int? id;
+  String? goalName;
+  String? description;
+  String? goalType;
+  dynamic numberOfStages;
+  dynamic numberOfDays;
+  dynamic numberOfQuests;
+  int? numberOfOceans;
+  dynamic numberOfChallenges;
+  dynamic numberOfQuizzes;
+  dynamic requiredSharkcoins;
+  dynamic challengePoints;
+  int? coinsReward;
+  int? sourceId;
+  String? level;
+  String? avatar;
+  String? avatarLock;
+  int? userId;
+  int? isGlobal;
+  int? isChallengeQuest;
+  int? isOceanQuest;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+
+  BadgesHistoryData({
+    this.id,
+    this.goalName,
+    this.description,
+    this.goalType,
+    this.numberOfStages,
+    this.numberOfDays,
+    this.numberOfQuests,
+    this.numberOfOceans,
+    this.numberOfChallenges,
+    this.numberOfQuizzes,
+    this.requiredSharkcoins,
+    this.challengePoints,
+    this.coinsReward,
+    this.sourceId,
+    this.level,
+    this.avatar,
+    this.avatarLock,
+    this.userId,
+    this.isGlobal,
+    this.isChallengeQuest,
+    this.isOceanQuest,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory BadgesHistoryData.fromJson(Map<String, dynamic> json) =>
+      BadgesHistoryData(
+        id: json["id"],
+        goalName: json["goal_name"],
+        description: json["description"],
+        goalType: json["goal_type"],
+        numberOfStages: json["number_of_stages"],
+        numberOfDays: json["number_of_days"],
+        numberOfQuests: json["number_of_quests"],
+        numberOfOceans: json["number_of_oceans"],
+        numberOfChallenges: json["number_of_challenges"],
+        numberOfQuizzes: json["number_of_quizzes"],
+        requiredSharkcoins: json["required_sharkcoins"],
+        challengePoints: json["challenge_points"],
+        coinsReward: json["coins_reward"],
+        sourceId: json["source_id"],
+        level: json["level"],
+        avatar: json["avatar"],
+        avatarLock: json["avatar_lock"],
+        userId: json["user_id"],
+        isGlobal: json["is_global"],
+        isChallengeQuest: json["is_challenge_quest"],
+        isOceanQuest: json["is_ocean_quest"],
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "goal_name": goalName,
+        "description": description,
+        "goal_type": goalType,
+        "number_of_stages": numberOfStages,
+        "number_of_days": numberOfDays,
+        "number_of_quests": numberOfQuests,
+        "number_of_oceans": numberOfOceans,
+        "number_of_challenges": numberOfChallenges,
+        "number_of_quizzes": numberOfQuizzes,
+        "required_sharkcoins": requiredSharkcoins,
+        "challenge_points": challengePoints,
+        "coins_reward": coinsReward,
+        "source_id": sourceId,
+        "level": level,
+        "avatar": avatar,
+        "avatar_lock": avatarLock,
+        "user_id": userId,
+        "is_global": isGlobal,
+        "is_challenge_quest": isChallengeQuest,
+        "is_ocean_quest": isOceanQuest,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
       };
 }

@@ -123,6 +123,7 @@ class _QuizLessonDataState extends State<QuizLessonData>
   //   audioService.play(widget.stage.lessonAudio!);
   //   print(audioService.playerState);
   // }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused) {
@@ -201,7 +202,7 @@ class _QuizLessonDataState extends State<QuizLessonData>
 
   @override
   Widget build(BuildContext context) {
-    print("on quiz question page 1");
+    print("on quiz start page");
 
     return Container(
       height: Utils.height(context),
@@ -233,11 +234,8 @@ class _QuizLessonDataState extends State<QuizLessonData>
                   children: [
                     AppBarLeading(
                       onTap: () {
-                        print("stage id :: ${widget.stage.id}");
                         // controller.pageController.previousPage(
                         //     duration: Duration(seconds: 1), curve: Curves.ease); // will uncomment an update if need to go on previous QA
-                        // Get.offNamedUntil(Routes.dashboard,
-                        //     ModalRoute.withName(Routes.dashboard));
 
                         showAlert();
                       },

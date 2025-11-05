@@ -110,24 +110,24 @@ class AllOceans extends StatelessWidget {
                                     SizedBox(
                                       width: 5,
                                     ),
-                                    Flexible(
-                                      flex: 2,
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.watch_later_outlined,
-                                            color: DynamicColors.buttonColor,
-                                            size: 15,
-                                          ),
-                                          Text(
-                                              getTimeMethod(data.createdAt!
-                                                  .toIso8601String()),
-                                              style: skranjiRegular(
-                                                  color: DynamicColors.black,
-                                                  fontSize: 9)),
-                                        ],
-                                      ),
-                                    ),
+                                    // Flexible(
+                                    //   flex: 2,
+                                    //   child: Row(
+                                    //     children: [
+                                    //       Icon(
+                                    //         Icons.watch_later_outlined,
+                                    //         color: DynamicColors.buttonColor,
+                                    //         size: 15,
+                                    //       ),
+                                    //       Text(
+                                    //           getTimeMethod(data.createdAt!
+                                    //               .toIso8601String()),
+                                    //           style: skranjiRegular(
+                                    //               color: DynamicColors.black,
+                                    //               fontSize: 9)),
+                                    //     ],
+                                    //   ),
+                                    // ),
                                   ],
                                 ),
                               ],

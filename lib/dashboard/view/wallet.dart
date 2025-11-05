@@ -37,6 +37,8 @@ class _WalletState extends State<Wallet> {
 
   String get spendCoins => spend();
 
+  String get earnedCoins => earned();
+
   String balance() {
     if (controller.coinsModel == null) {
       return "";
@@ -58,6 +60,24 @@ class _WalletState extends State<Wallet> {
       return "";
     } else {
       return controller.coinsModel?.data?.totalSpendingCoins.toString() ?? "";
+    }
+  }
+
+  String earned() {
+    if (controller.coinsModel == null) {
+      return "";
+    } else {
+      int _totalEarned = 0;
+      if (controller.coinsModel!.data!.totalUserCoins != null &&
+          controller.coinsModel!.data!.totalSpendingCoins != null &&
+          controller.coinsModel!.data!.totalPurchasedCoins != null) {
+        _totalEarned = (controller.coinsModel!.data!.totalUserCoins! +
+                controller.coinsModel!.data!.totalSpendingCoins!) -
+            controller.coinsModel!.data!.totalPurchasedCoins!;
+        _totalEarned = _totalEarned - 200;
+      } else {}
+
+      return _totalEarned.toString();
     }
   }
 
@@ -208,7 +228,7 @@ class _WalletState extends State<Wallet> {
                             color: DynamicColors.whiteColor,
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
-                                  vertical: 15, horizontal: 10),
+                                  vertical: 10, horizontal: 10),
                               child: ListView.separated(
                                 itemCount: coinsBreakdown.length,
                                 itemBuilder: (BuildContext context, index) {
@@ -216,7 +236,7 @@ class _WalletState extends State<Wallet> {
                                     coinsBreakdown[index],
                                     style: skranjiRegular(
                                         color: DynamicColors.buttonColor,
-                                        fontSize: 16,
+                                        fontSize: 15,
                                         fontWeight: FontWeight.w100),
                                   );
                                 },
@@ -236,13 +256,14 @@ class _WalletState extends State<Wallet> {
                     height: 20,
                   ),
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Total coins spent",
+                              "Earn Coins",
                               style: skranjiRegular(fontSize: 13),
                             ),
                             SizedBox(
@@ -250,18 +271,45 @@ class _WalletState extends State<Wallet> {
                             ),
                             CustomContainer(
                               width: double.infinity,
+                              // height: Utils.height(context) * 0.2,
                               buttonPrimaryColor: DynamicColors.buttonColor,
                               buttonSecondaryColor: DynamicColors.buttonColor,
                               color: DynamicColors.whiteColor,
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(
-                                    vertical: 15, horizontal: 10),
-                                child: Text(
-                                  "$spendCoins coins",
-                                  style: skranjiRegular(
-                                      color: DynamicColors.buttonColor,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w100),
+                                    vertical: 10, horizontal: 10),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "• 200 Coins for creating account",
+                                      style: skranjiRegular(
+                                          color: DynamicColors.buttonColor,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w100),
+                                    ),
+                                    Text(
+                                      "• 20 Coins for passing a mini quiz",
+                                      style: skranjiRegular(
+                                          color: DynamicColors.buttonColor,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w100),
+                                    ),
+                                    Text(
+                                      "• 20 Coins for passing a quest",
+                                      style: skranjiRegular(
+                                          color: DynamicColors.buttonColor,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w100),
+                                    ),
+                                    Text(
+                                      "• Various Coins earned for badges",
+                                      style: skranjiRegular(
+                                          color: DynamicColors.buttonColor,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w100),
+                                    )
+                                  ],
                                 ),
                               ),
                             ),
@@ -276,7 +324,7 @@ class _WalletState extends State<Wallet> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Total coins purchased",
+                              "Spend Coins",
                               style: skranjiRegular(fontSize: 13),
                             ),
                             SizedBox(
@@ -284,18 +332,38 @@ class _WalletState extends State<Wallet> {
                             ),
                             CustomContainer(
                               width: double.infinity,
+                              // height: Utils.height(context) * 0.2,
                               buttonPrimaryColor: DynamicColors.buttonColor,
                               buttonSecondaryColor: DynamicColors.buttonColor,
                               color: DynamicColors.whiteColor,
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(
-                                    vertical: 15, horizontal: 10),
-                                child: Text(
-                                  "$purchaseCoins coins",
-                                  style: skranjiRegular(
-                                      color: DynamicColors.buttonColor,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w100),
+                                    vertical: 10, horizontal: 10),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "• 10 Coins to enter a stage",
+                                      style: skranjiRegular(
+                                          color: DynamicColors.buttonColor,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w100),
+                                    ),
+                                    Text(
+                                      "• 10 Coins to enter a challenge",
+                                      style: skranjiRegular(
+                                          color: DynamicColors.buttonColor,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w100),
+                                    ),
+                                    Text(
+                                      "• 10 Coins to enter a quest",
+                                      style: skranjiRegular(
+                                          color: DynamicColors.buttonColor,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w100),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
@@ -338,9 +406,46 @@ class _WalletState extends State<Wallet> {
                   SizedBox(
                     height: 20,
                   ),
-                  Text(
-                    "Transaction History",
-                    style: skranjiRegular(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        "Transaction History",
+                        style: skranjiRegular(),
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              "Total coins earned",
+                              style: skranjiRegular(fontSize: 13),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            CustomContainer(
+                              width: 100,
+                              buttonPrimaryColor: DynamicColors.buttonColor,
+                              buttonSecondaryColor: DynamicColors.buttonColor,
+                              color: DynamicColors.whiteColor,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 15, horizontal: 10),
+                                child: Text(
+                                  "$earnedCoins coins",
+                                  style: skranjiRegular(
+                                      color: DynamicColors.buttonColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w100),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    ],
                   ),
                   SizedBox(
                     height: 10,
@@ -404,14 +509,13 @@ class _WalletState extends State<Wallet> {
                               ?.data?.length ??
                           0 + (controller.hasMoreItems.value ? 1 : 0),
                       itemBuilder: (context, index) {
-                        print(controller
-                            .transactionHistoryModel.value.data?.data?.length);
+                        // print(controller
+                        //     .transactionHistoryModel.value.data?.data?.length);
                         if (index ==
                             controller.transactionHistoryModel.value.data?.data
                                 ?.length) {
                           return Center(child: CircularProgressIndicator());
                         }
-
                         final TransactionHistoryData? data = controller
                             .transactionHistoryModel.value.data?.data?[index];
                         return TransitionHistoryItemWidget(data!);
@@ -452,8 +556,9 @@ class _WalletState extends State<Wallet> {
 }
 
 class TransitionHistoryItemWidget extends StatelessWidget {
-  TransactionHistoryData data;
   TransitionHistoryItemWidget(this.data, {super.key});
+
+  TransactionHistoryData data;
 
   @override
   Widget build(BuildContext context) {
@@ -470,6 +575,8 @@ class TransitionHistoryItemWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     "Transaction Type",
@@ -479,13 +586,24 @@ class TransitionHistoryItemWidget extends StatelessWidget {
                         fontWeight: FontWeight.w100),
                   ),
                   Spacer(),
-                  Text(
-                    data.transactionTypeLabel?.capitalizeFirst ?? "",
-                    style: skranjiRegular(
-                        color: DynamicColors.buttonColor,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w100),
-                  ),
+                  data.badgeId == 0
+                      ? Text(
+                          data.transactionTypeLabel?.capitalizeFirst ?? "",
+                          style: skranjiRegular(
+                              color: DynamicColors.buttonColor,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w100),
+                        )
+                      : Flexible(
+                          child: Text(
+                            "${data.badgesHistoryData?.goalName} (Badge)",
+                            style: skranjiRegular(
+                                color: DynamicColors.buttonColor,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w100),
+                            textAlign: TextAlign.right,
+                          ),
+                        ),
                 ],
               ),
               SizedBox(

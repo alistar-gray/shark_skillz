@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
@@ -30,20 +31,32 @@ class _CompleteQuestState extends State<CompleteQuest> {
 
   @override
   void initState() {
+    print("in complete quiz init :: $type");
     super.initState();
     if (type == null) {
-      print("in initState - if");
+      runCompleteMiniQuiz();
 
-      controller.isCompleteMiniQuiz(
-          controller.miniQuizModel!.data!.stageId!,
-          controller.miniQuizModel!.data!.oceanId!,
-          controller.miniQuizModel!.data!.id!,
-          time: timeText);
+      // print("run isCompleteMiniQuiz");
+
+      // controller.isCompleteMiniQuiz(
+      //     controller.miniQuizModel!.data!.stageId!,
+      //     controller.miniQuizModel!.data!.oceanId!,
+      //     controller.miniQuizModel!.data!.id!,
+      //     time: timeText);
     } else {
-      print("in initState - else");
-
       getModel();
     }
+  }
+
+  Future<void> runCompleteMiniQuiz() async {
+    // await Future.delayed(Duration(seconds: 2));
+    print("run isCompleteMiniQuiz");
+
+    controller.isCompleteMiniQuiz(
+        controller.miniQuizModel!.data!.stageId!,
+        controller.miniQuizModel!.data!.oceanId!,
+        controller.miniQuizModel!.data!.id!,
+        time: timeText);
   }
 
   getModel() async {
@@ -112,11 +125,12 @@ class _CompleteQuestState extends State<CompleteQuest> {
               if (type == null) {
                 if (controller.oceanCompletedModel == null) {
                   return Center(
-                    child: LoaderClass(),
-                  );
+                      // child: LoaderClass(),
+                      child: SizedBox.shrink());
                 } else if (controller.oceanCompletedModel!.data == null) {
                   return SizedBox.shrink();
                 }
+
                 return buildSingleChildScrollView(controller);
               } else {
                 if (model == null) {
@@ -152,10 +166,7 @@ class _CompleteQuestState extends State<CompleteQuest> {
               height: 10,
             ),
             Text(
-              // double.parse(controller.oceanCompletedModel!.data!.accuracy!) < 80
-              //     ? "Quest Failed"
-              //     :
-              "${controller.miniQuizModel!.data!.name} completed",
+              "${controller.miniQuizModel?.data?.name ?? ""} completed",
               style: josefRegular(fontSize: 16),
             ),
             SizedBox(
@@ -190,7 +201,7 @@ class _CompleteQuestState extends State<CompleteQuest> {
                     ),
                     Spacer(),
                     Text(
-                      "${double.parse(controller.oceanCompletedModel!.data!.accuracy!).toStringAsFixed(2)}%",
+                      "${double.parse(controller.oceanCompletedModel?.data?.accuracy ?? "0").toStringAsFixed(2)}%",
                       style: josefRegular(fontSize: 16),
                     ),
                   ],
@@ -223,7 +234,7 @@ class _CompleteQuestState extends State<CompleteQuest> {
                           ),
                           Spacer(),
                           Text(
-                            controller.oceanCompletedModel!.data!.time ?? "",
+                            controller.oceanCompletedModel?.data?.time ?? "",
                             style: josefRegular(fontSize: 16),
                           ),
                         ],
@@ -247,13 +258,45 @@ class _CompleteQuestState extends State<CompleteQuest> {
                       width: 10,
                     ),
                     Text(
-                      "Coins",
+                      "Spent Coins",
                       style: josefRegular(fontSize: 16),
                     ),
                     Spacer(),
                     Text(
-                      controller.oceanCompletedModel!.data!.spendCoins
-                          .toString(),
+                      controller.oceanCompletedModel?.data?.spendCoins
+                              .toString() ??
+                          "",
+                      style: josefRegular(fontSize: 16),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            CustomContainer(
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                child: Row(
+                  children: [
+                    SvgPicture.asset(
+                      "assets/badge.svg",
+                      height: 30,
+                    ),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      "Reward Coins",
+                      style: josefRegular(fontSize: 16),
+                    ),
+                    Spacer(),
+                    Text(
+                      controller.oceanCompletedModel?.data?.rewardCoins
+                              .toString() ??
+                          "",
                       style: josefRegular(fontSize: 16),
                     ),
                   ],
@@ -337,7 +380,7 @@ class CompleteQuizWidget extends StatelessWidget {
                     ),
                     Spacer(),
                     Text(
-                      "${double.parse(data.accuracy!).toStringAsFixed(2)}%",
+                      "${double.parse(data.accuracy ?? "0").toStringAsFixed(2)}%",
                       style: josefRegular(fontSize: 16),
                     ),
                   ],
@@ -400,7 +443,7 @@ class CompleteQuizWidget extends StatelessWidget {
                     ),
                     Spacer(),
                     Text(
-                      data.challenge!.rewardPrice.toString(),
+                      data.challenge?.rewardPrice.toString() ?? "20",
                       style: josefRegular(fontSize: 16),
                     ),
                   ],

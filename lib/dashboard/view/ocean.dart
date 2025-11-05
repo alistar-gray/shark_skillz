@@ -102,7 +102,6 @@ class _OceanScreenState extends State<OceanScreen>
 
   @override
   Widget build(BuildContext context) {
-    print("ocean state :: ${controller.oceanState}");
     return GetBuilder<DashboardController>(builder: (controller) {
       if (controller.oceansStagesModel == null) {
         return Center(

@@ -502,7 +502,6 @@ class CredentialController extends GetxController {
         }
       } else {
         BotToast.showText(text: 'Facebook login failed: ${result.message}');
-
         return null;
       }
     } catch (e) {

@@ -75,7 +75,8 @@ class _WalkthroughscreenState extends State<Walkthroughscreen> {
                                     height: 10,
                                   ),
                                   Text(
-                                    "Welcome to Ocean",
+                                    // "Welcome to Ocean",
+                                    "A vast sea of knowledge awaits you. Each ocean has 15 stages, if you complete a stage you unlock the next one and earn badges as you go!",
                                     style: skranjiBold(
                                         color: Colors.black, fontSize: 19),
                                   ),

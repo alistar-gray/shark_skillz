@@ -10,6 +10,7 @@ import 'package:rflutter_alert/rflutter_alert.dart';
 import 'package:sharkSkills/Components/Buttons.dart';
 import 'package:sharkSkills/Components/Color.dart';
 import 'package:sharkSkills/Components/TextStyle.dart';
+import 'package:sharkSkills/Components/appBarWidget.dart';
 import 'package:sharkSkills/Components/loader.dart';
 import 'package:sharkSkills/Components/utils.dart';
 import 'package:sharkSkills/Routes/app_pages.dart';
@@ -43,7 +44,6 @@ class _QuestQAState extends State<QuestQA> {
   final AudioPlayerService audioService = Get.find<AudioPlayerService>();
   @override
   void initState() {
-    log("in questQA");
     // print(widget.index);
     // Question questions = widget.stage.questions![0];
     // audioService.togglePlayPause(questions.questionAudio!);
@@ -174,8 +174,12 @@ class _QuestQAState extends State<QuestQA> {
           child: Scaffold(
             backgroundColor: Colors.transparent,
             body: GetBuilder<DashboardController>(initState: (a) {
-              controller.coinsDetect(controller.stagesModel!.data![0].stageId!,
-                  controller.stagesModel!.data![0].oceanId!);
+              // print("coins detect from here");
+              // print("ocean id :: ${controller.stagesModel!.data![0].oceanId}");
+              // print("stage id :: ${controller.stagesModel!.data![0].stageId!}");
+
+              // controller.coinsDetect(controller.stagesModel!.data![0].stageId!,
+              //     controller.stagesModel!.data![0].oceanId!);
             }, builder: (controller) {
               if (controller.stagesModel == null) {
                 return Center(
@@ -208,9 +212,25 @@ class _QuestQAState extends State<QuestQA> {
                           Flexible(
                               flex: 8,
                               child: Obx(() {
+                                // print(
+                                //     "page index is ${1 / (6 - (pageIndex.value + 1))}");
                                 print(
-                                    "page index is ${1 / (6 - (pageIndex.value + 1))}");
-                                return LinearProgressIndicator(
+                                    "errrrr :: ${widget.stage.questions!.length}");
+
+                                return
+
+                                    // LinearProgressIndicator(
+                                    //   value: (pageIndex.value) *
+                                    //       (1 /
+                                    //           (widget.stage.questions?.length ??
+                                    //               0)),
+                                    //   // value: 2,
+                                    //   color: DynamicColors.buttonSecondaryColor,
+                                    //   minHeight: 25,
+                                    //   borderRadius: BorderRadius.circular(15),
+                                    // );
+
+                                    LinearProgressIndicator(
                                   value: (pageIndex.value) *
                                       (1 / widget.stage.questions!.length),
                                   color: DynamicColors.buttonSecondaryColor,
@@ -229,9 +249,9 @@ class _QuestQAState extends State<QuestQA> {
                             int pageViewIndex) {
                           Question questions = widget.stage.questions![index];
 
-                          return Scaffold(
-                            backgroundColor: Colors.transparent,
-                            body: Column(
+                          return SizedBox(
+                            // backgroundColor: Colors.transparent,
+                            child: Column(
                               children: [
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
@@ -241,39 +261,98 @@ class _QuestQAState extends State<QuestQA> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          Expanded(
-                                              flex: 7,
-                                              child: Text(
-                                                questions.question!,
-                                                style: skranjiRegular(
-                                                    fontSize: 16),
-                                              )),
-                                          Expanded(flex: 2, child: Container()
-
-                                              // CustomContainer(
-                                              //   child: Padding(
-                                              //     padding:
-                                              //         const EdgeInsets.symmetric(
-                                              //             horizontal: 5,
-                                              //             vertical: 7),
-                                              //     child:
-                                              //
-                                              //     Center(
-                                              //       child: Obx(() {
-                                              //         return Text(
-                                              //           timerText(),
-                                              //           style: skranjiRegular(
-                                              //               fontSize: 16,
-                                              //               color: DynamicColors
-                                              //                   .buttonSecondaryColor),
-                                              //         );
-                                              //       }),
-                                              //     ),
-                                              //   ),
-                                              // )
-
-                                              )
+                                          SizedBox(
+                                            width: Utils.width(context) * 0.7,
+                                            child: Text(
+                                              questions.question!,
+                                              style:
+                                                  skranjiRegular(fontSize: 16),
+                                            ),
+                                          ),
+                                          GestureDetector(
+                                            behavior:
+                                                HitTestBehavior.translucent,
+                                            onTap: () {
+                                              controller.indexed.value = 0;
+                                              controller.update();
+                                            },
+                                            child: Container(
+                                              height:
+                                                  Utils.height(context) * 0.05,
+                                              width:
+                                                  Utils.height(context) * 0.1,
+                                              decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                  gradient: LinearGradient(
+                                                    colors: [
+                                                      DynamicColors
+                                                          .buttonPrimaryColor,
+                                                      DynamicColors
+                                                          .buttonSecondaryColor,
+                                                    ],
+                                                    begin: Alignment.topCenter,
+                                                    end: Alignment.bottomCenter,
+                                                  )),
+                                              child: Padding(
+                                                padding: const EdgeInsets.only(
+                                                    top: 2,
+                                                    left: 2,
+                                                    right: 2,
+                                                    bottom: 4),
+                                                child: Container(
+                                                  decoration: BoxDecoration(
+                                                      color: DynamicColors
+                                                          .buttonColor,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              5)),
+                                                  child: Padding(
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: 3),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceAround,
+                                                        children: [
+                                                          Icon(
+                                                            Icons
+                                                                .arrow_back_ios_new_sharp,
+                                                            color: DynamicColors
+                                                                .buttonSecondaryColor,
+                                                            size: 18,
+                                                          ),
+                                                          SizedBox(
+                                                            width: Utils.height(
+                                                                    context) *
+                                                                0.05,
+                                                            child: Text(
+                                                              "Back to Lesson",
+                                                              style:
+                                                                  skranjiRegular(
+                                                                      fontSize:
+                                                                          10),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      )
+                                                      // Icon(
+                                                      //   Icons
+                                                      //       .arrow_back_ios_new_sharp,
+                                                      //   color: DynamicColors
+                                                      //       .buttonSecondaryColor,
+                                                      // ),
+                                                      ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
                                         ],
                                       ),
                                       questions.questionAudio == null
@@ -564,7 +643,7 @@ class _QuestQAState extends State<QuestQA> {
           // Get.back();
         });
 
-    Future.delayed(Duration(seconds: 3), () async {
+    Future.delayed(Duration(seconds: 2), () async {
       Get.back();
     });
   }

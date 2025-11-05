@@ -176,302 +176,309 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
           )),
           child: Scaffold(
             backgroundColor: Colors.transparent,
-            body: GetBuilder<DashboardController>(initState: (a) {
-              controller.coinsDetect(controller.miniQuizModel!.data!.stageId!,
-                  controller.miniQuizModel!.data!.oceanId!);
-            }, builder: (controller) {
-              if (controller.stagesModel == null) {
-                return Center(
-                  child: LoaderClass(),
-                );
-              }
+            body: GetBuilder<DashboardController>(
+                initState: (a) {},
+                builder: (controller) {
+                  if (controller.stagesModel == null) {
+                    return Center(
+                      child: LoaderClass(),
+                    );
+                  }
 
-              return SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: 40),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
-                          Flexible(
-                              flex: 2,
-                              child: IconButton(
-                                icon: Icon(Icons.close),
-                                color: Colors.white,
-                                onPressed: () {
-                                  showAlert();
-                                },
-                              )),
-                          Flexible(
-                              flex: 8,
-                              child: Obx(() {
-                                print(
-                                    "page index is ${1 / (6 - (pageIndex.value + 1))}");
-                                return LinearProgressIndicator(
-                                  value: (pageIndex.value) *
-                                      (1 / widget.stage.questions!.length),
-                                  color: DynamicColors.buttonSecondaryColor,
-                                  minHeight: 25,
-                                  borderRadius: BorderRadius.circular(15),
-                                );
-                              }))
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: 20),
-                    CarouselSlider.builder(
-                        carouselController: carouselController,
-                        itemCount: widget.stage.questions!.length,
-                        itemBuilder: (BuildContext context, int index,
-                            int pageViewIndex) {
-                          Question questions = widget.stage.questions![index];
-                          return Scaffold(
-                            backgroundColor: Colors.transparent,
-                            body: Column(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 10),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
+                  return SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 40),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.max,
+                            children: [
+                              Flexible(
+                                  flex: 2,
+                                  child: IconButton(
+                                    icon: Icon(Icons.close),
+                                    color: Colors.white,
+                                    onPressed: () {
+                                      showAlert();
+                                    },
+                                  )),
+                              Flexible(
+                                  flex: 8,
+                                  child: Obx(() {
+                                    print(
+                                        "page index is ${1 / (6 - (pageIndex.value + 1))}");
+                                    return LinearProgressIndicator(
+                                      value: (pageIndex.value) *
+                                          (1 / widget.stage.questions!.length),
+                                      color: DynamicColors.buttonSecondaryColor,
+                                      minHeight: 25,
+                                      borderRadius: BorderRadius.circular(15),
+                                    );
+                                  }))
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 20),
+                        CarouselSlider.builder(
+                            carouselController: carouselController,
+                            itemCount: widget.stage.questions!.length,
+                            itemBuilder: (BuildContext context, int index,
+                                int pageViewIndex) {
+                              Question questions =
+                                  widget.stage.questions![index];
+                              return Scaffold(
+                                backgroundColor: Colors.transparent,
+                                body: Column(
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 10),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          Expanded(
-                                              flex: 7,
-                                              child: Text(
-                                                questions.question!,
-                                                style: skranjiRegular(
-                                                    fontSize: 16),
-                                              )),
-                                          Expanded(flex: 2, child: Container()
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                  flex: 7,
+                                                  child: Text(
+                                                    questions.question!,
+                                                    style: skranjiRegular(
+                                                        fontSize: 16),
+                                                  )),
+                                              Expanded(
+                                                  flex: 2, child: Container()
 
-                                              // CustomContainer(
-                                              //   child: Padding(
-                                              //     padding:
-                                              //         const EdgeInsets.symmetric(
-                                              //             horizontal: 5,
-                                              //             vertical: 7),
-                                              //     child:
-                                              //
-                                              //     Center(
-                                              //       child: Obx(() {
-                                              //         return Text(
-                                              //           timerText(),
-                                              //           style: skranjiRegular(
-                                              //               fontSize: 16,
-                                              //               color: DynamicColors
-                                              //                   .buttonSecondaryColor),
-                                              //         );
-                                              //       }),
-                                              //     ),
-                                              //   ),
-                                              // )
+                                                  // CustomContainer(
+                                                  //   child: Padding(
+                                                  //     padding:
+                                                  //         const EdgeInsets.symmetric(
+                                                  //             horizontal: 5,
+                                                  //             vertical: 7),
+                                                  //     child:
+                                                  //
+                                                  //     Center(
+                                                  //       child: Obx(() {
+                                                  //         return Text(
+                                                  //           timerText(),
+                                                  //           style: skranjiRegular(
+                                                  //               fontSize: 16,
+                                                  //               color: DynamicColors
+                                                  //                   .buttonSecondaryColor),
+                                                  //         );
+                                                  //       }),
+                                                  //     ),
+                                                  //   ),
+                                                  // )
 
-                                              )
-                                        ],
-                                      ),
-                                      questions.questionAudio == null
-                                          ? SizedBox()
-                                          : Obx(() {
-                                              return Row(
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  CustomContainer(
-                                                    width: 50,
-                                                    child: Center(
-                                                        child: Padding(
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                          horizontal: 5,
-                                                          vertical: 5),
-                                                      child: GestureDetector(
-                                                          onTap: () {
-                                                            audioService
-                                                                .togglePlayPause(
-                                                                    questions
-                                                                        .questionAudio!);
-                                                          },
-                                                          child: Icon(
-                                                            size: 17,
-                                                            color: DynamicColors
-                                                                .buttonSecondaryColor,
-                                                            audioService.playerState
-                                                                        .value ==
-                                                                    PlayerState
-                                                                        .playing
-                                                                ? Icons.pause
-                                                                : Icons
-                                                                    .play_arrow,
-                                                          )),
-                                                    )),
-                                                  ),
-                                                  Expanded(
-                                                    child: Column(
-                                                      children: [
-                                                        Slider(
-                                                          activeColor: DynamicColors
-                                                              .buttonSecondaryColor,
-                                                          onChanged: (value) {
-                                                            final durationValue =
-                                                                audioService
-                                                                    .duration
-                                                                    .value;
-                                                            if (durationValue ==
-                                                                Duration.zero) {
-                                                              return;
-                                                            }
-                                                            final newPosition =
-                                                                value *
+                                                  )
+                                            ],
+                                          ),
+                                          questions.questionAudio == null
+                                              ? SizedBox()
+                                              : Obx(() {
+                                                  return Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      CustomContainer(
+                                                        width: 50,
+                                                        child: Center(
+                                                            child: Padding(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  horizontal: 5,
+                                                                  vertical: 5),
+                                                          child:
+                                                              GestureDetector(
+                                                                  onTap: () {
+                                                                    audioService
+                                                                        .togglePlayPause(
+                                                                            questions.questionAudio!);
+                                                                  },
+                                                                  child: Icon(
+                                                                    size: 17,
+                                                                    color: DynamicColors
+                                                                        .buttonSecondaryColor,
+                                                                    audioService.playerState.value ==
+                                                                            PlayerState
+                                                                                .playing
+                                                                        ? Icons
+                                                                            .pause
+                                                                        : Icons
+                                                                            .play_arrow,
+                                                                  )),
+                                                        )),
+                                                      ),
+                                                      Expanded(
+                                                        child: Column(
+                                                          children: [
+                                                            Slider(
+                                                              activeColor:
+                                                                  DynamicColors
+                                                                      .buttonSecondaryColor,
+                                                              onChanged:
+                                                                  (value) {
+                                                                final durationValue =
+                                                                    audioService
+                                                                        .duration
+                                                                        .value;
+                                                                if (durationValue ==
+                                                                    Duration
+                                                                        .zero) {
+                                                                  return;
+                                                                }
+                                                                final newPosition = value *
                                                                     durationValue
                                                                         .inMilliseconds;
-                                                            audioService.player!
-                                                                .seek(Duration(
-                                                                    milliseconds:
-                                                                        newPosition
-                                                                            .round()));
-                                                          },
-                                                          value: (audioService
+                                                                audioService
+                                                                    .player!
+                                                                    .seek(Duration(
+                                                                        milliseconds:
+                                                                            newPosition.round()));
+                                                              },
+                                                              value: (audioService
+                                                                              .position
+                                                                              .value
+                                                                              .inMilliseconds >
+                                                                          0 &&
+                                                                      audioService
+                                                                              .position
+                                                                              .value
+                                                                              .inMilliseconds <
+                                                                          audioService
+                                                                              .duration
+                                                                              .value
+                                                                              .inMilliseconds)
+                                                                  ? audioService
                                                                           .position
                                                                           .value
-                                                                          .inMilliseconds >
-                                                                      0 &&
-                                                                  audioService
-                                                                          .position
-                                                                          .value
-                                                                          .inMilliseconds <
+                                                                          .inMilliseconds /
                                                                       audioService
                                                                           .duration
                                                                           .value
-                                                                          .inMilliseconds)
-                                                              ? audioService
-                                                                      .position
-                                                                      .value
-                                                                      .inMilliseconds /
-                                                                  audioService
-                                                                      .duration
-                                                                      .value
-                                                                      .inMilliseconds
-                                                              : 0.0,
+                                                                          .inMilliseconds
+                                                                  : 0.0,
+                                                            ),
+                                                            // Obx(() {
+                                                            //   final positionText =
+                                                            //       controller
+                                                            //           .position.value
+                                                            //           .toString()
+                                                            //           .split('.')
+                                                            //           .first;
+                                                            //   final durationText =
+                                                            //       controller
+                                                            //           .duration.value
+                                                            //           .toString()
+                                                            //           .split('.')
+                                                            //           .first;
+                                                            //   return Row(
+                                                            //     // mainAxisAlignment:
+                                                            //     //     MainAxisAlignment.end,
+                                                            //     children: [
+                                                            //       Text(
+                                                            //         controller.position
+                                                            //                     .value !=
+                                                            //                 Duration.zero
+                                                            //             ? '$positionText / $durationText'
+                                                            //             : durationText,
+                                                            //         style: skranjiRegular(
+                                                            //             fontSize: 16),
+                                                            //       ),
+                                                            //     ],
+                                                            //   );
+                                                            // }),
+                                                          ],
                                                         ),
-                                                        // Obx(() {
-                                                        //   final positionText =
-                                                        //       controller
-                                                        //           .position.value
-                                                        //           .toString()
-                                                        //           .split('.')
-                                                        //           .first;
-                                                        //   final durationText =
-                                                        //       controller
-                                                        //           .duration.value
-                                                        //           .toString()
-                                                        //           .split('.')
-                                                        //           .first;
-                                                        //   return Row(
-                                                        //     // mainAxisAlignment:
-                                                        //     //     MainAxisAlignment.end,
-                                                        //     children: [
-                                                        //       Text(
-                                                        //         controller.position
-                                                        //                     .value !=
-                                                        //                 Duration.zero
-                                                        //             ? '$positionText / $durationText'
-                                                        //             : durationText,
-                                                        //         style: skranjiRegular(
-                                                        //             fontSize: 16),
-                                                        //       ),
-                                                        //     ],
-                                                        //   );
-                                                        // }),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ],
-                                              );
-                                            }),
-                                      SizedBox(
-                                        height: 20,
+                                                      ),
+                                                    ],
+                                                  );
+                                                }),
+                                          SizedBox(
+                                            height: 20,
+                                          ),
+                                          QuestionAnswerList(
+                                              questions: questions,
+                                              lessonId: widget.stage.id!,
+                                              isSubmitted: isSubmitted,
+                                              selectedAnswerId: answerId,
+                                              onTap:
+                                                  (oId, aId, qId, lId, isCor) {
+                                                oceanId = oId;
+                                                answerId = aId;
+                                                questionId = qId;
+                                                lessonId = lId;
+                                                isCorrect = isCor;
+                                              }),
+                                        ],
                                       ),
-                                      QuestionAnswerList(
-                                          questions: questions,
-                                          lessonId: widget.stage.id!,
-                                          isSubmitted: isSubmitted,
-                                          selectedAnswerId: answerId,
-                                          onTap: (oId, aId, qId, lId, isCor) {
-                                            oceanId = oId;
-                                            answerId = aId;
-                                            questionId = qId;
-                                            lessonId = lId;
-                                            isCorrect = isCor;
-                                          }),
-                                    ],
-                                  ),
-                                ),
-                                Spacer(),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 10, horizontal: 20),
-                                  child: CustomContainer(
-                                    onTap: (isSubmitted == false)
-                                        ? onButtonTab
-                                        : onContinueButtonTap,
-                                    width: Utils.width(context),
-                                    child: Padding(
+                                    ),
+                                    Spacer(),
+                                    Padding(
                                       padding: const EdgeInsets.symmetric(
-                                          horizontal: 10, vertical: 15),
-                                      child: Center(
-                                        child: Text(
-                                          (isSubmitted == false)
-                                              ? "Submit"
-                                              : "Continue",
-                                          style: skranjiRegular(
-                                              fontSize: 16,
-                                              color: DynamicColors
-                                                  .buttonSecondaryColor),
+                                          vertical: 10, horizontal: 20),
+                                      child: CustomContainer(
+                                        onTap: (isSubmitted == false)
+                                            ? onButtonTab
+                                            : onContinueButtonTap,
+                                        width: Utils.width(context),
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 10, vertical: 15),
+                                          child: Center(
+                                            child: Text(
+                                              (isSubmitted == false)
+                                                  ? "Submit"
+                                                  : "Continue",
+                                              style: skranjiRegular(
+                                                  fontSize: 16,
+                                                  color: DynamicColors
+                                                      .buttonSecondaryColor),
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
+                                    SizedBox(
+                                      height: 20,
+                                    ),
+                                  ],
                                 ),
-                                SizedBox(
-                                  height: 20,
-                                ),
-                              ],
-                            ),
-                          );
-                        },
-                        options: CarouselOptions(
-                          height: Utils.height(context) / 1.15,
-                          initialPage: 0,
-                          enableInfiniteScroll: false,
-                          reverse: false,
-                          autoPlay: false,
-                          autoPlayInterval: Duration(seconds: 3),
-                          autoPlayAnimationDuration:
-                              Duration(milliseconds: 800),
-                          autoPlayCurve: Curves.fastOutSlowIn,
-                          enlargeCenterPage: false,
-                          scrollPhysics: NeverScrollableScrollPhysics(),
-                          aspectRatio: 16 / 9,
-                          viewportFraction: 1,
-                          onPageChanged: (value, reason) {
-                            pageIndex.value = value;
-                            Question questions = widget.stage.questions![value];
-                            var audio = questions.questionAudio;
-                            if (audio != null) {
-                              audioService.play(questions.questionAudio!);
-                            }
-                          },
-                          scrollDirection: Axis.horizontal,
-                        )),
-                  ],
-                ),
-              );
-            }),
+                              );
+                            },
+                            options: CarouselOptions(
+                              height: Utils.height(context) / 1.15,
+                              initialPage: 0,
+                              enableInfiniteScroll: false,
+                              reverse: false,
+                              autoPlay: false,
+                              autoPlayInterval: Duration(seconds: 3),
+                              autoPlayAnimationDuration:
+                                  Duration(milliseconds: 800),
+                              autoPlayCurve: Curves.fastOutSlowIn,
+                              enlargeCenterPage: false,
+                              scrollPhysics: NeverScrollableScrollPhysics(),
+                              aspectRatio: 16 / 9,
+                              viewportFraction: 1,
+                              onPageChanged: (value, reason) {
+                                pageIndex.value = value;
+                                Question questions =
+                                    widget.stage.questions![value];
+                                var audio = questions.questionAudio;
+                                if (audio != null) {
+                                  audioService.play(questions.questionAudio!);
+                                }
+                              },
+                              scrollDirection: Axis.horizontal,
+                            )),
+                      ],
+                    ),
+                  );
+                }),
           )),
     );
   }
@@ -486,94 +493,20 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
         isSubmitted = true;
       });
     }
+
     animationsAlert(
         stageId: stageNumber,
         fromStage: true,
         answerId: answerId,
         context: context,
         isCorrect: isCorrect == 1 ? true : false,
-        onPressed: () {
-          // if (pageIndex.value >= widget.stage.questions!.length - 1) {
-          //   _timer?.cancel();
-          //   int timeText = _counter.value;
-
-          //   // if (widget.index >=
-          //   //     controller.miniQuizModel!.data!
-          //   //             .questions!.length -
-          //   //         1) {
-          //   controller.addQuestionAnswerMiniQuiz(oceanId!, answerId!,
-          //       questionId!, lessonId!, widget.stage.stageId!);
-          //   oceanId = null;
-          //   answerId = null;
-          //   questionId = null;
-          //   lessonId = null;
-          //   audioService.stop();
-          //   // controller
-          //   //     .completeLesson(
-          //   //         widget.stage.oceanId!,
-          //   //         widget.stage.id!,
-          //   //         widget.stage.stageId!)
-          //   //     .then((v) {
-          //   // controller.getUserDetails();
-          //   Get.offNamed(Routes.completeQuest, arguments: {
-          //     "id": widget.stage.id,
-          //     "timeText": timeText,
-          //   });
-          //   // });
-          //   // } else {
-          //   //   controller.pageController.nextPage(
-          //   //       duration:
-          //   //           Duration(milliseconds: 10),
-          //   //       curve: Curves.linear);
-          //   //   controller.addQuestionAnswerMiniQuiz(
-          //   //       oceanId!,
-          //   //       answerId!,
-          //   //       questionId!,
-          //   //       lessonId!,
-          //   //       widget.stage.stageId!);
-          //   //   oceanId = null;
-          //   //   answerId = null;
-          //   //   questionId = null;
-          //   //   lessonId = null;
-          //   //   controller.completeLesson(
-          //   //       widget.stage.oceanId!,
-          //   //       widget.stage.id!,
-          //   //       widget.stage.stageId!);
-
-          //   //   controller.indexed.value = 0;
-
-          //   //   ///Todo
-          //   // }
-          // } else {
-          //   if (answerId != null) {
-          //     controller.addQuestionAnswerMiniQuiz(
-          //         oceanId!,
-          //         answerId!, //see here
-          //         questionId!,
-          //         lessonId!,
-          //         widget.stage.stageId!);
-          //     oceanId = null;
-          //     answerId = null;
-          //     questionId = null;
-          //     lessonId = null;
-          //     carouselIndex = carouselIndex + 1;
-          //     audioService.stop();
-
-          //     carouselController.nextPage(); // see here
-          //   } else {
-          //     audioService.stop();
-          //     BotToast.showText(text: "Please select any answer");
-          //   }
-          //   Get.back();
-          // }
-          // audioService.stop();
-        });
-    Future.delayed(Duration(seconds: 3), () async {
+        onPressed: () {});
+    Future.delayed(Duration(seconds: 2), () async {
       Get.back();
     });
   }
 
-  onContinueButtonTap() {
+  onContinueButtonTap() async {
     print("in onContinueButtonTap");
 
     int stageNumber = Api.singleton.sp.read("stage_number");
@@ -588,12 +521,7 @@ class _MiniQuestQAState extends State<MiniQuestQA> {
       _timer?.cancel();
       int timeText = _counter.value;
 
-      // if (widget.index >=
-      //     controller.miniQuizModel!.data!
-      //             .questions!.length -
-      //         1) {
-
-      controller.addQuestionAnswerMiniQuiz(
+      await controller.addQuestionAnswerMiniQuiz(
           oceanId!, answerId!, questionId!, lessonId!, widget.stage.stageId!);
       oceanId = null;
       answerId = null;

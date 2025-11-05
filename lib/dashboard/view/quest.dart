@@ -105,15 +105,17 @@ class Quest extends StatelessWidget {
                                       SizedBox(
                                         width: 5,
                                       ),
-                                      Text(
-                                        data.ocean!.name!,
-                                        style: skranjiRegular(
-                                            color: DynamicColors.whiteColor,
-                                            fontSize: 13),
+                                      Flexible(
+                                        child: Text(
+                                          data.ocean!.name!,
+                                          style: skranjiRegular(
+                                              color: DynamicColors.whiteColor,
+                                              fontSize: 13),
+                                        ),
                                       ),
-                                      SizedBox(
-                                        width: 40,
-                                      ),
+                                      // SizedBox(
+                                      //   width: 40,
+                                      // ),
                                     ],
                                   ),
                                 ),
@@ -152,7 +154,11 @@ class Quest extends StatelessWidget {
                                   child: SingleChildScrollView(
                                     scrollDirection: Axis.vertical,
                                     child: HtmlWidget(
-                                      data.description!,
+                                      (data.level == "easy" ||
+                                              data.level == "medium")
+                                          ? "Score 8/10 or more to unlock the next level."
+                                          : "Score 8/10 or more and you have completed the quests in this ocean. Lets Go!",
+                                      // data.description!, //need to change here
                                       textStyle: skranjiRegular(fontSize: 14),
                                     ),
                                   ),

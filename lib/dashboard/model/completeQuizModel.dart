@@ -46,6 +46,7 @@ class CompleteQuizData {
   String? accuracy;
   String? time;
   int? spendCoins;
+  int? rewardCoins;
   int? oceanId;
   int? stageId;
   DateTime? createdAt;
@@ -61,6 +62,7 @@ class CompleteQuizData {
     this.accuracy,
     this.time,
     this.spendCoins,
+    this.rewardCoins,
     this.oceanId,
     this.stageId,
     this.createdAt,
@@ -82,6 +84,7 @@ class CompleteQuizData {
         accuracy: json["accuracy"] == null ? "0" : json["accuracy"]?.toString(),
         time: json["time"]?.toString(),
         spendCoins: json["spend_coins"],
+        rewardCoins: json["reward_price"],
         oceanId: json["ocean_id"],
         stageId: json["stage_id"],
         createdAt: json["created_at"] == null
@@ -102,6 +105,7 @@ class CompleteQuizData {
         "accuracy": accuracy,
         "time": time,
         "spend_coins": spendCoins,
+        "reward_price": rewardCoins,
         "ocean_id": oceanId,
         "stage_id": stageId,
         "created_at": createdAt?.toIso8601String(),

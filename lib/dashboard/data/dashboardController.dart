@@ -460,8 +460,8 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
         oceanId, answerId, questionId, lessonId, stageId);
   }
 
-  addQuestionAnswerMiniQuiz(int oceanId, int answerId, int questionId,
-      int miniQuizId, int stageId) async {
+  Future<void> addQuestionAnswerMiniQuiz(int oceanId, int answerId,
+      int questionId, int miniQuizId, int stageId) async {
     await dashboardData.addQuestionAnswerMiniQuiz(
         oceanId, answerId, questionId, miniQuizId, stageId);
   }
@@ -475,6 +475,7 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
   }
 
   var transactionHistoryModel = TransactionHistoryModel().obs;
+
   getTransactionHistory() async {
     transactionHistoryModel.value =
         await dashboardData.getTransactionHistory(1);
@@ -568,8 +569,11 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
 
   isCompleteMiniQuiz(int stageId, int oceanId, int miniQuizId,
       {int? time}) async {
+    oceanCompletedModel = null;
     oceanCompletedModel = await dashboardData
         .isCompleteMiniQuiz(stageId, oceanId, miniQuizId, time: time);
+
+    print("quiz complete % :: ${oceanCompletedModel?.data?.accuracy}");
     update();
     getUserDetails();
     // selectOceanStage(oceanId);
@@ -607,27 +611,20 @@ class DashboardController extends GetxController with WidgetsBindingObserver {
         oceanId, lessonId, stageId, type, questId);
   }
 
-  // List<StagesModelData> stageData = [];
-
   getAllStages(int stageId, int oceanId) async {
-    // stageData.clear();
     stagesModel = await dashboardData.getAllStages(stageId, oceanId);
-    // final d = await dashboardData.getAllStages(stageId, oceanId);
-    // stageData = d.data!;
-    // stagesModel!.data!.removeWhere((e) => e.isLessonComplete != null);
+
     update();
   }
 
   getMiniQuiz(int stageId, int oceanId) async {
     miniQuizModel = await dashboardData.getMiniQuiz(stageId, oceanId);
-    print(miniQuizModel);
-    // final d = await dashboardData.getAllStages(stageId, oceanId);
-    // stageData = d.data!;
-    // stagesModel!.data!.removeWhere((e) => e.isLessonComplete != null);
+
     update();
   }
 
   coinsDetect(int stageId, int oceanId) async {
+    print("in coinsDetect :: 1");
     await dashboardData.coinsDetect(oceanId, stageId);
     getUserDetails();
   }
