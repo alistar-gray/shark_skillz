@@ -1,0 +1,8 @@
+$theme-colors: (
+  'primary': #00204E,
+  'secondary': #95E6E6,
+  'danger': #D44036,
+  'warning': #FFA929
+);
+
+@import '~bootstrap/scss/bootstrap.scss'

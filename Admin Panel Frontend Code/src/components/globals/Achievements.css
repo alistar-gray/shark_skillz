@@ -1,0 +1,71 @@
+.achievement-box {
+    background-color: #95E6E6;
+    border-radius: 10px;
+    border: 3px solid #00204E !important;
+    border-bottom: 6px solid #00204E !important;
+    padding: 15px;
+    height: 250px;
+    margin: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.achievement-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin: 0 auto 15px auto;
+  }
+
+.achievement-image {
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 15px auto;
+}
+
+.achievement {
+    background: linear-gradient(180deg, #1787D5 0%, #014598 100%);
+    min-height: 100vh;
+}
+
+.profile-image-container {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    /* overflow: hidden; */
+    border: 4px solid #FFA929;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+.btn-custom-achievement {
+    width: 100%;
+    height: 60px;
+    color: #FFE61C !important;
+    border-radius: 5px !important;
+    border: 3px solid #FFA929 !important;
+    border-bottom: 6px solid #FFA929 !important;
+}
+
+.btn-custom-achievement {
+    width: 150px;
+}
+
+.btn-achievement-custom-box {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}

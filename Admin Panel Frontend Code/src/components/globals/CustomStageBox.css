@@ -1,0 +1,23 @@
+.custom-stage-inner 
+{
+    border-bottom: 7px solid #FFA929 !important;
+    border: 3px solid #FFA929;
+    border-radius: 10px;
+    max-width: 500px;
+}
+
+.text-stage-inner {
+    padding: 30px;
+}
+
+.coin-stage {
+    max-width: 300px;
+}
+
+.bg-white {
+    background-color: white; /* Initial background color */
+}
+
+.bg-red {
+    background-color: #95E6E6;
+}

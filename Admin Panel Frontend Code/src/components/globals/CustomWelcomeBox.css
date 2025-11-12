@@ -1,0 +1,15 @@
+.custom-welcome-inner 
+{
+    border-bottom: 10px solid #FFA929 !important;
+    border: 5px solid #FFA929;
+    border-radius: 10px;
+    max-width: 600px;
+}
+
+.text-inner {
+    padding: 30px;
+}
+
+.shakehand {
+    max-width: 300px;
+}

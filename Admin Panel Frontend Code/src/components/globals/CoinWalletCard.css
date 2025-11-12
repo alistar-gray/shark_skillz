@@ -1,0 +1,25 @@
+.custom-wallet {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 25px;
+    background-color: #95E6E6;
+    padding: 15px;
+    border-radius: 10px;
+    border: 3px solid #00204E !important;
+    border-bottom: 6px solid #00204E !important;
+}
+
+.custom-wallet h5 {
+    color: #718EBF;
+}
+
+.custom-wallet p {
+    color: #232323;
+    font-size: 26px;
+}
+
+.coin-wallet {
+    background: linear-gradient(180deg, #1787D5 0%, #014598 100%);
+    min-height: 100vh;
+}

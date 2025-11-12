@@ -1,0 +1,12 @@
+.custom-check-box {
+    text-align: left;
+}
+
+.custom-check-box-inner {
+    width: 30px;
+    height: auto;
+    border: 2px solid #FFA929;
+    display: flex;
+    border-bottom: 4px solid #FFA929;
+    border-radius: 7px;
+}

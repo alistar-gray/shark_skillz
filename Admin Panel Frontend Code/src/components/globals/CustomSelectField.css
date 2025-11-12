@@ -1,0 +1,26 @@
+.custom-select-field-inner select {
+  height: 50px;
+}
+
+.custom-select-field span {
+  font-size: 20px;
+  align-self: center;
+}
+
+.custom-select-field label {
+  font-size: 16px;
+}
+
+.custom-select-field-inner input {
+  background-color: transparent;
+  border: 0px;
+  outline: none !important;
+  font-size: 16px;
+}
+
+.custom-select-field-inner input:focus {
+  outline: none !important;
+  border: 0px;
+  background-color: transparent;
+  box-shadow: none !important;
+}

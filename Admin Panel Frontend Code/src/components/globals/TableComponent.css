@@ -1,0 +1,65 @@
+/* Style the pagination container */
+.pagination-custom {
+    display: flex;
+    justify-content: center; /* Center the pagination */
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  /* Style each pagination item (page number) */
+  .pagination-custom li {
+    margin: 0 5px;
+  }
+  
+  /* Style the links (page numbers) */
+  .pagination-custom li a {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+    background-color: #fff;
+    color: #00204E;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  /* Hover effect on page links */
+  .pagination-custom li a:hover {
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+    color: white;
+  }
+  
+  /* Active page number */
+  .pagination-custom li.selected a {
+    background-color: #00204E;
+    color: white;
+    border-color: #00204E;
+  }
+  
+  .pagination-custom li.selected  a:hover{
+    color: white !important;
+  }
+
+  /* Disabled state for previous/next buttons */
+  .pagination-custom li.disabled a {
+    color: #6c757d;
+    cursor: not-allowed;
+  }
+  
+  /* Focus effect on page links */
+  .pagination-custom li a:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+  }
+
+  .my-dataTable {
+    border: 1px solid #00204E;
+    margin:10px 10px;
+  }
+
+  .transaction-history {
+    border: none !important;
+
+  }

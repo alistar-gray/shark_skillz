@@ -1,0 +1,17 @@
+.custom-country-select {
+  text-align: left !important;
+}
+
+.custom-country-select .css-13cymwt-control, .css-t3ipsp-control  {
+    padding: 12px 0px;
+    border-radius: 10px !important;
+}
+
+.custom-country-label {
+  justify-content: start;
+  display: flex;
+}
+
+.country-bg {
+  background: linear-gradient(180deg, #1787d5 0%, #014598 100%);
+}

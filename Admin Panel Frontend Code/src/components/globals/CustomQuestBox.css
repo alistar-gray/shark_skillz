@@ -1,0 +1,67 @@
+.quest-business {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  position: relative;
+  max-height: 36px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+}
+.color-014598{
+  background-color: #014598;
+}
+
+.custom-border {
+  border: 2px solid rgb(255, 169, 41);
+}
+
+.color-4D4D4D{
+  background-color: #4D4D4D;
+
+}
+
+
+.quest-business span {
+  font-size: 30px;
+  color: #fff;
+  margin-top: -7px;
+}
+
+.quest-business h6 {
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-bottom: 0;
+}
+
+.quest-business img {
+  position: absolute;
+  right: -28px;
+  height: 36px;
+}
+
+.custom-quest-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.custom-quest-box-parent {
+  background-color: #95E6E6;
+  border-radius: 20px;
+  border: 3px solid black;
+  padding: 20px 15px;
+}
+
+.custom-quest-heading {
+    padding: 10px;
+}
+
+.level-quest {
+  margin-left: 20px;
+}
+
+.scrollable-text {
+  max-height: 150px; /* Adjust height as needed */
+  overflow-y: auto;
+  padding-right: 10px; /* Optional: space for scrollbar */
+}

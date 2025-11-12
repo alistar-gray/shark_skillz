@@ -1,0 +1,22 @@
+.buy-coin {
+    max-width: 100%;
+    background-color: #95E6E6;
+    border-radius: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    height: 45px;
+}
+
+.btn-buy-coin {
+  position: relative;
+  left: 15px;
+  border: 0px;
+  height: 45px;
+  width: 45px;
+  border-radius: 10px;
+}
+
+.buy-coin h5 {
+  margin-left: 6px;
+}
